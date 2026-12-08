@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-08 21:57 UTC",
+  "commit": "e6c9fce8163802a8b97fdc304a787dec1e4934ed",
+  "all_verified": true,
+  "build_ok": true,
+  "lean_exit_code": 0,
+  "theorems": 9,
+  "verified": 9,
+  "problems": [],
+  "skipped_private": [],
+  "escape_hatches": [],
+  "tautologies": [],
+  "results": [
+    {
+      "file": "FramesAudit/AreaArithmetic.lean",
+      "theorem": "Frames.lt_jetMult_missing_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/AreaArithmetic.lean",
+      "theorem": "Frames.one_lt_sub_iff_forall_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Basic.lean",
+      "theorem": "Frames.jetMult_def",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Basic.lean",
+      "theorem": "Frames.profileMu_def",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Basic.lean",
+      "theorem": "Frames.missingProfile_apply",
+      "axioms": [],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfile.lean",
+      "theorem": "Frames.jetMult_scalar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfile.lean",
+      "theorem": "Frames.le_jetMult",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfile.lean",
+      "theorem": "Frames.jetMult_missingProfile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfile.lean",
+      "theorem": "Frames.profileMu_missingProfile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    }
+  ]
+}
