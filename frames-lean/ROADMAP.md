@@ -58,12 +58,12 @@ complex-analytic step of the paper's own argument would be checked in between. T
 - [x] B1. Closed forms of `m_N` and `μ`: the scalar case `m_N = max{0, N − n}`; `m_N ≥ rN − μ`; for the
   missing-Hermite profile `0, …, r−2, r`, `m_N = rN − 1` (`N ≥ 1`) and `μ = 1`.
   File `FramesAudit/DegreeProfile.lean`.
-  - Done 2026-12-08 (pending first CI run): `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`,
+  - Done 2026-12-08 (CI run 48149950557: 9 of 9 theorems, standard axioms only): `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`,
     `profileMu_missingProfile`.
 - [x] B2. Area arithmetic: `m_q > p ⟺ p/q < r ∧ p/q ≠ r − 1/q` for the missing-Hermite profile (Theorem D ⇒
   region of Theorem E); for coprime `0 < p < q`, `q − p > 1 ⟺ p/q ≠ 1 − 1/N` for all `N ≥ 2` (Theorem A with
   `n = 1` ⟺ the Lyubarskii–Nes form of the `h₁` answer). File `FramesAudit/AreaArithmetic.lean`.
-  - Done 2026-12-08 (pending first CI run): `lt_jetMult_missing_iff`, `one_lt_sub_iff_forall_ne`.
+  - Done 2026-12-08 (CI run 48149950557: 9 of 9 theorems, standard axioms only): `lt_jetMult_missing_iff`, `one_lt_sub_iff_forall_ne`.
 - [ ] B3. Combinatorial core of Lemma 3.1. For a finite set `D = {d₁ < ⋯ < d_r} ⊆ ℕ` and `N`, the minimum of
   `∑ e − N(N−1)/2` over `N`-element sets `E ⊆ ℕ` with `E ∩ D = ∅` equals `jetMult d N`, attained by the first
   `N` elements of `ℕ \ D`. File `FramesAudit/JetCount.lean`.
