@@ -8,6 +8,7 @@ Research drafts on frames: Gabor frame sets of polynomial–Gaussian and Hermite
 |---|---|
 | [`frame-sets-checkpoint-03.pdf`](frame-sets-checkpoint-03.pdf) | *Sharp universal frame criteria and missing-Hermite multiwindow systems*, Checkpoint 3 (4 Nov 2026) |
 | [`frame-sets-results.md`](frame-sets-results.md) | Theorems A–E from Checkpoint 3 and how they compare with Faulhuber–Petersen's frame set of $h_1$ |
+| [`frames-lean/`](frames-lean/) | Lean 4 + Mathlib verification of statements from Checkpoint 3, in the style of the stealth project ([roadmap](frames-lean/ROADMAP.md)) |
 | [`non-steiner-etf-family.pdf`](non-steiner-etf-family.pdf) | *A candidate recursive family of non-Steiner complex ETFs* (Sep 2026 draft) |
 
 ## Gabor frame-set results at a glance

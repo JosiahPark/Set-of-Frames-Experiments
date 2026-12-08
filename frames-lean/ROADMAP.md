@@ -1,0 +1,155 @@
+# Roadmap: Lean companion to "Sharp universal frame criteria and missing-Hermite multiwindow systems"
+
+Paper: Checkpoint 3, 4 Nov 2026, [`../frame-sets-checkpoint-03.pdf`](../frame-sets-checkpoint-03.pdf). It proves
+a sharp universal frame criterion for polynomial–Gaussian windows `P(t)e^{−ct²}` (`ℜc > 0`) on every lattice
+(Theorem A), a Chern-class bound on spaces of frame generators (Theorem B), parity-refined endpoint
+counterexamples (Theorem C), a multiwindow degree-profile criterion (Theorem D), and the exact frame set of the
+missing-Hermite family `h₀, …, h_{r−2}, h_r` (Theorem E). A summary and the comparison with Faulhuber–Petersen
+are in [`../frame-sets-results.md`](../frame-sets-results.md).
+
+This project follows the conventions of the stealth project
+([JosiahPark/stealth-non-lattice](https://github.com/JosiahPark/stealth-non-lattice), `stealth-lean/`).
+Items are worked through in order. Each item names its file. An item is ticked (`- [x]`) in the same commit that
+adds its file, and only after `lake build` and `axiom_audit.py` pass with the pinned toolchain (Lean 4.35.0 +
+Mathlib v4.35.0). `- [-]` marks an item that is skipped or split. CI (`.github/workflows/lean.yml` at the
+repository root) builds `frames-lean/` and runs `axiom_audit.py` on every push.
+[`verification/STATUS.md`](verification/STATUS.md) lists every theorem with its axioms; CI rewrites it on `main`.
+
+Rules: no `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`, `implemented_by`, `extern` or heartbeat
+options. Each file starts with a `/-! ... -/` docstring saying what it proves and what it does NOT prove.
+**A statement of the paper that is not proved in Lean may enter only as an explicit, named hypothesis**, such as a
+`structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
+a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
+
+## Feasibility summary
+
+The paper uses tools at three very different distances from current Mathlib.
+
+| Tier | What | Plan |
+|---|---|---|
+| 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 |
+| 2. Provable with substantial work | Wronskians of analytic functions and their vanishing order (Lemma 3.1), the oblique zero count via Jensen's formula (Lemma 3.2), quasi-periodicity of the Gaussian series `F`, the general Lemma 5.1 | Sections D3, E2–E6 |
+| 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
+
+So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
+**modulo named analytic inputs**. Those inputs are the bounded-kernel criterion (Lemma 2.1), metaplectic
+covariance and the density theorem, and possibly the general Lemma 5.1. Every combinatorial, algebraic and
+complex-analytic step of the paper's own argument would be checked in between. Theorem B is not planned.
+
+## A. Definitions and named analytic inputs
+
+- [ ] A1. Gabor systems. Define `tfShift (x ω : ℝ) (g : ℝ → ℂ) : ℝ → ℂ := fun t ↦ exp(2πiωt) g(t − x)`; a
+  lattice as `A : Matrix (Fin 2) (Fin 2) ℝ` with `det A ≠ 0`, area `|det A|`; and
+  `IsFrame (G : ι → (ℝ → ℂ)) (Λ)` by the frame inequality for all `f` in `L²(ℝ)`
+  (`MeasureTheory.MemLp f 2`), with `⟨f, π(λ)g⟩ = ∫ f · conj(π(λ)g)` and the sum a `tsum` over `Λ × ι`.
+  Unfolding lemmas only. File `FramesAudit/Gabor.lean`.
+- [ ] A2. Polynomial–Gaussian windows. `polyGauss (P : Polynomial ℂ) (c : ℂ) : ℝ → ℂ`; the space `V_n(c)` as
+  a `Submodule`; the echelon-degree profile of a finite-dimensional space of polynomials (the degrees where
+  `dim (W ⊓ degreeLE k)` increases) and its agreement with `missingProfile` for `span{h₀,…,h_{r−2},h_r}`.
+  Hermite functions via `Polynomial.hermite`. File `FramesAudit/Windows.lean`.
+- [ ] A3. Named analytic inputs, as `Prop`-valued definitions to be passed as hypotheses, each with a docstring
+  citing its source: `BoundedKernelCriterion` (Lemma 2.1 / [1, Prop. 2.1] / [5, Thms 2.1, 6.1]);
+  `MetaplecticCovariance` (§2: frame property, degree filtration and parity transfer from rectangular to
+  arbitrary lattices of the same area); `DensityNecessity` (no frame at area `> r` for `r` windows, and the
+  area-one exclusion). No theorem here. File `FramesAudit/Inputs.lean`.
+
+## B. Degree-profile and area arithmetic
+
+- [x] B1. Closed forms of `m_N` and `μ`: the scalar case `m_N = max{0, N − n}`; `m_N ≥ rN − μ`; for the
+  missing-Hermite profile `0, …, r−2, r`, `m_N = rN − 1` (`N ≥ 1`) and `μ = 1`.
+  File `FramesAudit/DegreeProfile.lean`.
+  - Done 2026-12-08 (pending first CI run): `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`,
+    `profileMu_missingProfile`.
+- [x] B2. Area arithmetic: `m_q > p ⟺ p/q < r ∧ p/q ≠ r − 1/q` for the missing-Hermite profile (Theorem D ⇒
+  region of Theorem E); for coprime `0 < p < q`, `q − p > 1 ⟺ p/q ≠ 1 − 1/N` for all `N ≥ 2` (Theorem A with
+  `n = 1` ⟺ the Lyubarskii–Nes form of the `h₁` answer). File `FramesAudit/AreaArithmetic.lean`.
+  - Done 2026-12-08 (pending first CI run): `lt_jetMult_missing_iff`, `one_lt_sub_iff_forall_ne`.
+- [ ] B3. Combinatorial core of Lemma 3.1. For a finite set `D = {d₁ < ⋯ < d_r} ⊆ ℕ` and `N`, the minimum of
+  `∑ e − N(N−1)/2` over `N`-element sets `E ⊆ ℕ` with `E ∩ D = ∅` equals `jetMult d N`, attained by the first
+  `N` elements of `ℕ \ D`. File `FramesAudit/JetCount.lean`.
+- [ ] B4. Large-`N` form: `m_N = rN − μ` once `N ≥ d_s − s` for every `s` (used for irrational areas in the
+  proof of Theorem D), and `m_N = rN − μ` for all `N ≥ 1` when the profile is `0, …, r−2, r`.
+  File `FramesAudit/DegreeProfile.lean` (extend).
+
+## C. Parity and dimension counts (§5–§6)
+
+- [ ] C1. Twisted periodic sequences. For `σ ∈ {1, −1}` and `m ≥ 1`, the space of `c : ℤ → ℂ` with
+  `c (k + m) = σ c k` has dimension `m`; reflection `c ↦ c(−·)` is an involution on it with trace
+  `t_m(σ) = 1` (`m` odd), `1 + σ` (`m` even); its `η`-eigenspace has dimension `(m + η t_m(σ))/2`.
+  File `FramesAudit/ReflectionTrace.lean`.
+- [ ] C2. Half-period reflection `y_j ↦ y_{−j−1}`: trace `t̃_m(σ) = σ` (`m` odd), `0` (`m` even), and the
+  eigenspace dimensions. File `FramesAudit/ReflectionTrace.lean`.
+- [ ] C3. Dimension counts in the proof of Theorem C: with `n = q − p`, for `n = 2k` (`x = α/2`, `σ = −1`,
+  `η = 1`) the input and output dimensions are `m = (p+1)/2` and `ℓ = (q−1)/2 = m + k − 1`; for `n = 2k + 1`
+  (`x = 0`, `σ = η = 1`) `m = (p + t_p(1))/2`, `ℓ = (q − t_q(1))/2 = m + k − 1`. Pure arithmetic on top of C1–C2.
+  File `FramesAudit/ParityCounts.lean`.
+- [ ] C4. Dimension excess in the proof of Theorem E: the window-parity sum `E_r = −1` (`r` odd), `2` (`r` even)
+  for a parity basis of `𝒰_r`; for `p = rq − 1` and the three listed choices of `(x, σ, η)`, and for `δ = r`,
+  `dim(input) − dim(permissible outputs) = 1`. File `FramesAudit/ParityCounts.lean`.
+
+## D. The rectangular matrix-space obstruction (Lemma 5.1)
+
+Lemma 5.1: every `(k+1)`-dimensional linear family of `(m+k−1) × m` complex matrices has a rank-deficient member
+at a nonzero parameter.
+
+- [ ] D1. Case `m = 1`: `k + 1` vectors in `ℂᵏ` are linearly dependent. File `FramesAudit/PencilObstruction.lean`.
+- [ ] D2. Case `k = 1` (square pencils, the case behind the "finite construction in degrees two and three"):
+  for `m × m` complex `A, B` with `m ≥ 1`, some `(s, t) ≠ 0` has `det (sA + tB) = 0`. Via the homogeneous
+  polynomial `det (sA + tB)` of degree `m` and algebraic closedness of `ℂ`.
+  File `FramesAudit/PencilObstruction.lean`.
+- [ ] D3. General case. The paper uses Chern classes. A Mathlib-feasible route is algebraic: the maximal minors
+  of a `(m+k−1) × m` matrix of linear forms in `k + 1` variables cut out a projective set of dimension `≥ 0`
+  (Eagon–Northcott height bound `≤ k` plus the projective Nullstellensatz). This is substantial. If it is not
+  done, Lemma 5.1 enters Section F as the named hypothesis `RectangularPencilObstruction m k`.
+  File `FramesAudit/PencilObstruction.lean`.
+
+## E. The analytic core (§3)
+
+- [ ] E1. Gaussian identities: the square completion `|e^{−β(t+is−k)²}| = e^{γs²} exp[−u(t − k − (v/u)s)²]`
+  with `u = ℜβ`, `v = ℑβ`, `γ = |β|²/u`; and the leading coefficient `(−2β)^j` of `D^j φ_β / φ_β`.
+  File `FramesAudit/Gaussian.lean`.
+- [ ] E2. The Gaussian series `F(z) = ∑ c_k e^{−β(z−k)²}` for bounded `c`: entire (locally uniform
+  convergence of all derivatives), the growth bound `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, the
+  quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0`.
+  File `FramesAudit/GaussianSeries.lean`.
+- [ ] E3. Wronskians of analytic functions: definition (determinant of derivatives), the common-factor rule,
+  and the quasi-periodicity and growth of `W_N = Wr(F(· − jα))`. Mathlib only has `Polynomial.wronskian`.
+  File `FramesAudit/Wronskian.lean`.
+- [ ] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
+  highest orders at `ζ`, the Wronskian of `N` linearly independent analytic functions vanishes to order
+  `≥ m_N`, via the rank-increase indices and B3. File `FramesAudit/JetMultiplicity.lean`.
+- [ ] E5. Non-vanishing of `W_N`: eigenvectors of the twisted translation with distinct eigenvalues
+  `e^{2πijα}` are linearly independent, and the Wronskian of linearly independent analytic functions is not
+  identically zero. File `FramesAudit/WronskianNonzero.lean`.
+- [ ] E6. Lemma 3.2 (oblique zero count): a nonzero entire `H` with `|H(t+is)| ≤ C(1+|s|)^M e^{Lγs²}` and zeros
+  of order `≥ m` on `x + αℤ + τℤ` (`ℑτ = π/γ`) has `m ≤ Lα`. Needs Jensen's formula; check what Mathlib
+  v4.35.0 provides, otherwise prove the counting bound directly. File `FramesAudit/ObliqueZeroCount.lean`.
+
+## F. Assembly (conditional on Section A3)
+
+- [ ] F1. Theorem D on rectangular lattices from `BoundedKernelCriterion` and E2–E6: frame at irrational
+  `δ < r`, and at `δ = p/q` when `m_q > p`. File `FramesAudit/TheoremD.lean`.
+- [ ] F2. Theorem A, sufficiency (`r = 1` of F1 with `jetMult_scalar`), on all lattices given
+  `MetaplecticCovariance`. File `FramesAudit/TheoremA.lean`.
+- [ ] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
+  being exactly `n` from F2. File `FramesAudit/TheoremC.lean`.
+- [ ] F4. Theorem E: sufficiency from F1 and B2, failure from C4, area `≥ r` from `DensityNecessity`; its
+  `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
+  File `FramesAudit/TheoremE.lean`.
+- [ ] F5. Theorem A, necessity, via Theorem C (some window of degree `q − p ≤ n` fails) instead of Theorem B.
+  Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without topology.
+  It inherits whatever F3 assumes about Lemma 5.1. File `FramesAudit/TheoremA.lean` (extend).
+
+## G. Not planned
+
+- [-] G1. Theorem B (dimension bound via Chern classes over `ℂPⁿ × 𝕋²`). Mathlib has no characteristic
+  classes of complex vector bundles, no cohomology ring of `ℂPⁿ × 𝕋²`, and no Whitney sum formula. Skipped.
+  F5 recovers the part of Theorem B that Theorem A needs.
+
+## H. The explicit example (§7)
+
+- [ ] H1. Positivity: if `λ₋ < 0` then `(t² − λ₋)e^{−πt²} > 0` for all real `t`; with the stated bracket for
+  `λ₋` as a hypothesis. File `FramesAudit/PositiveExample.lean`.
+- [ ] H2. The interval certificate in the kernel: bracket the truncated Gaussian sums `S_d` for `|ℓ| ≤ 3`
+  with rational bounds on `exp`, the tail bound `< 10^{−220}`, `det B₀ > 0` and the discriminant `> 0`.
+  Feasible but costly without `native_decide`. Optional. File `FramesAudit/IntervalCertificate.lean`.

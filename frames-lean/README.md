@@ -1,0 +1,33 @@
+# Frame sets: Lean verification
+
+This folder holds a Lean 4 + Mathlib (v4.35.0) project, `FramesAudit`, that formalizes results of
+
+> *Sharp universal frame criteria and missing-Hermite multiwindow systems*, Checkpoint 3 (4 Nov 2026),
+> [`../frame-sets-checkpoint-03.pdf`](../frame-sets-checkpoint-03.pdf).
+
+It follows the conventions of the stealth project's `stealth-lean/`: one file per roadmap item, no `sorry`
+or escape hatches, an axiom audit after every build, and unproved statements of the paper allowed only as
+named hypotheses.
+
+- [ROADMAP.md](ROADMAP.md): the ordered work list, with a feasibility tier for every part of the paper.
+- [verification/STATUS.md](verification/STATUS.md): every theorem with its axioms (written by CI).
+
+## What is and is not verified
+
+| Paper result | Status in Lean | Lean statements |
+|---|---|---|
+| `m_N`, `μ` closed forms (§3 scalar case, §6 first sentence) | **Proved** | `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`, `profileMu_missingProfile` (`DegreeProfile.lean`) |
+| Region of Theorem E from the criterion `m_q > p` of Theorem D | **Proved** (arithmetic only) | `lt_jetMult_missing_iff` (`AreaArithmetic.lean`) |
+| `q − p > 1` ⟺ `p/q ≠ 1 − 1/N` (Theorem A at `n = 1` vs. the Lyubarskii–Nes / Faulhuber–Petersen form) | **Proved** (arithmetic only) | `one_lt_sub_iff_forall_ne` (`AreaArithmetic.lean`) |
+| Theorems A, C, D, E | Not yet. Planned as conditional theorems on named analytic inputs (roadmap F) | none |
+| Theorem B (Chern classes) | Not planned (roadmap G1) | none |
+
+No frame statement is proved yet. The items above are arithmetic steps of the paper's proofs.
+
+## Build
+
+```sh
+lake exe cache get
+lake build
+python3 axiom_audit.py
+```
