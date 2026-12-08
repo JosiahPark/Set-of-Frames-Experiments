@@ -11,6 +11,8 @@ named hypotheses.
 
 - [ROADMAP.md](ROADMAP.md): the ordered work list, with a feasibility tier for every part of the paper.
 - [verification/STATUS.md](verification/STATUS.md): every theorem with its axioms (written by CI).
+- An hourly scheduled task takes the first unticked roadmap item, pushes it to `main`, and ticks it only after CI
+  passes. It reverts its own commits if it cannot make CI pass.
 
 ## What is and is not verified
 

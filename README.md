@@ -29,6 +29,27 @@ Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. Se
 
 > These are AI-assisted research drafts with written proofs. They have not been peer reviewed.
 
+## Lean verification
+
+[`frames-lean/`](frames-lean/) is a Lean 4 + Mathlib (v4.35.0) project, `FramesAudit`, that checks statements of
+Checkpoint 3. It follows the stealth project's conventions: one file per roadmap item, no `sorry` or escape hatches,
+and statements of the paper that are not proved allowed only as named hypotheses.
+
+- **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
+  every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
+  At commit `e6c9fce` it lists 9 of 9 theorems verified with only Lean's standard axioms.
+- **Proved so far:** arithmetic steps of the proofs only. These are the closed forms of $m_N$ and $\mu$, the passage
+  from Theorem D's criterion $m_q>p$ to Theorem E's region, and the equivalence
+  $q-p>1 \iff p/q
+e 1-1/N$ between Theorem A at $n=1$ and the Faulhuber–Petersen form of the $h_1$ answer.
+  **No frame statement is proved yet.**
+- **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
+  every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the
+  Gröchenig–Romero–Stöckler kernel criterion, metaplectic covariance and the density theorem). Theorem B (Chern
+  classes) is not planned.
+- **Progress:** an hourly scheduled task works through the roadmap one item at a time and commits to `main` only
+  after CI passes.
+
 ## License
 
 See [LICENSE](LICENSE).
