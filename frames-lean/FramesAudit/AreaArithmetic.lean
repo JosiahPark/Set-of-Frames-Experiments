@@ -105,6 +105,6 @@ theorem one_lt_sub_iff_forall_ne (p q : ℕ) (hp : 0 < p) (hpq : p < q) (hcop : 
     have hne : (p : ℚ) + 1 ≠ 0 := by positivity
     apply h (p + 1) (by omega)
     push_cast
-    rw [eq_sub_iff_add_eq, div_add_div_same, div_self hne]
+    rw [eq_sub_iff_add_eq, ← add_div, div_self hne]
 
 end Frames
