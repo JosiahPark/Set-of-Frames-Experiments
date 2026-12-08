@@ -14,6 +14,10 @@ adds its file, and only after `lake build` and `axiom_audit.py` pass with the pi
 Mathlib v4.35.0). `- [-]` marks an item that is skipped or split. CI (`.github/workflows/lean.yml` at the
 repository root) builds `frames-lean/` and runs `axiom_audit.py` on every push.
 [`verification/STATUS.md`](verification/STATUS.md) lists every theorem with its axioms; CI rewrites it on `main`.
+[docs/roadmap.svg](docs/roadmap.svg) is a picture of this file and [docs/roadmap.html](docs/roadmap.html) an interactive
+map of it. After every build CI redraws both (`tools/build_roadmap.py`, using the layout data in
+`docs/roadmap_config.json`: short labels, item dependencies, and which items feed which result of the paper). The
+external copy of the map is the [claude.ai artifact](https://claude.ai/artifact/66UjTACFWPVFs3n5aobyG8), written by `tools/artifact_page.py`.
 
 Rules: no `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`, `implemented_by`, `extern` or heartbeat
 options. Each file starts with a `/-! ... -/` docstring saying what it proves and what it does NOT prove.
@@ -69,7 +73,7 @@ complex-analytic step of the paper's own argument would be checked in between. T
   `N` elements of `ℕ \ D`. File `FramesAudit/JetCount.lean`.
 - [ ] B4. Large-`N` form: `m_N = rN − μ` once `N ≥ d_s − s` for every `s` (used for irrational areas in the
   proof of Theorem D), and `m_N = rN − μ` for all `N ≥ 1` when the profile is `0, …, r−2, r`.
-  File `FramesAudit/DegreeProfile.lean` (extend).
+  File `FramesAudit/DegreeProfileLarge.lean`.
 
 ## C. Parity and dimension counts (§5–§6)
 
@@ -138,7 +142,7 @@ at a nonzero parameter.
   File `FramesAudit/TheoremE.lean`.
 - [ ] F5. Theorem A, necessity, via Theorem C (some window of degree `q − p ≤ n` fails) instead of Theorem B.
   Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without topology.
-  It inherits whatever F3 assumes about Lemma 5.1. File `FramesAudit/TheoremA.lean` (extend).
+  It inherits whatever F3 assumes about Lemma 5.1. File `FramesAudit/TheoremANecessity.lean`.
 
 ## G. Not planned
 

@@ -1,5 +1,12 @@
 # Frame sets: Lean verification
 
+[![Roadmap: which results of the paper are proved in Lean, and the status of every work item](docs/roadmap.svg)](ROADMAP.md)
+
+**[Interactive map](https://claude.ai/artifact/66UjTACFWPVFs3n5aobyG8)** (external link, claude.ai): the same roadmap. Selecting an item shows its full
+statement, its Lean file, its verified theorems and what it needs. CI redraws the picture after every verified build
+of `main`. The repository also has the interactive page itself at [`docs/roadmap.html`](docs/roadmap.html), which
+reads ROADMAP.md and the status live from `main` when it is opened in a browser from a downloaded copy.
+
 This folder holds a Lean 4 + Mathlib (v4.35.0) project, `FramesAudit`, that formalizes results of
 
 > *Sharp universal frame criteria and missing-Hermite multiwindow systems*, Checkpoint 3 (4 Nov 2026),
