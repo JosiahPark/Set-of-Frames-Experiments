@@ -125,8 +125,9 @@ at a nonzero parameter.
 - [x] E1a. The square completion `|e^{−β(t+is−k)²}| = e^{γs²} exp[−u(t − k − (v/u)s)²]` with `u = ℜβ`,
   `v = ℑβ`, `γ = |β|²/u`. File `FramesAudit/Gaussian.lean`.
   - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `gaussGamma`, `norm_exp_gauss_shift`.
-- [ ] E1b. The leading coefficient `(−2β)^j` of `D^j φ_β / φ_β` (a polynomial of degree `j`).
+- [x] E1b. The leading coefficient `(−2β)^j` of `D^j φ_β / φ_β` (a polynomial of degree `j`).
   File `FramesAudit/GaussianDerivative.lean`.
+  - Done 2026-12-09 (CI run 48348637453: 42 of 42 theorems, standard axioms only): `gaussDerivPoly`, `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`D^j e^{−βz²} = P_j(z) e^{−βz²}` on `ℂ`, `deg P_j = j`, leading coefficient `(−2β)^j`).
 - [ ] E2. The Gaussian series `F(z) = ∑ c_k e^{−β(z−k)²}` for bounded `c`: entire (locally uniform
   convergence of all derivatives), the growth bound `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, the
   quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0`.

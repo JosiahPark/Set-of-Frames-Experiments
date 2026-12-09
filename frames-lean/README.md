@@ -33,11 +33,11 @@ named hypotheses.
 | Dimension counts in the proofs of Theorems C and E (§5–6), including `E_r = −1, 2` and the excess of one | **Proved** (arithmetic, given the trace formulas of C1–C2 as definitions) | `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`, `missingParitySum_eq`, `theoremE_excess_*` (`ParityCounts.lean`) |
 | Lemma 5.1 for `m = 1` and for square pencils (`k = 1`, the degree-2 and 3 construction) | **Proved** | `column_family_degenerate`, `square_pencil_singular` (`PencilObstruction.lean`) |
 | Lemma 5.1, general case | Not yet (roadmap D3) | none |
-| Square-completion identity for complex Gaussians (§3) | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`) |
+| Gaussian identities of §3: square completion; `D^j e^{−βz²} = P_j e^{−βz²}` with `deg P_j = j`, leading coefficient `(−2β)^j` | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`); `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`GaussianDerivative.lean`) |
 | §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
-| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E1b–E6, the reflection traces C1–C2, Lemma 5.1 in general (D3) | none |
+| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6, the reflection traces C1–C2, Lemma 5.1 in general (D3) | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
 No frame statement is proved yet. The items above are the combinatorial, arithmetic and linear-algebra steps of
