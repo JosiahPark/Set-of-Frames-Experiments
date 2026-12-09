@@ -30,12 +30,13 @@ open Finset
 
 /-- `∑_{e ∈ E} #{x ∈ E : x < e} = 0 + 1 + ⋯ + (|E| − 1)`. -/
 theorem sum_card_filter_lt (E : Finset ℕ) :
-    ∑ e ∈ E, (E.filter (· < e)).card = ∑ i ∈ range E.card, i := by
+    ∑ e ∈ E, (E.filter (fun x => x < e)).card = ∑ i ∈ range E.card, i := by
   induction E using Finset.induction_on_max with
   | empty => simp
   | insert a s ha ih =>
     have hna : a ∉ s := fun h => lt_irrefl a (ha a h)
-    have h1 : (insert a s).filter (· < a) = s := by
+    have h1 : ((insert a s).filter (fun x => x < a)).card = s.card := by
+      congr 1
       ext x
       simp only [mem_filter, mem_insert]
       constructor
@@ -44,8 +45,11 @@ theorem sum_card_filter_lt (E : Finset ℕ) :
         · exact hx
       · intro hx
         exact ⟨Or.inr hx, ha x hx⟩
-    have h2 : ∀ e ∈ s, (insert a s).filter (· < e) = s.filter (· < e) := by
+    have h2 : ∑ e ∈ s, ((insert a s).filter (fun x => x < e)).card
+        = ∑ e ∈ s, (s.filter (fun x => x < e)).card := by
+      apply sum_congr rfl
       intro e he
+      congr 1
       ext x
       simp only [mem_filter, mem_insert]
       constructor
@@ -54,14 +58,21 @@ theorem sum_card_filter_lt (E : Finset ℕ) :
         · exact ⟨hx, hlt⟩
       · rintro ⟨hx, hlt⟩
         exact ⟨Or.inr hx, hlt⟩
-    rw [sum_insert hna, card_insert_of_notMem hna, sum_range_succ, h1, sum_congr rfl h2, ih]
+    have h3 : ∑ e ∈ insert a s, ((insert a s).filter (fun x => x < e)).card
+        = ((insert a s).filter (fun x => x < a)).card
+          + ∑ e ∈ s, ((insert a s).filter (fun x => x < e)).card :=
+      sum_insert hna
+    have h4 : ∑ i ∈ range (insert a s).card, i = ∑ i ∈ range s.card, i + s.card := by
+      rw [card_insert_of_notMem hna]
+      exact sum_range_succ (fun i => i) s.card
+    rw [h3, h1, h2, ih, h4]
     omega
 
 /-- `#{x ∈ E : x < e} + #{x < e : x ∉ E} = e`. -/
 theorem card_filter_lt_add_card_gap (E : Finset ℕ) (e : ℕ) :
-    (E.filter (· < e)).card + ((range e).filter (fun x => ¬ x ∈ E)).card = e := by
+    (E.filter (fun x => x < e)).card + ((range e).filter (fun x => ¬ x ∈ E)).card = e := by
   have h := card_filter_add_card_filter_not (s := range e) (fun x => x ∈ E)
-  have h1 : (range e).filter (fun x => x ∈ E) = E.filter (· < e) := by
+  have h1 : (range e).filter (fun x => x ∈ E) = E.filter (fun x => x < e) := by
     ext x
     simp only [mem_filter, mem_range]
     exact and_comm
