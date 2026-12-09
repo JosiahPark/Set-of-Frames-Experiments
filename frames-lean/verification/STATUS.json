@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-08 21:57 UTC",
-  "commit": "e6c9fce8163802a8b97fdc304a787dec1e4934ed",
+  "checked_at": "2026-12-09 16:21 UTC",
+  "commit": "d24c0227a65977011075bb30cea0bbac9c94feed",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 9,
-  "verified": 9,
+  "theorems": 40,
+  "verified": 40,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -90,6 +90,312 @@
     {
       "file": "FramesAudit/DegreeProfile.lean",
       "theorem": "Frames.profileMu_missingProfile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfileLarge.lean",
+      "theorem": "Frames.jetMult_eq_of_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfileLarge.lean",
+      "theorem": "Frames.jetMult_eventually_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/DegreeProfileLarge.lean",
+      "theorem": "Frames.jetMult_missingProfile_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Gabor.lean",
+      "theorem": "Frames.Lattice.area_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Gabor.lean",
+      "theorem": "Frames.Lattice.rect_area",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Gabor.lean",
+      "theorem": "Frames.isFrame_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Gabor.lean",
+      "theorem": "Frames.tfShift_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Gaussian.lean",
+      "theorem": "Frames.norm_exp_gauss_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCount.lean",
+      "theorem": "Frames.sum_card_filter_lt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCount.lean",
+      "theorem": "Frames.card_filter_lt_add_card_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCount.lean",
+      "theorem": "Frames.jetMult_le_sum_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremC_counts_even",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremC_counts_odd",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremC_counts_k_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.sum_range_neg_one_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.missingParitySum_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremE_excess_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremE_excess_even_even",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremE_excess_even_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremE_excess_critical_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ParityCounts.lean",
+      "theorem": "Frames.theoremE_excess_critical_even",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/PencilObstruction.lean",
+      "theorem": "Frames.column_family_degenerate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/PencilObstruction.lean",
+      "theorem": "Frames.square_pencil_singular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/PositiveExample.lean",
+      "theorem": "Frames.quadGauss_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/PositiveExample.lean",
+      "theorem": "Frames.quadGauss_pos_of_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.polyGauss_mem_V",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.natDegree_hermiteC",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.hermiteC_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.missingProfile_mem_degreeSet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.missingProfile_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Windows.lean",
+      "theorem": "Frames.degreeSet_missingHermiteSpan",
       "axioms": [
         "propext",
         "Classical.choice",
