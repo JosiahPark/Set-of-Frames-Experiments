@@ -41,7 +41,7 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 9 December 2026 it lists 42 of 42 theorems verified with only Lean's standard axioms; 15 of 29 roadmap items
+  On 9 December 2026 it lists 42 of 42 theorems verified with only Lean's standard axioms; 15 of 30 roadmap items
   are done.
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1, the degree profile $0,\dots,r-2,r$ of the
