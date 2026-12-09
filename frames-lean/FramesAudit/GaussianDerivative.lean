@@ -63,7 +63,11 @@ theorem iteratedDeriv_gauss (β : ℂ) (j : ℕ) :
     have h1 := (gaussDerivPoly β j).hasDerivAt z
     have h2 : HasDerivAt (fun z : ℂ => -β * z ^ 2) (-β * ((2 : ℕ) * z ^ (2 - 1))) z :=
       (hasDerivAt_pow 2 z).const_mul (-β)
-    have h4 := h1.mul h2.cexp
+    have h4 : HasDerivAt (fun y => (gaussDerivPoly β j).eval y * Complex.exp (-β * y ^ 2))
+        ((derivative (gaussDerivPoly β j)).eval z * Complex.exp (-β * z ^ 2)
+          + (gaussDerivPoly β j).eval z
+            * (Complex.exp (-β * z ^ 2) * (-β * ((2 : ℕ) * z ^ (2 - 1))))) z :=
+      h1.mul h2.cexp
     rw [h4.deriv]
     simp only [gaussDerivPoly, eval_add, eval_mul, eval_C, eval_X]
     norm_num
