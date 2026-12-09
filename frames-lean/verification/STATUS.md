@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-09 16:21 UTC at commit `d24c0227a659`.
+Checked 2026-12-09 16:29 UTC at commit `8569ad0d73b6`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 40 of 40
+- Theorems verified with standard axioms only: 42 of 42
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -28,6 +28,8 @@ Checked 2026-12-09 16:21 UTC at commit `d24c0227a659`.
 | FramesAudit/Gabor.lean | `Frames.isFrame_iff` | verified (standard axioms only) |
 | FramesAudit/Gabor.lean | `Frames.tfShift_apply` | verified (standard axioms only) |
 | FramesAudit/Gaussian.lean | `Frames.norm_exp_gauss_shift` | verified (standard axioms only) |
+| FramesAudit/GaussianDerivative.lean | `Frames.gaussDerivPoly_natDegree_leadingCoeff` | verified (standard axioms only) |
+| FramesAudit/GaussianDerivative.lean | `Frames.iteratedDeriv_gauss` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.sum_card_filter_lt` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.card_filter_lt_add_card_gap` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.jetMult_le_sum_sub` | verified (standard axioms only) |
