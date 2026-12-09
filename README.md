@@ -29,6 +29,24 @@ Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. Se
 
 > These are AI-assisted research drafts with written proofs. They have not been peer reviewed.
 
+## Non-Steiner complex ETFs (candidate family)
+
+From [`non-steiner-etf-family.pdf`](non-steiner-etf-family.pdf) (September 2026 research draft; novelty review open).
+
+A concrete candidate construction for a recursive family of non-Steiner complex equiangular tight frames, built from unrestricted block assembly of complex Hadamards and positive-diagonal Hermitian Hadamards. The construction and inequivalence statements have proofs. A targeted literature search did not locate this unrestricted block construction or the resulting parameter families (not exhaustive).
+
+For every $r \ge 1$ it produces a generically non-Steiner family with
+
+$$
+N_r = 16 \cdot 4^r,\quad n_r = \sqrt{N_r} = 2^{r+2},\quad d_r = \frac{N_r(N_r-1)}{2},\quad \kappa_r = \frac{r+1}{2} N_r - 8\cdot 2^r + 1.
+$$
+
+The first family ($r=1$) consists of 64 equiangular lines in $\mathbb{C}^{28}$ with generic real parameter dimension 49 (after quotienting by unitaries and individual phases). Generic members are not equivalent to any standard Steiner ETF with these parameters, not equivalent to an ordinary tensor product of smaller positive-diagonal Hermitian Hadamards, and genuinely variable.
+
+These numerical parameters $(N,d)$ were already known; the potential novelty is the construction and its non-Steiner deformation families. The non-tensor theorem is proved for the first family (order 64) and is not asserted at every recursive level.
+
+> AI-assisted research draft with written proofs. Not peer reviewed. No priority claim.
+
 ## Lean verification
 
 [![Lean roadmap: which results of the paper are proved in Lean, and the status of every work item](frames-lean/docs/roadmap.svg)](frames-lean/ROADMAP.md)
