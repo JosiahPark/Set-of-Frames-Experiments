@@ -90,7 +90,7 @@ theorem degreeSet_missingHermiteSpan (r : ℕ) :
         natDegree_hermiteC]
     have hpair : Set.Pairwise
         {i | i ∈ (Finset.univ : Finset (Fin r)) ∧ c i • hermiteC (missingProfile r i) ≠ 0}
-        (Ne on (degree ∘ fun s => c s • hermiteC (missingProfile r s))) := by
+        (Function.onFun Ne (degree ∘ fun s => c s • hermiteC (missingProfile r s))) := by
       intro i hi j hj hij
       have hci : c i ≠ 0 := fun h => hi.2 (by rw [h, zero_smul])
       have hcj : c j ≠ 0 := fun h => hj.2 (by rw [h, zero_smul])
