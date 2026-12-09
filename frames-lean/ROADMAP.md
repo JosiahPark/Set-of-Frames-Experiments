@@ -42,20 +42,23 @@ complex-analytic step of the paper's own argument would be checked in between. T
 
 ## A. Definitions and named analytic inputs
 
-- [ ] A1. Gabor systems. Define `tfShift (x ω : ℝ) (g : ℝ → ℂ) : ℝ → ℂ := fun t ↦ exp(2πiωt) g(t − x)`; a
+- [x] A1. Gabor systems. Define `tfShift (x ω : ℝ) (g : ℝ → ℂ) : ℝ → ℂ := fun t ↦ exp(2πiωt) g(t − x)`; a
   lattice as `A : Matrix (Fin 2) (Fin 2) ℝ` with `det A ≠ 0`, area `|det A|`; and
   `IsFrame (G : ι → (ℝ → ℂ)) (Λ)` by the frame inequality for all `f` in `L²(ℝ)`
   (`MeasureTheory.MemLp f 2`), with `⟨f, π(λ)g⟩ = ∫ f · conj(π(λ)g)` and the sum a `tsum` over `Λ × ι`.
   Unfolding lemmas only. File `FramesAudit/Gabor.lean`.
-- [ ] A2. Polynomial–Gaussian windows. `polyGauss (P : Polynomial ℂ) (c : ℂ) : ℝ → ℂ`; the space `V_n(c)` as
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): definitions `tfShift`, `l2Inner`, `Lattice` (`area`, `point`, `rect`), `IsFrame`; lemmas `Lattice.area_pos`, `Lattice.rect_area`, `isFrame_iff`, `tfShift_apply`.
+- [x] A2. Polynomial–Gaussian windows. `polyGauss (P : Polynomial ℂ) (c : ℂ) : ℝ → ℂ`; the space `V_n(c)` as
   a `Submodule`; the echelon-degree profile of a finite-dimensional space of polynomials (the degrees where
   `dim (W ⊓ degreeLE k)` increases) and its agreement with `missingProfile` for `span{h₀,…,h_{r−2},h_r}`.
   Hermite functions via `Polynomial.hermite`. File `FramesAudit/Windows.lean`.
-- [ ] A3. Named analytic inputs, as `Prop`-valued definitions to be passed as hypotheses, each with a docstring
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `polyGauss`, `polyGaussLin`, `V`, `degreeSet`, `hermiteC`, `missingHermiteSpan`; lemmas `polyGauss_mem_V`, `natDegree_hermiteC`, `hermiteC_ne_zero`, `missingProfile_injective`, `missingProfile_mem_degreeSet`, `degreeSet_missingHermiteSpan`. The echelon profile is defined as the set of degrees of nonzero members; Hermite polynomials are the probabilists' `Polynomial.hermite`.
+- [x] A3. Named analytic inputs, as `Prop`-valued definitions to be passed as hypotheses, each with a docstring
   citing its source: `BoundedKernelCriterion` (Lemma 2.1 / [1, Prop. 2.1] / [5, Thms 2.1, 6.1]);
   `MetaplecticCovariance` (§2: frame property, degree filtration and parity transfer from rectangular to
   arbitrary lattices of the same area); `DensityNecessity` (no frame at area `> r` for `r` windows, and the
   area-one exclusion). No theorem here. File `FramesAudit/Inputs.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `IsBoundedKernel`, `BoundedKernelCriterion`, `IsDegreeParityPreserving`, `MetaplecticCovariance`, `DensityNecessity` (definitions only; the exact sampling form of Lemma 2.1 must be checked against [1, Prop. 2.1] when it is used).
 
 ## B. Degree-profile and area arithmetic
 
@@ -68,12 +71,17 @@ complex-analytic step of the paper's own argument would be checked in between. T
   region of Theorem E); for coprime `0 < p < q`, `q − p > 1 ⟺ p/q ≠ 1 − 1/N` for all `N ≥ 2` (Theorem A with
   `n = 1` ⟺ the Lyubarskii–Nes form of the `h₁` answer). File `FramesAudit/AreaArithmetic.lean`.
   - Done 2026-12-08 (CI run 48149950557: 9 of 9 theorems, standard axioms only): `lt_jetMult_missing_iff`, `one_lt_sub_iff_forall_ne`.
-- [ ] B3. Combinatorial core of Lemma 3.1. For a finite set `D = {d₁ < ⋯ < d_r} ⊆ ℕ` and `N`, the minimum of
-  `∑ e − N(N−1)/2` over `N`-element sets `E ⊆ ℕ` with `E ∩ D = ∅` equals `jetMult d N`, attained by the first
-  `N` elements of `ℕ \ D`. File `FramesAudit/JetCount.lean`.
-- [ ] B4. Large-`N` form: `m_N = rN − μ` once `N ≥ d_s − s` for every `s` (used for irrational areas in the
+- [-] B3. Combinatorial core of Lemma 3.1 (split into B3a, B3b).
+- [x] B3a. Lower bound: for strictly increasing `d` and a finite `E ⊆ ℕ` avoiding every `d s`,
+  `∑_{e ∈ E} e − N(N−1)/2 ≥ jetMult d N` with `N = |E|`. This is the inequality Lemma 3.1 uses.
+  File `FramesAudit/JetCount.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `sum_card_filter_lt`, `card_filter_lt_add_card_gap`, `jetMult_le_sum_sub`.
+- [ ] B3b. Sharpness (optional, not used later): the bound is attained by the first `N` elements of `ℕ \ D`.
+  File `FramesAudit/JetCountSharp.lean`.
+- [x] B4. Large-`N` form: `m_N = rN − μ` once `N ≥ d_s − s` for every `s` (used for irrational areas in the
   proof of Theorem D), and `m_N = rN − μ` for all `N ≥ 1` when the profile is `0, …, r−2, r`.
   File `FramesAudit/DegreeProfileLarge.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `jetMult_eq_of_le`, `jetMult_eventually_eq`, `jetMult_missingProfile_eq`.
 
 ## C. Parity and dimension counts (§5–§6)
 
@@ -83,35 +91,42 @@ complex-analytic step of the paper's own argument would be checked in between. T
   File `FramesAudit/ReflectionTrace.lean`.
 - [ ] C2. Half-period reflection `y_j ↦ y_{−j−1}`: trace `t̃_m(σ) = σ` (`m` odd), `0` (`m` even), and the
   eigenspace dimensions. File `FramesAudit/ReflectionTrace.lean`.
-- [ ] C3. Dimension counts in the proof of Theorem C: with `n = q − p`, for `n = 2k` (`x = α/2`, `σ = −1`,
+- [x] C3. Dimension counts in the proof of Theorem C: with `n = q − p`, for `n = 2k` (`x = α/2`, `σ = −1`,
   `η = 1`) the input and output dimensions are `m = (p+1)/2` and `ℓ = (q−1)/2 = m + k − 1`; for `n = 2k + 1`
   (`x = 0`, `σ = η = 1`) `m = (p + t_p(1))/2`, `ℓ = (q − t_q(1))/2 = m + k − 1`. Pure arithmetic on top of C1–C2.
   File `FramesAudit/ParityCounts.lean`.
-- [ ] C4. Dimension excess in the proof of Theorem E: the window-parity sum `E_r = −1` (`r` odd), `2` (`r` even)
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `reflTrace`, `halfReflTrace`, `eigDim` (definitions), `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`. The trace formulas enter as definitions; that they are traces is C1–C2.
+- [x] C4. Dimension excess in the proof of Theorem E: the window-parity sum `E_r = −1` (`r` odd), `2` (`r` even)
   for a parity basis of `𝒰_r`; for `p = rq − 1` and the three listed choices of `(x, σ, η)`, and for `δ = r`,
   `dim(input) − dim(permissible outputs) = 1`. File `FramesAudit/ParityCounts.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `sum_range_neg_one_pow`, `missingParitySum_eq`, `totalOutDim` (the paper's closed form of the total output dimension), `theoremE_excess_odd`, `theoremE_excess_even_even`, `theoremE_excess_even_odd`, `theoremE_excess_critical_odd`, `theoremE_excess_critical_even`.
 
 ## D. The rectangular matrix-space obstruction (Lemma 5.1)
 
 Lemma 5.1: every `(k+1)`-dimensional linear family of `(m+k−1) × m` complex matrices has a rank-deficient member
 at a nonzero parameter.
 
-- [ ] D1. Case `m = 1`: `k + 1` vectors in `ℂᵏ` are linearly dependent. File `FramesAudit/PencilObstruction.lean`.
-- [ ] D2. Case `k = 1` (square pencils, the case behind the "finite construction in degrees two and three"):
-  for `m × m` complex `A, B` with `m ≥ 1`, some `(s, t) ≠ 0` has `det (sA + tB) = 0`. Via the homogeneous
-  polynomial `det (sA + tB)` of degree `m` and algebraic closedness of `ℂ`.
+- [x] D1. Case `m = 1`: `k + 1` vectors in `ℂᵏ` are linearly dependent. File `FramesAudit/PencilObstruction.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `column_family_degenerate`.
+- [x] D2. Case `k = 1` (square pencils, the case behind the "finite construction in degrees two and three"):
+  for `m × m` complex `A, B` with `m ≥ 1`, some `(s, t) ≠ 0` has `det (sA + tB) = 0`. If `B` is singular take
+  `(0, 1)`; otherwise an eigenvalue `μ` of `B⁻¹A` (algebraic closedness of `ℂ`) gives `(1, −μ)`.
   File `FramesAudit/PencilObstruction.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `square_pencil_singular`.
 - [ ] D3. General case. The paper uses Chern classes. A Mathlib-feasible route is algebraic: the maximal minors
   of a `(m+k−1) × m` matrix of linear forms in `k + 1` variables cut out a projective set of dimension `≥ 0`
   (Eagon–Northcott height bound `≤ k` plus the projective Nullstellensatz). This is substantial. If it is not
   done, Lemma 5.1 enters Section F as the named hypothesis `RectangularPencilObstruction m k`.
-  File `FramesAudit/PencilObstruction.lean`.
+  File `FramesAudit/PencilObstructionGeneral.lean`.
 
 ## E. The analytic core (§3)
 
-- [ ] E1. Gaussian identities: the square completion `|e^{−β(t+is−k)²}| = e^{γs²} exp[−u(t − k − (v/u)s)²]`
-  with `u = ℜβ`, `v = ℑβ`, `γ = |β|²/u`; and the leading coefficient `(−2β)^j` of `D^j φ_β / φ_β`.
-  File `FramesAudit/Gaussian.lean`.
+- [-] E1. Gaussian identities (split into E1a, E1b).
+- [x] E1a. The square completion `|e^{−β(t+is−k)²}| = e^{γs²} exp[−u(t − k − (v/u)s)²]` with `u = ℜβ`,
+  `v = ℑβ`, `γ = |β|²/u`. File `FramesAudit/Gaussian.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `gaussGamma`, `norm_exp_gauss_shift`.
+- [ ] E1b. The leading coefficient `(−2β)^j` of `D^j φ_β / φ_β` (a polynomial of degree `j`).
+  File `FramesAudit/GaussianDerivative.lean`.
 - [ ] E2. The Gaussian series `F(z) = ∑ c_k e^{−β(z−k)²}` for bounded `c`: entire (locally uniform
   convergence of all derivatives), the growth bound `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, the
   quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0`.
@@ -152,8 +167,9 @@ at a nonzero parameter.
 
 ## H. The explicit example (§7)
 
-- [ ] H1. Positivity: if `λ₋ < 0` then `(t² − λ₋)e^{−πt²} > 0` for all real `t`; with the stated bracket for
+- [x] H1. Positivity: if `λ₋ < 0` then `(t² − λ₋)e^{−πt²} > 0` for all real `t`; with the stated bracket for
   `λ₋` as a hypothesis. File `FramesAudit/PositiveExample.lean`.
+  - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `quadGauss_pos`, `quadGauss_pos_of_bracket`.
 - [ ] H2. The interval certificate in the kernel: bracket the truncated Gaussian sums `S_d` for `|ℓ| ≤ 3`
   with rational bounds on `exp`, the tail bound `< 10^{−220}`, `det B₀ > 0` and the discriminant `> 0`.
   Feasible but costly without `native_decide`. Optional. File `FramesAudit/IntervalCertificate.lean`.

@@ -41,11 +41,16 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  At commit `e6c9fce` it lists 9 of 9 theorems verified with only Lean's standard axioms.
-- **Proved so far:** arithmetic steps of the proofs only. These are the closed forms of $m_N$ and $\mu$, the passage
-  from Theorem D's criterion $m_q>p$ to Theorem E's region, and the equivalence
-  $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the Faulhuber–Petersen form of the $h_1$ answer.
-  **No frame statement is proved yet.**
+  On 9 December 2026 it lists 40 of 40 theorems verified with only Lean's standard axioms; 13 of 29 roadmap items
+  are done.
+- **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
+  forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1, the degree profile $0,\dots,r-2,r$ of the
+  missing-Hermite span, the parity dimension counts of Theorems C and E, Lemma 5.1 for $m=1$ and for square pencils,
+  the Gaussian square completion, positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to
+  Theorem E's region, and the equivalence $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the
+  Faulhuber–Petersen form of the $h_1$ answer. Gabor frames and the windows are defined, and the analytic inputs
+  (Lemma 2.1, metaplectic covariance, density) are stated as named hypotheses.
+  **No frame statement is proved yet.** See the table in [`frames-lean/README.md`](frames-lean/README.md).
 - **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
   every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the
   Gröchenig–Romero–Stöckler kernel criterion, metaplectic covariance and the density theorem). Theorem B (Chern

@@ -25,13 +25,23 @@ named hypotheses.
 
 | Paper result | Status in Lean | Lean statements |
 |---|---|---|
-| `m_N`, `μ` closed forms (§3 scalar case, §6 first sentence) | **Proved** | `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`, `profileMu_missingProfile` (`DegreeProfile.lean`) |
+| `m_N`, `μ` closed forms (§3 scalar case, §6 first sentence); `m_N = rN − μ` for large `N` | **Proved** | `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`, `profileMu_missingProfile` (`DegreeProfile.lean`); `jetMult_eq_of_le`, `jetMult_eventually_eq`, `jetMult_missingProfile_eq` (`DegreeProfileLarge.lean`) |
 | Region of Theorem E from the criterion `m_q > p` of Theorem D | **Proved** (arithmetic only) | `lt_jetMult_missing_iff` (`AreaArithmetic.lean`) |
 | `q − p > 1` ⟺ `p/q ≠ 1 − 1/N` (Theorem A at `n = 1` vs. the Lyubarskii–Nes / Faulhuber–Petersen form) | **Proved** (arithmetic only) | `one_lt_sub_iff_forall_ne` (`AreaArithmetic.lean`) |
-| Theorems A, C, D, E | Not yet. Planned as conditional theorems on named analytic inputs (roadmap F) | none |
+| Lemma 3.1, counting step: `∑ e − N(N−1)/2 ≥ m_N` for index sets avoiding the profile | **Proved** (the combinatorial step; the Wronskian part is E3–E4) | `jetMult_le_sum_sub` (`JetCount.lean`) |
+| Degree profile of `𝒰_r = span{h₀,…,h_{r−2},h_r}` is `0,…,r−2,r` (§6) | **Proved** (probabilists' Hermite polynomials) | `degreeSet_missingHermiteSpan` (`Windows.lean`) |
+| Dimension counts in the proofs of Theorems C and E (§5–6), including `E_r = −1, 2` and the excess of one | **Proved** (arithmetic, given the trace formulas of C1–C2 as definitions) | `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`, `missingParitySum_eq`, `theoremE_excess_*` (`ParityCounts.lean`) |
+| Lemma 5.1 for `m = 1` and for square pencils (`k = 1`, the degree-2 and 3 construction) | **Proved** | `column_family_degenerate`, `square_pencil_singular` (`PencilObstruction.lean`) |
+| Lemma 5.1, general case | Not yet (roadmap D3) | none |
+| Square-completion identity for complex Gaussians (§3) | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`) |
+| §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
+| Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
+| Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
+| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E1b–E6, the reflection traces C1–C2, Lemma 5.1 in general (D3) | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
-No frame statement is proved yet. The items above are arithmetic steps of the paper's proofs.
+No frame statement is proved yet. The items above are the combinatorial, arithmetic and linear-algebra steps of
+the paper's proofs, the definitions, and the named analytic inputs.
 
 ## Build
 
