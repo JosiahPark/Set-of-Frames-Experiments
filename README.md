@@ -50,7 +50,6 @@ These numerical parameters $(N,d)$ were already known; the potential novelty is 
 ## Lean verification
 
 [![Lean roadmap: which results of the paper are proved in Lean, and the status of every work item](frames-lean/docs/roadmap.svg)](frames-lean/ROADMAP.md)
-[![Steklov Lean map (build 2026-11-18, 964/964 theorems pass)](steklov-lean-map.png)](steklov-lean-map.png)
 
 **[Interactive map](https://claude.ai/artifact/66UjTACFWPVFs3n5aobyG8)** (external link, claude.ai). Click the picture for the statements of the items.
 
