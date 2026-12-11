@@ -54,8 +54,6 @@ These numerical parameters $(N,d)$ were already known; the potential novelty is 
 
 **[Interactive map](https://claude.ai/artifact/66UjTACFWPVFs3n5aobyG8)** (external link, claude.ai). Click the picture for the statements of the items.
 
-> **Temporary issue:** Lean 4.37 build error (see issue). The Steklov map above is from an earlier successful build (2026-11-18).
-
 [`frames-lean/`](frames-lean/) is a Lean 4 + Mathlib (v4.35.0) project, `FramesAudit`, that checks statements of
 Checkpoint 3. It follows the stealth project's conventions: one file per roadmap item, no `sorry` or escape hatches,
 and statements of the paper that are not proved allowed only as named hypotheses.
