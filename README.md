@@ -11,6 +11,20 @@ Research drafts on frames: Gabor frame sets of polynomial–Gaussian and Hermite
 | [`frames-lean/`](frames-lean/) | Lean 4 + Mathlib verification of statements from Checkpoint 3, in the style of the stealth project ([roadmap](frames-lean/ROADMAP.md)) |
 | [`non-steiner-etf-family.pdf`](non-steiner-etf-family.pdf) | *A candidate recursive family of non-Steiner complex ETFs* (Sep 2026 draft) |
 
+## Reproduce the positive non-frame example
+
+Run `python3 experiments/check_section7.py` from the repository root (Python 3.9+, no packages required).
+The [checker](experiments/check_section7.py) refines both §7 root brackets to width $10^{-60}$.
+
+At area $3/5$, Theorem A guarantees a frame for every nonzero window in $V_1(\pi)$.
+Theorem B caps the dimension of such a space at two. Adding the quadratic term gives a
+three-dimensional space, and §7 exhibits a failing member that is strictly positive everywhere.
+
+The [rectangular extension](frame-sets-results.md#reproducing-the-example-and-varying-the-rectangle)
+covers $ab=3/5$ and $1\le\pi/b^2\le5.27$, including the square. Each rectangle admits its own
+positive counterexample. This calculation uses interval arithmetic and the scalar kernel criterion.
+It is separate from the manuscript and Lean verification.
+
 ## Gabor frame-set results at a glance
 
 Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. See [`frame-sets-results.md`](frame-sets-results.md) for the precise statements.
@@ -58,7 +72,7 @@ The worked tables, every supporting lemma and the list of open questions are in 
 
 From [`non-steiner-etf-family.pdf`](non-steiner-etf-family.pdf) (September 2026 research draft; novelty review open).
 
-A concrete candidate construction for a recursive family of non-Steiner complex equiangular tight frames, built from unrestricted block assembly of complex Hadamards and positive-diagonal Hermitian Hadamards. The construction and inequivalence statements have proofs. A targeted literature search did not locate this unrestricted block construction or the resulting parameter families (not exhaustive).
+A concrete candidate construction for a recursive family of non-Steiner complex equiangular tight frames, built from unrestricted block assembly of complex Hadamards and positive-diagonal Hermitian Hadamards. The draft reports proofs of construction and inequivalence, but the uploaded excerpt omits them. A targeted literature search did not locate this unrestricted block construction or the resulting parameter families (not exhaustive).
 
 For every $r \ge 1$ it produces a generically non-Steiner family with
 
