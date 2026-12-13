@@ -7,7 +7,7 @@ Research drafts on frames: Gabor frame sets of polynomial–Gaussian and Hermite
 | File | Description |
 |---|---|
 | [`frame-sets-checkpoint-03.pdf`](frame-sets-checkpoint-03.pdf) | *Sharp universal frame criteria and missing-Hermite multiwindow systems*, Checkpoint 3 (4 Nov 2026) |
-| [`frame-sets-results.md`](frame-sets-results.md) | Theorems A–E from Checkpoint 3 and how they compare with Faulhuber–Petersen's frame set of $h_1$ |
+| [`frame-sets-results.md`](frame-sets-results.md) | All results of Checkpoint 3: Theorems A–E, the supporting lemmas, the §7 example, worked tables, open questions, and the comparison with Faulhuber–Petersen's frame set of $h_1$ |
 | [`frames-lean/`](frames-lean/) | Lean 4 + Mathlib verification of statements from Checkpoint 3, in the style of the stealth project ([roadmap](frames-lean/ROADMAP.md)) |
 | [`non-steiner-etf-family.pdf`](non-steiner-etf-family.pdf) | *A candidate recursive family of non-Steiner complex ETFs* (Sep 2026 draft) |
 
@@ -27,6 +27,31 @@ Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. Se
   extends it to all lattices. Theorems A–E also cover higher degrees, complex Gaussian exponents and multiwindow systems.
   The manuscript does **not** determine the frame set of a single $h_n$ for $n\ge2$.
 
+### More results from Checkpoint 3
+
+- **Theorem A, restated.** The rational areas below one where some window in $V_n(c)$ fails are exactly $1-k/q$ with
+  $1\le k\le n$ and $\gcd(k,q)=1$. Degree 1 adds $1/2, 2/3, 3/4,\dots$, degree 2 adds $1/3, 3/5, 5/7,\dots$, and degree 3
+  adds $1/4, 2/5, 4/7, 5/8,\dots$
+- **Area one.** No scalar window in $M^1$ is a frame at area one (Theorem B with $p=q=1$).
+- **Irrational areas.** Below one, every nonzero polynomial multiple of a fixed Gaussian is a frame generator. This space is
+  infinite-dimensional, while at rational area $p/q$ the cap is $q-p$, attained by $V_{q-p-1}(c)$.
+- **Explicit positive counterexample (§7).** $g_-(t)=(t^2-\lambda_-)e^{-\pi t^2}$ with
+  $-0.000859194838060<\lambda_-<-0.000859194838059$ is strictly positive and is **not** a frame on
+  $\sqrt{3/5}\,\mathbb{Z}\times\sqrt{3/5}\,\mathbb{Z}$ (area $3/5$). The constant is certified with 75-digit interval
+  arithmetic and a tail bound below $10^{-220}$.
+- **Degrees two and three.** At areas with $q-p\in\{2,3\}$, every generalized eigenvalue $z$ of an explicit square
+  Gaussian-sum pencil, $\det(B_n-zB_0)=0$, gives a non-frame window $(t^n-zt^{\varepsilon})e^{-\beta t^2}$.
+- **Key lemmas.** Lemma 3.1: the Wronskian of $N$ translates vanishes to order at least $m_N$ (common-jet multiplicity).
+  Lemma 3.2: an oblique zero count, $m\le L\alpha$. Lemma 5.1: every $(k+1)$-dimensional linear family of
+  $(m+k-1)\times m$ complex matrices has a rank-deficient nonzero member. The Chern number behind Theorem B is
+  $c_{n+1}(K)=\binom{q-1}{n}\omega h^n\ne0$.
+- **Theorem E for small $r$.** $\{h_0,h_1,h_2,h_4\}$ is a frame exactly for areas below 4 other than $3, 7/2, 11/3, 15/4,\dots$
+  In general the system is a frame at every area below $r-1$, and the excluded areas $r-1/q$ accumulate only at $r$.
+- **Undecided cases.** For $\{h_0,h_3\}$ or $\{h_1,h_2\}$, Theorem D gives a frame at irrational areas below 2 and at $p/q$ with
+  $p\le2q-3$. It leaves $1, 4/3, 3/2, 8/5, 5/3, 7/4,\dots$ open.
+
+The worked tables, every supporting lemma and the list of open questions are in [`frame-sets-results.md`](frame-sets-results.md).
+
 > These are AI-assisted research drafts with written proofs. They have not been peer reviewed.
 
 ## Non-Steiner complex ETFs (candidate family)
@@ -38,12 +63,20 @@ A concrete candidate construction for a recursive family of non-Steiner complex 
 For every $r \ge 1$ it produces a generically non-Steiner family with
 
 $$
-N_r = 16 \cdot 4^r,\quad n_r = \sqrt{N_r} = 2^{r+2},\quad d_r = \frac{N_r(N_r-1)}{2},\quad \kappa_r = \frac{r+1}{2} N_r - 8\cdot 2^r + 1.
+N_r = 16 \cdot 4^r,\quad n_r = \sqrt{N_r} = 2^{r+2},\quad d_r = \frac{n_r(n_r-1)}{2},\quad \kappa_r = \frac{r+1}{2} N_r - 8\cdot 2^r + 1.
 $$
+
+| $r$ | Lines $N_r$ | Ambient dimension $d_r$ | Family dimension $\kappa_r$ |
+|---|---|---|---|
+| 1 | 64 | 28 | 49 |
+| 2 | 256 | 120 | 353 |
+| 3 | 1024 | 496 | 1985 |
 
 The first family ($r=1$) consists of 64 equiangular lines in $\mathbb{C}^{28}$ with generic real parameter dimension 49 (after quotienting by unitaries and individual phases). Generic members are not equivalent to any standard Steiner ETF with these parameters, not equivalent to an ordinary tensor product of smaller positive-diagonal Hermitian Hadamards, and genuinely variable.
 
-These numerical parameters $(N,d)$ were already known; the potential novelty is the construction and its non-Steiner deformation families. The non-tensor theorem is proved for the first family (order 64) and is not asserted at every recursive level.
+These numerical parameters $(N,d)$ were already known: $N=n^2$ lines in dimension $n(n-1)/2$ is the Steiner ETF built from the complete graph $K_n$ (the $2$-$(n,2,1)$ design). The potential novelty is the construction and its non-Steiner deformation families. The non-tensor theorem is proved for the first family (order 64) and is not asserted at every recursive level.
+
+The PDF in this repository currently holds the status page and the start of the statement of Theorem 1 (the four-block construction). The rest of Theorem 1, its proof, the inequivalence and non-tensor results, the parameter count and the recursion are not yet in the file.
 
 > AI-assisted research draft with written proofs. Not peer reviewed. No priority claim.
 
