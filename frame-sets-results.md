@@ -233,6 +233,54 @@ including a difference of two sums, is below $8(12+17/10)^2e^{-5(12-17/10)^2}<10
 $\det B_0\approx0.5901702995080481$ and discriminant $\approx0.00931688251051974$, both strictly positive. The counterexample
 coefficients are the exact values $\lambda_\pm$. Rounding them to decimals is not claimed to preserve frame failure.
 
+### Reproducing the example and varying the rectangle
+
+**Computational extension to §7.** Fix $ab=3/5$ with $a,b>0$. For each rectangle with
+$1\le\beta=\pi/b^2\le5.27$, the calculation below gives a strictly positive window
+$(t^2-\lambda)e^{-\pi t^2}$ that fails on $a\mathbb Z\times b\mathbb Z$.
+The coefficient depends on the rectangle. This is an additional computer-assisted argument,
+outside Checkpoint 3 and the Lean audit. The endpoints are convenient bounds for this check.
+We do not claim they are sharp.
+
+Run [the checker](experiments/check_section7.py) from the repository root with Python 3.9 or later.
+It uses only the standard library.
+
+~~~sh
+python3 experiments/check_section7.py
+~~~
+
+**Why the two rows suffice.** Keep $x=3/10$ in scaled coordinates and use $x/b$ in the
+[bounded-kernel criterion](#pre-gramian-criterion-2). Put $u_j=x+3j/5$. Then
+
+$b^2g(x/b+aj-k/b)=((u_j-k)^2-b^2\lambda)e^{-\beta(u_j-k)^2}.$
+
+Take $(c_0,c_1,c_2)=(v,w,-w)$ and extend by $c_{k+3}=-c_k$. This sequence is bounded and even.
+Write $y_j$ for the sum of the right side against $c_k$. Grouping by residues modulo three gives
+
+$\binom{y_0}{y_1}=(B_2-b^2\lambda B_0)\binom{v}{w},$
+
+using the matrices above with the new $\beta$. Since $u_{j+5}=u_j+3$ and $u_{4-j}=3-u_j$,
+evenness and the sign change give $y_{j+5}=-y_j$ and $y_{4-j}=-y_j$. Thus $y_2=0$ and
+the first two equations imply all the others. A singular pencil supplies a nonzero $(v,w)$.
+
+**What the checker establishes.** It covers the full parameter interval by seven closed subintervals.
+On each it encloses both determinants and checks $\det B_0>0>\det B_2$.
+Consequently $\det(B_2-zB_0)$ is a real quadratic with positive leading coefficient and negative
+constant term. Its roots have opposite signs. Take the negative root $z_-$ and set
+$\lambda=z_-/b^2$. This gives strict positivity everywhere and the kernel above proves failure
+under the scalar criterion. For the square, $b^2=3/5$, the checker also tests opposite signs at
+both pairs of published endpoints and refines each bracket to width $10^{-60}$.
+
+**Error control.** The script uses 260 decimal places of fixed-point interval arithmetic with
+outward rounding. It bounds $\pi$ by Machin's formula and alternating arctangent sums, and
+bounds exponentials by alternating Taylor sums after division of the argument by $4096$,
+followed by twelve squarings. To cover smaller $\beta$ it retains $|\ell|\le8$. For
+$j=|\ell|\ge9$ each summand is bounded by
+
+$M_j=(3j+1.7)^2 e^{-(3j-1.7)^2},\qquad M_{j+1}/M_j\le2e^{-160}<1/2.$
+
+Both tails together cost at most $4M_9$ per sum, hence at most $8M_9<10^{-220}$ per matrix entry.
+
 ## Worked tables
 
 These tables substitute small values into Theorems A, D and E. They are not separate claims of the manuscript. Every entry
@@ -256,7 +304,7 @@ window of degree exactly $n$ and parity $(-1)^n$. The §7 example sits at $3/5$ 
 
 ### Theorem E: excluded areas for small $r$
 
-| $r$ | Windows | Frame exactly at | Excluded areas below $r$ |
+| $r$ | Windows | Start with this range | Remove these areas |
 |---|---|---|---|
 | 1 | $h_1$ | $0<\delta<1$ | $1/2,\ 2/3,\ 3/4,\ 4/5,\dots$ |
 | 2 | $h_0,h_2$ | $0<\delta<2$ | $1,\ 3/2,\ 5/3,\ 7/4,\ 9/5,\dots$ |
@@ -271,7 +319,7 @@ So the system is a frame at every area below $r-1$. Between $r-1$ and $r$ the ex
 |---|---|---|---|---|---|
 | $0,1,\dots,r-1$ | $h_0,\dots,h_{r-1}$ | $0$ | $rN$ | every $\delta<r$ | Yes. Agrees with [5, Cor. 6.4] |
 | $0,\dots,r-2,r$ | $h_0,\dots,h_{r-2},h_r$ | $1$ | $rN-1$ | $\delta<r$, $\delta\ne r-1/q$ | Yes, by Theorem E |
-| $n$ (one window) | $P e^{-ct^2}$, $\deg P=n$ | $n$ | $\max\{0,N-n\}$ | $\delta<1$ with $q-p>n$ | Yes for the class $V_n(c)$, by Theorems A and C |
+| $n$ (one window) | $P e^{-ct^2}$, $\deg P=n$ | $n$ | $\max\{0,N-n\}$ | $\delta<1$ irrational or rational with $q-p>n$ | Yes for the class $V_n(c)$, by Theorems A and C |
 | $0,3$ | $h_0,h_3$ | $2$ | $N+\max\{0,N-2\}$ | irrational $\delta<2$; $p/q$ with $p\le 2q-3$ | Not decided |
 | $1,2$ | $h_1,h_2$ | $2$ | $2N-2$ | irrational $\delta<2$; $p/q$ with $p\le 2q-3$ | Not decided |
 
