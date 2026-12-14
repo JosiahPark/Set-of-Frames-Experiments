@@ -50,7 +50,9 @@ theorem poly_gauss_isBigO (Q : ℂ[X]) {a : ℂ} (ha : a.re < 0) (b : ℂ) :
     rw [Polynomial.eval_eq_sum_range, Finset.sum_mul]
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [h]
-  exact IsBigO.sum fun i _ => (monomial_gauss_isBigO i ha b).const_mul_left (Q.coeff i)
+  refine (IsBigO.sum (s := Finset.range (Q.natDegree + 1)) fun i _ =>
+    (monomial_gauss_isBigO i ha b).const_mul_left (Q.coeff i)).congr_left fun x => ?_
+  simp only [Finset.sum_apply]
 
 theorem polyGauss_shift_eq (c : ℂ) (P : ℂ[X]) {β : ℝ} (hβ : β ≠ 0) (y x : ℝ) :
     polyGauss c P (y - x / β) =
