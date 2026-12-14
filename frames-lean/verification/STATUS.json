@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-14 20:13 UTC",
-  "commit": "290a4d33d5a9875a3ecb434a4c086978db067574",
+  "checked_at": "2026-12-14 20:21 UTC",
+  "commit": "77e6140bfc81e98d6bd0b3ce67f23261c1e8c390",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 188,
-  "verified": 188,
+  "theorems": 202,
+  "verified": 202,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -250,6 +250,76 @@
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_neg_of_parity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.twistedTau_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.twistedTau_gaussTranslates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.gaussTranslates_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.linearIndependent_gaussTranslates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.exists_int_of_exp_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.injective_exp_of_irrational",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussTranslatesIndependent.lean",
+      "theorem": "Frames.injective_exp_of_rat",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -1873,6 +1943,76 @@
     {
       "file": "FramesAudit/WronskianGaussian.lean",
       "theorem": "Frames.norm_gaussWronskian_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.wronskian_congr_of_eventuallyEq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.wronskian_mul_left_of_analyticAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.wronskian_cons_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.exists_dependence_of_wronskian_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.exists_wronskian_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.exists_gaussWronskian_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianNonzero.lean",
+      "theorem": "Frames.exists_gaussWronskian_ne_zero_of_irrational",
       "axioms": [
         "propext",
         "Classical.choice",

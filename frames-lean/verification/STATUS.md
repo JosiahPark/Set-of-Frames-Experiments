@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 20:13 UTC at commit `290a4d33d5a9`.
+Checked 2026-12-14 20:21 UTC at commit `77e6140bfc81`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 188 of 188
+- Theorems verified with standard axioms only: 202 of 202
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -36,6 +36,13 @@ Checked 2026-12-14 20:13 UTC at commit `290a4d33d5a9`.
 | FramesAudit/GaussSum.lean | `Frames.polyGauss_add` | verified (standard axioms only) |
 | FramesAudit/GaussSum.lean | `Frames.polyGauss_smul` | verified (standard axioms only) |
 | FramesAudit/GaussSum.lean | `Frames.polyGauss_neg_of_parity` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.twistedTau_apply` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.twistedTau_gaussTranslates` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.gaussTranslates_ne_zero` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.linearIndependent_gaussTranslates` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.exists_int_of_exp_eq` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.injective_exp_of_irrational` | verified (standard axioms only) |
+| FramesAudit/GaussTranslatesIndependent.lean | `Frames.injective_exp_of_rat` | verified (standard axioms only) |
 | FramesAudit/Gaussian.lean | `Frames.norm_exp_gauss_shift` | verified (standard axioms only) |
 | FramesAudit/GaussianDerivative.lean | `Frames.gaussDerivPoly_natDegree_leadingCoeff` | verified (standard axioms only) |
 | FramesAudit/GaussianDerivative.lean | `Frames.iteratedDeriv_gauss` | verified (standard axioms only) |
@@ -199,3 +206,10 @@ Checked 2026-12-14 20:13 UTC at commit `290a4d33d5a9`.
 | FramesAudit/WronskianGaussian.lean | `Frames.sum_fin_val` | verified (standard axioms only) |
 | FramesAudit/WronskianGaussian.lean | `Frames.gaussWronskian_add_tau` | verified (standard axioms only) |
 | FramesAudit/WronskianGaussian.lean | `Frames.norm_gaussWronskian_le` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.wronskian_congr_of_eventuallyEq` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.wronskian_mul_left_of_analyticAt` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.wronskian_cons_one` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.exists_dependence_of_wronskian_eq_zero` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.exists_wronskian_ne_zero` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.exists_gaussWronskian_ne_zero` | verified (standard axioms only) |
+| FramesAudit/WronskianNonzero.lean | `Frames.exists_gaussWronskian_ne_zero_of_irrational` | verified (standard axioms only) |
