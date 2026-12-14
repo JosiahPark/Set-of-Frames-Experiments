@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1322" width="960" height="1322" role="img" aria-labelledby="rm-t rm-d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="rm-t">Frame sets Lean roadmap: 27 of 36 items done</title>
+<title id="rm-t">Frame sets Lean roadmap: 30 of 38 items done</title>
 <desc id="rm-d">Theorem A: in progress; Theorem C: from named hypotheses; Theorem D: in progress; Theorem E: in progress; Theorem B: open; Profile and area arithmetic: proved; Lemma 3.1: in progress; Lemma 3.2: open; Lemma 5.1: proved; §7 example: in progress.</desc>
 <style>.bg{fill:#f6f7f4}.band{fill:#e9ebe5}.box{fill:#fff;stroke:#d0d4cc}.tt{font-size:17px;font-weight:600;fill:#1d2430}.sm{font-size:12px;fill:#5d6675}.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;fill:#5d6675}.ref{font-size:11px;fill:#5d6675}.rn{font-size:13px;font-weight:600;fill:#1d2430}.rs{font-size:11px;fill:#5d6675}.st{font-size:11px;font-weight:600;fill:#1d2430}.id{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:11.5px;font-weight:600;fill:#1d2430}.nm{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:11px;fill:#1d2430}.ct{font-size:10px;font-weight:600;letter-spacing:.06em;fill:#5d6675}.ct.nx{fill:#2b4a7a}.next{stroke:#2b4a7a;stroke-width:2}.dash{stroke-dasharray:4 3}.g{fill:#2e8a57}.a{fill:#c48413}.s{fill:#8b93a1}.gs{stroke:#2e8a57}.as{stroke:#c48413}.ss{stroke:#8b93a1}.v{fill:#6a3fb5}.vs{stroke:#6a3fb5}.rv{fill:#e8def8;stroke:#6a3fb5;stroke-width:1.5}.rg{fill:#d7eedf;stroke:#2e8a57;stroke-width:1.5}.ra{fill:#f7e6c2;stroke:#c48413;stroke-width:1.5}.ro{fill:#e3e6ea;stroke:#8b93a1;stroke-width:1.5;stroke-dasharray:4 3}.ic{fill:none;stroke-width:1.6}.ck{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme: dark){.bg{fill:#14181f}.band{fill:#1a1f27}.box{fill:#1b2029;stroke:#2e3542}.tt,.rn,.st,.id,.nm{fill:#e4e7ec}.sm,.lbl,.ref,.rs,.ct{fill:#9aa3b2}.ct.nx{fill:#8fb0e6}.next{stroke:#8fb0e6}.g{fill:#5cc08a}.a{fill:#e6a93c}.s{fill:#8e97a6}.gs{stroke:#5cc08a}.as{stroke:#e6a93c}.ss{stroke:#8e97a6}.rg{fill:#1e3a2b;stroke:#5cc08a}.ra{fill:#3d3018;stroke:#e6a93c}.ro{fill:#262c36;stroke:#8e97a6}.v{fill:#b79cf0}.vs{stroke:#b79cf0}.rv{fill:#2d2440;stroke:#b79cf0}.ck{stroke:#14181f}}</style>
 <rect class="bg" x="0" y="0" width="960" height="1322"/>
 <text x="20" y="34" class="tt">Frame sets Lean roadmap</text>
-<text x="20" y="54" class="sm">27 of 36 roadmap items done · 178 of 178 Lean theorems verified, all pass the axiom audit · build 2026-12-14 20:07 UTC</text>
+<text x="20" y="54" class="sm">30 of 38 roadmap items done · 188 of 188 Lean theorems verified, all pass the axiom audit · build 2026-12-14 20:13 UTC</text>
 <circle class="g" cx="26" cy="72" r="6"/><path class="ck" d="M23.2 72.2 l2 2 l3.8 -4.4"/>
 <text x="37" y="76" class="sm">done or proved: compiled, standard axioms only</text>
 <circle class="ic vs" cx="359" cy="72" r="5.2"/><circle class="v" cx="359" cy="72" r="3"/>
@@ -165,7 +165,7 @@
 <circle class="g" cx="407.2" cy="713" r="5"/><path class="ck" d="M404.4 713.2 l2 2 l3.8 -4.4"/>
 <text x="417.2" y="716.5" class="ct">DONE</text>
 <rect class="band" x="20" y="746" width="920" height="196" rx="6"/>
-<text x="30" y="765" class="lbl">E. THE ANALYTIC CORE (§3) · 8 OF 12 DONE</text>
+<text x="30" y="765" class="lbl">E. THE ANALYTIC CORE (§3) · 11 OF 14 DONE</text>
 <text x="930" y="765" class="ref" text-anchor="end">§3</text>
 <rect class="box" x="30.0" y="776" width="173.6" height="46" rx="4"/>
 <text x="38.0" y="794" class="id">E1</text>
@@ -207,27 +207,37 @@
 <text x="431.8" y="848" class="nm">F ≢ 0</text>
 <circle class="g" cx="407.2" cy="863" r="5"/><path class="ck" d="M404.4 863.2 l2 2 l3.8 -4.4"/>
 <text x="417.2" y="866.5" class="ct">DONE</text>
-<rect class="box next" x="574.8" y="830" width="173.6" height="46" rx="4"/>
+<rect class="box" x="574.8" y="830" width="173.6" height="46" rx="4"/>
 <text x="582.8" y="848" class="id">E3</text>
 <text x="606.2" y="848" class="nm">Wronskians</text>
-<circle class="ic ss" cx="588.8" cy="863" r="4.2"/>
-<text x="598.8" y="866.5" class="ct">OPEN</text>
-<text x="740.4" y="866.5" class="ct nx" text-anchor="end">NEXT</text>
+<circle class="g" cx="588.8" cy="863" r="5"/><path class="ck" d="M586.0 863.2 l2 2 l3.8 -4.4"/>
+<text x="598.8" y="866.5" class="ct">DONE</text>
 <rect class="box" x="756.4" y="830" width="173.6" height="46" rx="4"/>
-<text x="764.4" y="848" class="id">E4</text>
-<text x="787.8" y="848" class="nm">Lemma 3.1 analytic</text>
-<circle class="ic ss" cx="770.4" cy="863" r="4.2"/>
-<text x="780.4" y="866.5" class="ct">OPEN</text>
+<text x="764.4" y="848" class="id">E3a</text>
+<text x="795.0" y="848" class="nm">Wronskian, common…</text>
+<circle class="g" cx="770.4" cy="863" r="5"/><path class="ck" d="M767.6 863.2 l2 2 l3.8 -4.4"/>
+<text x="780.4" y="866.5" class="ct">DONE</text>
 <rect class="box" x="30.0" y="884" width="173.6" height="46" rx="4"/>
-<text x="38.0" y="902" class="id">E5</text>
-<text x="61.4" y="902" class="nm">Wronskian ≢ 0</text>
-<circle class="ic ss" cx="44.0" cy="917" r="4.2"/>
-<text x="54.0" y="920.5" class="ct">OPEN</text>
-<rect class="box" x="211.6" y="884" width="173.6" height="46" rx="4"/>
-<text x="219.6" y="902" class="id">E6</text>
-<text x="243.0" y="902" class="nm">Lemma 3.2 zero count</text>
+<text x="38.0" y="902" class="id">E3b</text>
+<text x="68.6" y="902" class="nm">W_N quasi-periodi…</text>
+<circle class="g" cx="44.0" cy="917" r="5"/><path class="ck" d="M41.2 917.2 l2 2 l3.8 -4.4"/>
+<text x="54.0" y="920.5" class="ct">DONE</text>
+<rect class="box next" x="211.6" y="884" width="173.6" height="46" rx="4"/>
+<text x="219.6" y="902" class="id">E4</text>
+<text x="243.0" y="902" class="nm">Lemma 3.1 analytic</text>
 <circle class="ic ss" cx="225.6" cy="917" r="4.2"/>
 <text x="235.6" y="920.5" class="ct">OPEN</text>
+<text x="377.2" y="920.5" class="ct nx" text-anchor="end">NEXT</text>
+<rect class="box" x="393.2" y="884" width="173.6" height="46" rx="4"/>
+<text x="401.2" y="902" class="id">E5</text>
+<text x="424.6" y="902" class="nm">Wronskian ≢ 0</text>
+<circle class="ic ss" cx="407.2" cy="917" r="4.2"/>
+<text x="417.2" y="920.5" class="ct">OPEN</text>
+<rect class="box" x="574.8" y="884" width="173.6" height="46" rx="4"/>
+<text x="582.8" y="902" class="id">E6</text>
+<text x="606.2" y="902" class="nm">Lemma 3.2 zero count</text>
+<circle class="ic ss" cx="588.8" cy="917" r="4.2"/>
+<text x="598.8" y="920.5" class="ct">OPEN</text>
 <rect class="band" x="20" y="950" width="920" height="142" rx="6"/>
 <text x="30" y="969" class="lbl">F. ASSEMBLY (CONDITIONAL ON SECTION A3) · 2 OF 6 DONE</text>
 <text x="930" y="969" class="ref" text-anchor="end">Thms A, C–E</text>

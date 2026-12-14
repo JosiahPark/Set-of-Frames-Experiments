@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 20:07 UTC at commit `7e5891c6536c`.
+Checked 2026-12-14 20:13 UTC at commit `290a4d33d5a9`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 178 of 178
+- Theorems verified with standard axioms only: 188 of 188
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -189,3 +189,13 @@ Checked 2026-12-14 20:07 UTC at commit `7e5891c6536c`.
 | FramesAudit/Windows.lean | `Frames.missingProfile_mem_degreeSet` | verified (standard axioms only) |
 | FramesAudit/Windows.lean | `Frames.missingProfile_injective` | verified (standard axioms only) |
 | FramesAudit/Windows.lean | `Frames.degreeSet_missingHermiteSpan` | verified (standard axioms only) |
+| FramesAudit/Wronskian.lean | `Frames.wronskian_def` | verified (standard axioms only) |
+| FramesAudit/Wronskian.lean | `Frames.wronskian_comp_add_const` | verified (standard axioms only) |
+| FramesAudit/Wronskian.lean | `Frames.wronskian_const_mul` | verified (standard axioms only) |
+| FramesAudit/Wronskian.lean | `Frames.sum_range_eq_sum_fin_ite` | verified (standard axioms only) |
+| FramesAudit/Wronskian.lean | `Frames.wronskian_mul_left` | verified (standard axioms only) |
+| FramesAudit/WronskianGaussian.lean | `Frames.differentiable_gaussTranslates` | verified (standard axioms only) |
+| FramesAudit/WronskianGaussian.lean | `Frames.sum_fin_cast_mul_two` | verified (standard axioms only) |
+| FramesAudit/WronskianGaussian.lean | `Frames.sum_fin_val` | verified (standard axioms only) |
+| FramesAudit/WronskianGaussian.lean | `Frames.gaussWronskian_add_tau` | verified (standard axioms only) |
+| FramesAudit/WronskianGaussian.lean | `Frames.norm_gaussWronskian_le` | verified (standard axioms only) |

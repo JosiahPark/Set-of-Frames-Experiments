@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-14 20:07 UTC",
-  "commit": "7e5891c6536ce9f2ddf7bbece0269a519f0a335e",
+  "checked_at": "2026-12-14 20:13 UTC",
+  "commit": "290a4d33d5a9875a3ecb434a4c086978db067574",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 178,
-  "verified": 178,
+  "theorems": 188,
+  "verified": 188,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1773,6 +1773,106 @@
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.degreeSet_missingHermiteSpan",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Wronskian.lean",
+      "theorem": "Frames.wronskian_def",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Wronskian.lean",
+      "theorem": "Frames.wronskian_comp_add_const",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Wronskian.lean",
+      "theorem": "Frames.wronskian_const_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Wronskian.lean",
+      "theorem": "Frames.sum_range_eq_sum_fin_ite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Wronskian.lean",
+      "theorem": "Frames.wronskian_mul_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianGaussian.lean",
+      "theorem": "Frames.differentiable_gaussTranslates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianGaussian.lean",
+      "theorem": "Frames.sum_fin_cast_mul_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianGaussian.lean",
+      "theorem": "Frames.sum_fin_val",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianGaussian.lean",
+      "theorem": "Frames.gaussWronskian_add_tau",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/WronskianGaussian.lean",
+      "theorem": "Frames.norm_gaussWronskian_le",
       "axioms": [
         "propext",
         "Classical.choice",
