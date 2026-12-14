@@ -32,12 +32,12 @@ The paper uses tools at three very different distances from current Mathlib.
 | Tier | What | Plan |
 |---|---|---|
 | 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 |
-| 2. Provable with substantial work | Wronskians of analytic functions and their vanishing order (Lemma 3.1), the oblique zero count via Jensen's formula (Lemma 3.2), quasi-periodicity of the Gaussian series `F`, the general Lemma 5.1 | Sections D3, E2–E6 |
+| 2. Provable with substantial work | Wronskians of analytic functions and their vanishing order (Lemma 3.1), the oblique zero count via Jensen's formula (Lemma 3.2), quasi-periodicity of the Gaussian series `F`, the general Lemma 5.1 (done, D3) | Sections D3, E2–E6 |
 | 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
 
 So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
 **modulo named analytic inputs**. Those inputs are the bounded-kernel criterion (Lemma 2.1), metaplectic
-covariance and the density theorem, and possibly the general Lemma 5.1. Every combinatorial, algebraic and
+covariance and the density theorem; the general Lemma 5.1 is proved (D3). Every combinatorial, algebraic and
 complex-analytic step of the paper's own argument would be checked in between. Theorem B is not planned.
 
 ## A. Definitions and named analytic inputs
@@ -116,11 +116,14 @@ at a nonzero parameter.
   `(0, 1)`; otherwise an eigenvalue `μ` of `B⁻¹A` (algebraic closedness of `ℂ`) gives `(1, −μ)`.
   File `FramesAudit/PencilObstruction.lean`.
   - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `square_pencil_singular`.
-- [ ] D3. General case. The paper uses Chern classes. A Mathlib-feasible route is algebraic: the maximal minors
-  of a `(m+k−1) × m` matrix of linear forms in `k + 1` variables cut out a projective set of dimension `≥ 0`
-  (Eagon–Northcott height bound `≤ k` plus the projective Nullstellensatz). This is substantial. If it is not
-  done, Lemma 5.1 enters Section F as the named hypothesis `RectangularPencilObstruction m k`.
-  File `FramesAudit/PencilObstructionGeneral.lean`.
+- [x] D3. General case. The paper uses Chern classes, which Mathlib does not have. The proof here is elementary:
+  the `n = m + k − 1` rows are bilinear forms of bidegree `(1,1)` in `(t, v) ∈ ℂ^{k+1} × ℂ^m`. If they had no
+  common zero with `t ≠ 0, v ≠ 0`, the Nullstellensatz would put a power of every `tⱼvₗ` in the ideal `J` they
+  generate, so `J` would contain all of bidegree `(p,p)` for large `p`. But adding one form of bidegree `(1,1)`
+  lowers the codimension of `J` in bidegree `(p,p)` by at most the previous codimension in degree `p − 1`, so
+  after `n` forms the dimension `≍ p^{m+k−1}` of bidegree `(p,p)` would be bounded by an `n`-fold cumulative
+  sum of a function with finite support, `O(p^{n−1})`. File `FramesAudit/PencilObstructionGeneral.lean`.
+  - Done 2026-12-14 (CI run 49202285358: 155 of 155 theorems, standard axioms only): `pencil_core` (any `n ≤ k + m − 1`, `n ≥ 1`), `rectangularPencilObstruction`, `lemma51 : Lemma51`, with the steps `comp_mem_span`, `finrank_step`, `codim_step`, `chain`, `iterate_cum_le`, `card_le_finrank`, `XX_mem_radical`, `D_le_span`. Also `theoremC'` and `theoremC_exact'`: Theorem C without the hypothesis `Lemma51`.
 
 ## E. The analytic core (§3)
 
@@ -160,13 +163,13 @@ at a nonzero parameter.
   - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only): `poly_gauss_isBigO`, `polyGauss_shift_isBigO`, `summable_polyGauss_shift`, `polyGauss_neg_of_parity`.
 - [x] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
   being exactly `n` from F2. File `FramesAudit/TheoremC.lean`.
-  - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only), conditional: `theoremC` gives, on every lattice of reduced area `p/q < 1`, a nonzero `P` of degree `≤ q − p` and parity `(−1)^(q−p)` whose window is not a frame, from `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 as the named hypothesis `Lemma51` (matrix form `RectangularPencilObstruction m k`). `theoremC_exact` adds the degree exactly `q − p` from the named hypothesis `RationalSufficiency` (the rational half of Theorem A's sufficiency, F2), as the paper does. Also `theoremC_rect_even`, `theoremC_rect_odd` (the §5 Bloch argument on `αℤ × βℤ`), `pencil_abstract`, `exists_pencil_kernel` (the case `k = 0` needs no hypothesis), `degParity_symm_parity`. Removing `Lemma51` needs D3; removing `RationalSufficiency` needs F2.
+  - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only), conditional: `theoremC` gives, on every lattice of reduced area `p/q < 1`, a nonzero `P` of degree `≤ q − p` and parity `(−1)^(q−p)` whose window is not a frame, from `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 as the named hypothesis `Lemma51` (matrix form `RectangularPencilObstruction m k`). `theoremC_exact` adds the degree exactly `q − p` from the named hypothesis `RationalSufficiency` (the rational half of Theorem A's sufficiency, F2), as the paper does. Also `theoremC_rect_even`, `theoremC_rect_odd` (the §5 Bloch argument on `αℤ × βℤ`), `pencil_abstract`, `exists_pencil_kernel` (the case `k = 0` needs no hypothesis), `degParity_symm_parity`. Removing `RationalSufficiency` needs F2. Since D3, `theoremC'` and `theoremC_exact'` (`PencilObstructionGeneral.lean`) no longer assume `Lemma51`.
 - [ ] F4. Theorem E: sufficiency from F1 and B2, failure from C4, area `≥ r` from `DensityNecessity`; its
   `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
   File `FramesAudit/TheoremE.lean`.
 - [ ] F5. Theorem A, necessity, via Theorem C (some window of degree `q − p ≤ n` fails) instead of Theorem B.
   Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without topology.
-  It inherits whatever F3 assumes about Lemma 5.1. File `FramesAudit/TheoremANecessity.lean`.
+  Lemma 5.1 is proved (D3). File `FramesAudit/TheoremANecessity.lean`.
 
 ## G. Not planned
 

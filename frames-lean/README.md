@@ -33,18 +33,18 @@ named hypotheses.
 | Dimension counts in the proofs of Theorems C and E (§5–6), including `E_r = −1, 2` and the excess of one | **Proved** | `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`, `missingParitySum_eq`, `theoremE_excess_*` (`ParityCounts.lean`) |
 | Reflection traces of §5: on `σ`-twisted `m`-periodic sequences (dimension `m`), `c ↦ c(−·)` has trace `t_m(σ)` and `y_j ↦ y_{−j−1}` has trace `t̃_m(σ)`; their `η`-eigenspaces have dimension `(m + η t)/2` | **Proved** | `finrank_twisted`, `trace_twistedRefl`, `trace_twistedHalfRefl`, `finrank_eigenspace_twistedRefl`, `finrank_eigenspace_twistedHalfRefl` (`ReflectionTrace.lean`) |
 | Lemma 5.1 for `m = 1` and for square pencils (`k = 1`, the degree-2 and 3 construction) | **Proved** | `column_family_degenerate`, `square_pencil_singular` (`PencilObstruction.lean`) |
-| Lemma 5.1, general case | Not yet (roadmap D3) | none |
+| Lemma 5.1, general case | **Proved** (Nullstellensatz and a bigraded dimension count instead of Chern classes) | `rectangularPencilObstruction`, `lemma51` (`PencilObstructionGeneral.lean`) |
 | Gaussian identities of §3: square completion; `D^j e^{−βz²} = P_j e^{−βz²}` with `deg P_j = j`, leading coefficient `(−2β)^j` | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`); `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`GaussianDerivative.lean`) |
 | §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
-| Theorem C (parity-refined endpoint sharpness), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 (`Lemma51`); "degree exactly `n`" also on `RationalSufficiency` (Theorem A's rational sufficiency, F2). the proof uses Lemma 5.1 only when `q − p ≥ 2` | `theoremC`, `theoremC_exact`, `theoremC_rect_even`, `theoremC_rect_odd` (`TheoremC.lean`) |
+| Theorem C (parity-refined endpoint sharpness), all lattices | **Proved, conditional** on `BoundedKernelCriterion` and `MetaplecticCovariance`; "degree exactly `n`" also on `RationalSufficiency` (Theorem A's rational sufficiency, F2). Lemma 5.1, which it uses when `q − p ≥ 2`, is proved | `theoremC'`, `theoremC_exact'` (`PencilObstructionGeneral.lean`); `theoremC`, `theoremC_exact`, `theoremC_rect_even`, `theoremC_rect_odd` (`TheoremC.lean`, with Lemma 5.1 as hypothesis) |
 | Absolute convergence of `∑ₖ aₖ P(y − k/β) e^{−c(y−k/β)²}` for bounded `(aₖ)` | **Proved** | `polyGauss_shift_isBigO`, `summable_polyGauss_shift` (`GaussSum.lean`) |
 | Theorems A, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6 | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
-The only frame statement proved is Theorem C, and only conditionally: its proof assumes Lemma 2.1, metaplectic
-covariance and Lemma 5.1, which are stated as named hypotheses and not proved. The other items are the
+The only frame statement proved is Theorem C, and only conditionally: its proof assumes Lemma 2.1 and metaplectic
+covariance, which are stated as named hypotheses and not proved. Lemma 5.1, its third input, is proved. The other items are the
 combinatorial, arithmetic and linear-algebra steps of the paper's proofs, the definitions, and the named analytic
 inputs.
 
