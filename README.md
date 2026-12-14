@@ -106,7 +106,7 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 14 December 2026 it lists 71 of 71 theorems verified with only Lean's standard axioms; 19 of 31 roadmap items
+  On 14 December 2026 it lists 108 of 108 theorems verified with only Lean's standard axioms; 21 of 32 roadmap items
   are done.
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
@@ -115,7 +115,10 @@ and statements of the paper that are not proved allowed only as named hypotheses
   Theorem E's region, and the equivalence $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the
   Faulhuber–Petersen form of the $h_1$ answer. Gabor frames and the windows are defined, and the analytic inputs
   (Lemma 2.1, metaplectic covariance, density) are stated as named hypotheses.
-  **No frame statement is proved yet.** See the table in [`frames-lean/README.md`](frames-lean/README.md).
+  **Theorem C is proved conditionally:** on every lattice of reduced area $p/q<1$ some nonzero window of degree
+  at most $n=q-p$ and parity $(-1)^n$ is not a frame, assuming Lemma 2.1, metaplectic covariance and Lemma 5.1 as
+  named hypotheses (degree exactly $n$ also assumes the rational half of Theorem A's sufficiency, as the paper
+  does). No other frame statement is proved yet. See the table in [`frames-lean/README.md`](frames-lean/README.md).
 - **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
   every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the
   Gröchenig–Romero–Stöckler kernel criterion, metaplectic covariance and the density theorem). Theorem B (Chern

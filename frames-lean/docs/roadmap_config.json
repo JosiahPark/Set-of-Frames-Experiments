@@ -42,7 +42,8 @@
   "B3a": "Lemma 3.1 counting bound",
   "B3b": "counting bound sharp",
   "E1a": "Gaussian square completion",
-  "E1b": "Gaussian derivative leading term"
+  "E1b": "Gaussian derivative leading term",
+  "F3a": "Gaussian sums, bounded coeffs"
  },
  "deps": {
   "A2": [
@@ -105,7 +106,8 @@
    "A3",
    "C3",
    "D3",
-   "F2"
+   "F2",
+   "F3a"
   ],
   "F4": [
    "F1",
@@ -124,6 +126,9 @@
   ],
   "E1b": [
    "E1a"
+  ],
+  "F3a": [
+   "A2"
   ]
  },
  "decision": [],
@@ -154,6 +159,7 @@
     "D1",
     "D2",
     "D3",
+    "F3a",
     "F3"
    ],
    "need": [],

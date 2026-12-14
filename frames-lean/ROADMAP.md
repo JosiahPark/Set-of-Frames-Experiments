@@ -154,8 +154,13 @@ at a nonzero parameter.
   `δ < r`, and at `δ = p/q` when `m_q > p`. File `FramesAudit/TheoremD.lean`.
 - [ ] F2. Theorem A, sufficiency (`r = 1` of F1 with `jetMult_scalar`), on all lattices given
   `MetaplecticCovariance`. File `FramesAudit/TheoremA.lean`.
-- [ ] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
+- [x] F3a. Gaussian sums with bounded coefficients: for `ℜc > 0`, `x ↦ P(y − x/β) e^{−c(y−x/β)²}` is
+  `O(|x|^{−2})`, so `∑ₖ aₖ g(y − k/β)` converges absolutely for bounded `(aₖ)`; linearity and parity of `polyGauss`.
+  File `FramesAudit/GaussSum.lean`.
+  - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only): `poly_gauss_isBigO`, `polyGauss_shift_isBigO`, `summable_polyGauss_shift`, `polyGauss_neg_of_parity`.
+- [x] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
   being exactly `n` from F2. File `FramesAudit/TheoremC.lean`.
+  - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only), conditional: `theoremC` gives, on every lattice of reduced area `p/q < 1`, a nonzero `P` of degree `≤ q − p` and parity `(−1)^(q−p)` whose window is not a frame, from `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 as the named hypothesis `Lemma51` (matrix form `RectangularPencilObstruction m k`). `theoremC_exact` adds the degree exactly `q − p` from the named hypothesis `RationalSufficiency` (the rational half of Theorem A's sufficiency, F2), as the paper does. Also `theoremC_rect_even`, `theoremC_rect_odd` (the §5 Bloch argument on `αℤ × βℤ`), `pencil_abstract`, `exists_pencil_kernel` (the case `k = 0` needs no hypothesis), `degParity_symm_parity`. Removing `Lemma51` needs D3; removing `RationalSufficiency` needs F2.
 - [ ] F4. Theorem E: sufficiency from F1 and B2, failure from C4, area `≥ r` from `DensityNecessity`; its
   `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
   File `FramesAudit/TheoremE.lean`.

@@ -38,11 +38,15 @@ named hypotheses.
 | §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
-| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6, Lemma 5.1 in general (D3) | none |
+| Theorem C (parity-refined endpoint sharpness), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 (`Lemma51`); "degree exactly `n`" also on `RationalSufficiency` (Theorem A's rational sufficiency, F2). the proof uses Lemma 5.1 only when `q − p ≥ 2` | `theoremC`, `theoremC_exact`, `theoremC_rect_even`, `theoremC_rect_odd` (`TheoremC.lean`) |
+| Absolute convergence of `∑ₖ aₖ P(y − k/β) e^{−c(y−k/β)²}` for bounded `(aₖ)` | **Proved** | `polyGauss_shift_isBigO`, `summable_polyGauss_shift` (`GaussSum.lean`) |
+| Theorems A, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6 | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
-No frame statement is proved yet. The items above are the combinatorial, arithmetic and linear-algebra steps of
-the paper's proofs, the definitions, and the named analytic inputs.
+The only frame statement proved is Theorem C, and only conditionally: its proof assumes Lemma 2.1, metaplectic
+covariance and Lemma 5.1, which are stated as named hypotheses and not proved. The other items are the
+combinatorial, arithmetic and linear-algebra steps of the paper's proofs, the definitions, and the named analytic
+inputs.
 
 ## Build
 
