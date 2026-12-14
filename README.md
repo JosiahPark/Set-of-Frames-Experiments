@@ -106,14 +106,14 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 14 December 2026 it lists 202 of 202 theorems verified with only Lean's standard axioms; 33 of 47 roadmap items
+  On 14 December 2026 it lists 231 of 231 theorems verified with only Lean's standard axioms; 37 of 48 roadmap items
   are done (that day E4, E6, F1 and F4 were split into smaller steps).
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
   missing-Hermite span, the parity dimension counts of Theorems C and E together with the reflection traces they rest on, Lemma 5.1 in general (by the Nullstellensatz and a dimension count, in place of the paper's Chern classes),
   the Gaussian square completion and the derivative formula $D^j e^{-\beta z^2}=P_j e^{-\beta z^2}$, the Gaussian series
   $F(z)=\sum_k c_k e^{-\beta(z-k)^2}$ of §3 (entire, $|F^{(j)}(t+is)|\le C_j(1+|s|)^j e^{\gamma s^2}$, quasi-periodic under
-  $\tau=i\pi/\beta$, and $F\not\equiv0$ when $c\ne0$), Wronskians of entire functions with the common-factor rule, the
+  $\tau=i\pi/\beta$, and $F\not\equiv0$ when $c\ne0$), Wronskians of entire functions with the common-factor rule, Lemma 3.1 (the Wronskian vanishes to order at least $m_N$ at a common jet; entire functions), the
   quasi-periodicity and growth of the Wronskian $W_N$ of the translates $F(\cdot-j\alpha)$, and $W_N\not\equiv0$ when the
   numbers $e^{2\pi ij\alpha}$ are distinct (the translates are independent, and independent analytic functions have a
   Wronskian $\not\equiv0$), positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to

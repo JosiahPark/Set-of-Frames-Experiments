@@ -25,11 +25,11 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
-Status 2026-12-14: 202 of 202 theorems verified with standard axioms only (CI run 49383255320). Sections A–D are
+Status 2026-12-14: 231 of 231 theorems verified with standard axioms only (CI run 49419762527). Sections A–D are
 done; Theorem C is proved from the named inputs `BoundedKernelCriterion` and `MetaplecticCovariance` alone, since
 Lemma 5.1 is proved (D3). Of the analytic core of §3, the Gaussian series, the Wronskian `W_N` and `W_N ≢ 0` are
-done (E1–E3, E5). What is left for Theorems A, D and E is the vanishing order of the Wronskian (Lemma 3.1, E4), the
-oblique zero count (Lemma 3.2, E6), and the assembly (F). On this date E4, E6, F1 and F4 were split into steps that
+done (E1–E3, E5), and so is Lemma 3.1 for entire functions (E4, `lemma31_order`). What is left for Theorems A, D
+and E is the oblique zero count (Lemma 3.2, E6), and the assembly (F). On this date E4, E6, F1 and F4 were split into steps that
 each fit one file: E4 into the order of a Wronskian, the rank-increase indices and Lemma 3.1 itself; E6 into a
 lattice sum, a circle average and Jensen's formula, which Mathlib v4.35.0 has; F1 into the passage from a bounded
 kernel to the Gaussian series, the key inequality `m_N ≤ Nδ`, and Theorem D; F4 into the multiwindow Bloch step
@@ -42,7 +42,7 @@ The paper uses tools at three very different distances from current Mathlib.
 | Tier | What | Plan |
 |---|---|---|
 | 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 (all done) |
-| 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F`, its growth and quasi-periodicity (E2); Wronskians of entire functions and `W_N ≢ 0` (E3, E5). Left: the vanishing order of a Wronskian (Lemma 3.1, E4); the oblique zero count (Lemma 3.2, E6), from Mathlib's Jensen formula and a lattice-sum estimate; the passage from Lemma 2.1's bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
+| 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F`, its growth and quasi-periodicity (E2); Wronskians of entire functions and `W_N ≢ 0` (E3, E5); Lemma 3.1, the vanishing order of the Wronskian (E4). Left: the oblique zero count (Lemma 3.2, E6), from Mathlib's Jensen formula and a lattice-sum estimate; the passage from Lemma 2.1's bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
 | 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
 
 So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
@@ -172,25 +172,28 @@ at a nonzero parameter.
   `W_N(z + τ) = e^{Nπ²/β − 2πiNz + πiαN(N−1)} W_N(z)` and the growth bound
   `|W_N(t + is)| ≤ C_N (1 + |s|)^{N(N−1)/2} e^{Nγs²}`. File `FramesAudit/WronskianGaussian.lean`.
   - Done 2026-12-14 (CI run 49381612032: 188 of 188 theorems, standard axioms only): `gaussTranslates`, `gaussWronskian` (definitions), `differentiable_gaussTranslates`, `sum_fin_cast_mul_two`, `sum_fin_val`, `gaussWronskian_add_tau`, `norm_gaussWronskian_le`.
-- [-] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
+- [x] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
   highest orders at `ζ`, the Wronskian of `N` analytic functions vanishes to order `≥ m_N`, via the
   rank-increase indices and B3a. The paper's proof: rank-increase indices of the jet rows, then Taylor
   elimination, then the counting step B3a (split into E4a, E4b, E4c).
-- [ ] E4a. The order of a Wronskian. For `f_j` analytic at `ζ` with `analyticOrderAt (f j) ζ ≥ e_j`, the entry
+- [x] E4a. The order of a Wronskian. For `f_j` analytic at `ζ` with `analyticOrderAt (f j) ζ ≥ e_j`, the entry
   `D^i f_j` has order `≥ e_j − i` (Mathlib's `AnalyticAt.analyticOrderAt_deriv_add_one`), so every term of the
   determinant, and hence `wronskian f`, has order `≥ ∑ e_j − N(N−1)/2` at `ζ`. Also the column rule
   `Wr(f · A) = det A · Wr(f)` for a constant matrix `A` (`g_j = ∑_k A_{kj} f_k`), which extends
   `wronskian_const_mul`. File `FramesAudit/WronskianOrder.lean`.
-- [ ] E4b. Rank-increase indices. For `f_j` analytic at `ζ`, let `R_i = (D^i f_j(ζ))_j ∈ ℂ^N` be the jet rows and
+  - Done 2026-12-14 (CI run 49419762527: 231 of 231 theorems, standard axioms only): `VanishesTo` with `.mono`, `.mul`, `.add`, `.const_mul`, `.sum`, `.prod`, `vanishesTo_const`, `vanishesTo_zero`, `iteratedDeriv_iteratedDeriv_eq`, `vanishesTo_iteratedDeriv`, `wronskian_vanishesTo`, `wronskian_comb`, `differentiable_comb`, `iteratedDeriv_comb`. Proved for entire `f_j`, in `FramesAudit/JetMultiplicity.lean` rather than `WronskianOrder.lean`.
+- [x] E4b. Rank-increase indices. For `f_j` analytic at `ζ`, let `R_i = (D^i f_j(ζ))_j ∈ ℂ^N` be the jet rows and
   `E` the set of `i` with `R_i ∉ span{R_0, …, R_{i−1}}`. Then `|E| ≤ N`; an index `d` with `R_d` in the span of
   the earlier rows is not in `E`; and some invertible `A` (column echelon form of the jet matrix) makes
   `g = f · A` satisfy `analyticOrderAt (g j) ζ ≥ e_j` for the elements `e_1 < … < e_{|E|}` of `E`, while the other
   `g_j` have zero jet at `ζ` and so vanish near `ζ`. File `FramesAudit/JetRank.lean`.
-- [ ] E4c. Lemma 3.1. If `Q_s(D) f_j (ζ) = 0` for all `j` and `s`, where `Q_s` has degree `d_s` and a nonzero
+  - Done 2026-12-14 (CI run 49419762527: 231 of 231 theorems, standard axioms only): `jetL`, `jetSub` (the filtration `W_k = {c : (∑ c_j f_j)^{(i)}(ζ) = 0, i < k}`), `mem_jetSub`, `jetSub_anti`, `IsJump`, `jetSub_succ_of_not_jump`, `finrank_le_finrank_inf_ker_add_one`, `finrank_le_card_jumps`, `exists_jetSub_eq_bot`, `not_jump_of_relation`. In `FramesAudit/JetMultiplicity.lean` rather than `JetRank.lean`; it uses the jump indices of `W_k` and a leading-term argument for `det A ≠ 0` instead of a column echelon form, and shows at least `N` jumps when the jets are independent.
+- [x] E4c. Lemma 3.1. If `Q_s(D) f_j (ζ) = 0` for all `j` and `s`, where `Q_s` has degree `d_s` and a nonzero
   leading coefficient and `d` is strictly increasing, then `analyticOrderAt (wronskian f) ζ ≥ jetMult d N`.
   Each relation puts `R_{d_s}` in the span of the earlier rows, so `E` avoids every `d_s`. If `|E| = N`, E4a and
   B3a (`jetMult_le_sum_sub`) give the bound; if `|E| < N`, the Wronskian vanishes near `ζ` (order `⊤`). No
   linear independence is assumed; that `W_N ≢ 0` is E5. File `FramesAudit/JetMultiplicity.lean`.
+  - Done 2026-12-14 (CI run 49419762527: 231 of 231 theorems, standard axioms only): `lemma31_jets`, `eventually_zero_of_iteratedDeriv_eq_zero`, `wronskian_eventually_zero_of_jet_zero`, `lemma31_order` (`analyticOrderAt (wronskian f) ζ ≥ jetMult d N`, no independence hypothesis), `lemma31`. Entire `f_j`; this is Lemma 3.1 of the paper for entire functions.
 - [-] E5. Non-vanishing of `W_N`: eigenvectors of the twisted translation with distinct eigenvalues
   `e^{2πijα}` are linearly independent, and the Wronskian of linearly independent analytic functions is not
   identically zero. File `FramesAudit/WronskianNonzero.lean` (split into E5a, E5b).
