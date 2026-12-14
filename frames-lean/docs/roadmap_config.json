@@ -51,7 +51,16 @@
   "E3a": "Wronskian, common factor",
   "E3b": "W_N quasi-periodic, growth",
   "E5a": "F(· − jα) independent",
-  "E5b": "independent ⇒ Wronskian ≢ 0"
+  "E5b": "independent ⇒ Wronskian ≢ 0",
+  "E4a": "order of a Wronskian",
+  "E4b": "rank-increase indices",
+  "E4c": "Lemma 3.1: order ≥ m_N",
+  "E6a": "lattice log-sum",
+  "E6b": "circle average of log|H|",
+  "E6c": "Lemma 3.2 via Jensen",
+  "F1a": "kernel → Gaussian series",
+  "F1b": "key inequality m_N ≤ Nδ",
+  "F4a": "Thm E failure, r windows"
  },
  "deps": {
   "A2": [
@@ -98,15 +107,11 @@
    "E2d",
    "E3a"
   ],
-  "E6": [
-   "E2c"
-  ],
   "F1": [
    "A3",
    "B4",
-   "E4",
-   "E5",
-   "E6"
+   "F1a",
+   "F1b"
   ],
   "F2": [
    "F1",
@@ -121,8 +126,9 @@
   ],
   "F4": [
    "F1",
+   "F4a",
    "B2",
-   "C4"
+   "A2"
   ],
   "F5": [
    "F3",
@@ -164,6 +170,34 @@
   "E5b": [
    "E5a",
    "E3b"
+  ],
+  "E4a": [
+   "E3a"
+  ],
+  "E4c": [
+   "E4a",
+   "E4b",
+   "B3a"
+  ],
+  "E6c": [
+   "E6a",
+   "E6b"
+  ],
+  "F1a": [
+   "A3",
+   "E1b",
+   "E2a"
+  ],
+  "F1b": [
+   "E3b",
+   "E4c",
+   "E5b",
+   "E6c"
+  ],
+  "F4a": [
+   "A3",
+   "C4",
+   "F3a"
   ]
  },
  "decision": [],
@@ -217,10 +251,16 @@
     "E2d",
     "E3a",
     "E3b",
-    "E4",
+    "E4a",
+    "E4b",
+    "E4c",
     "E5a",
     "E5b",
-    "E6",
+    "E6a",
+    "E6b",
+    "E6c",
+    "F1a",
+    "F1b",
     "F1"
    ],
    "need": [],
@@ -235,6 +275,7 @@
     "B1",
     "B2",
     "C4",
+    "F4a",
     "F4"
    ],
    "need": [],
@@ -271,7 +312,9 @@
     "B3a",
     "E3a",
     "E3b",
-    "E4"
+    "E4a",
+    "E4b",
+    "E4c"
    ],
    "need": [
     "B3a",
@@ -283,7 +326,9 @@
    "name": "Lemma 3.2",
    "sub": "oblique zero count",
    "items": [
-    "E6"
+    "E6a",
+    "E6b",
+    "E6c"
    ],
    "need": [
     "E6"

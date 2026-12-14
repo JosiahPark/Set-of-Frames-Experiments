@@ -25,14 +25,24 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
+Status 2026-12-14: 202 of 202 theorems verified with standard axioms only (CI run 49383255320). Sections A–D are
+done; Theorem C is proved from the named inputs `BoundedKernelCriterion` and `MetaplecticCovariance` alone, since
+Lemma 5.1 is proved (D3). Of the analytic core of §3, the Gaussian series, the Wronskian `W_N` and `W_N ≢ 0` are
+done (E1–E3, E5). What is left for Theorems A, D and E is the vanishing order of the Wronskian (Lemma 3.1, E4), the
+oblique zero count (Lemma 3.2, E6), and the assembly (F). On this date E4, E6, F1 and F4 were split into steps that
+each fit one file: E4 into the order of a Wronskian, the rank-increase indices and Lemma 3.1 itself; E6 into a
+lattice sum, a circle average and Jensen's formula, which Mathlib v4.35.0 has; F1 into the passage from a bounded
+kernel to the Gaussian series, the key inequality `m_N ≤ Nδ`, and Theorem D; F4 into the multiwindow Bloch step
+of §6 and Theorem E. F5 (Theorem A, necessity) needs only F3 and B2 and could be done at any time.
+
 ## Feasibility summary
 
 The paper uses tools at three very different distances from current Mathlib.
 
 | Tier | What | Plan |
 |---|---|---|
-| 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 |
-| 2. Provable with substantial work | Wronskians of analytic functions and their vanishing order (Lemma 3.1), the oblique zero count via Jensen's formula (Lemma 3.2), quasi-periodicity of the Gaussian series `F`, the general Lemma 5.1 (done, D3) | Sections D3, E2–E6 |
+| 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 (all done) |
+| 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F`, its growth and quasi-periodicity (E2); Wronskians of entire functions and `W_N ≢ 0` (E3, E5). Left: the vanishing order of a Wronskian (Lemma 3.1, E4); the oblique zero count (Lemma 3.2, E6), from Mathlib's Jensen formula and a lattice-sum estimate; the passage from Lemma 2.1's bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
 | 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
 
 So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
@@ -140,31 +150,47 @@ at a nonzero parameter.
   (split into E2a, E2b, E2c, E2d).
 - [x] E2a. The series `gaussianSeries β c` for `ℜβ > 0` and bounded `c`: absolute convergence, `F` entire
   (locally uniform convergence), and `|F(t+is)| ≤ C e^{γs²}`. File `FramesAudit/GaussianSeries.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gaussianSeries` (definition), `gaussianSeries_def`, `summable_theta_bound`, `norm_gauss_term_le`, `summable_norm_gaussianSeries_term`, `summable_gaussianSeries_term`, `differentiable_gaussianSeries`, `exp_neg_sq_shift_le`, `summable_exp_neg_sq_shift`, `tsum_exp_neg_sq_shift_le`, `norm_gaussianSeries_le`. The name `gaussSeries` was taken by the real series of `TheoremC.lean`.
+  - Done 2026-12-14 (CI run 49380413461: 178 of 178 theorems, standard axioms only): `gaussianSeries` (definition), `gaussianSeries_def`, `summable_theta_bound`, `norm_gauss_term_le`, `summable_norm_gaussianSeries_term`, `summable_gaussianSeries_term`, `differentiable_gaussianSeries`, `exp_neg_sq_shift_le`, `summable_exp_neg_sq_shift`, `tsum_exp_neg_sq_shift_le`, `norm_gaussianSeries_le`. The name `gaussSeries` was taken by the real series of `TheoremC.lean`.
 - [x] E2b. Quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)`, `τ = iπ/β`; translates `F(· − a)` are
   eigenvectors of translation by `τ` over the common multiplier, with eigenvalue `e^{2πia}`; integer
   translation `F_c(z + n) = F_{c(·+n)}(z)`; linearity in `c`. File `FramesAudit/GaussianSeriesQuasi.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gauss_term_add_tau`, `gaussianSeries_add_tau`, `gaussianSeries_sub_add_tau`, `gaussianSeries_add_int`, `gaussianSeries_smul`, `gaussianSeries_add`. The identities need only `β ≠ 0`, not summability.
+  - Done 2026-12-14 (CI run 49380413461: 178 of 178 theorems, standard axioms only): `gauss_term_add_tau`, `gaussianSeries_add_tau`, `gaussianSeries_sub_add_tau`, `gaussianSeries_add_int`, `gaussianSeries_smul`, `gaussianSeries_add`. The identities need only `β ≠ 0`, not summability.
 - [x] E2c. Derivative growth `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, by the Cauchy estimate on the circle of
   radius `1/(1+|s|)`. File `FramesAudit/GaussianSeriesDeriv.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gaussGamma_nonneg`, `norm_iteratedDeriv_gaussianSeries_le`.
+  - Done 2026-12-14 (CI run 49380413461: 178 of 178 theorems, standard axioms only): `gaussGamma_nonneg`, `norm_iteratedDeriv_gaussianSeries_le`.
 - [x] E2d. `F ≢ 0` when `c ≠ 0`, by the paper's Fourier argument on the line `z = iθ/(2β)`.
   File `FramesAudit/GaussianSeriesNonzero.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `integral_exp_int_mul_I`, `gaussianSeries_on_line`, `integral_gaussianSeries_on_line` (coefficient recovery `2π c_j e^{−βj²}`), `eq_zero_of_gaussianSeries_line_eq_zero` (vanishing on that line already forces `c = 0`), `exists_gaussianSeries_ne_zero`.
+  - Done 2026-12-14 (CI run 49380413461: 178 of 178 theorems, standard axioms only): `integral_exp_int_mul_I`, `gaussianSeries_on_line`, `integral_gaussianSeries_on_line` (coefficient recovery `2π c_j e^{−βj²}`), `eq_zero_of_gaussianSeries_line_eq_zero` (vanishing on that line already forces `c = 0`), `exists_gaussianSeries_ne_zero`.
 - [-] E3. Wronskians of analytic functions: definition (determinant of derivatives), the common-factor rule,
   and the quasi-periodicity and growth of `W_N = Wr(F(· − jα))`. Mathlib only has `Polynomial.wronskian`.
   File `FramesAudit/Wronskian.lean` (split into E3a, E3b).
 - [x] E3a. The Wronskian `det [D^i f_j]` of `N` functions `ℂ → ℂ`; translation, constant column factors, and
   the common-factor rule `Wr(g f₀, …, g f_{N−1}) = g^N Wr(f₀, …, f_{N−1})` for entire `g`, `f_j`.
   File `FramesAudit/Wronskian.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 188 of 188 theorems, standard axioms only): `wronskian` (definition), `wronskian_def`, `wronskian_comp_add_const`, `wronskian_const_mul`, `sum_range_eq_sum_fin_ite`, `wronskian_mul_left` (Leibniz rule: the matrix of `g f_j` is a lower triangular matrix with diagonal `g` times the matrix of the `f_j`).
+  - Done 2026-12-14 (CI run 49381612032: 188 of 188 theorems, standard axioms only): `wronskian` (definition), `wronskian_def`, `wronskian_comp_add_const`, `wronskian_const_mul`, `sum_range_eq_sum_fin_ite`, `wronskian_mul_left` (Leibniz rule: the matrix of `g f_j` is a lower triangular matrix with diagonal `g` times the matrix of the `f_j`).
 - [x] E3b. For `F_j = F(· − jα)` (`α` real) and `W_N = Wr(F₀, …, F_{N−1})`: the quasi-periodicity
   `W_N(z + τ) = e^{Nπ²/β − 2πiNz + πiαN(N−1)} W_N(z)` and the growth bound
   `|W_N(t + is)| ≤ C_N (1 + |s|)^{N(N−1)/2} e^{Nγs²}`. File `FramesAudit/WronskianGaussian.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 188 of 188 theorems, standard axioms only): `gaussTranslates`, `gaussWronskian` (definitions), `differentiable_gaussTranslates`, `sum_fin_cast_mul_two`, `sum_fin_val`, `gaussWronskian_add_tau`, `norm_gaussWronskian_le`.
-- [ ] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
-  highest orders at `ζ`, the Wronskian of `N` linearly independent analytic functions vanishes to order
-  `≥ m_N`, via the rank-increase indices and B3. File `FramesAudit/JetMultiplicity.lean`.
+  - Done 2026-12-14 (CI run 49381612032: 188 of 188 theorems, standard axioms only): `gaussTranslates`, `gaussWronskian` (definitions), `differentiable_gaussTranslates`, `sum_fin_cast_mul_two`, `sum_fin_val`, `gaussWronskian_add_tau`, `norm_gaussWronskian_le`.
+- [-] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
+  highest orders at `ζ`, the Wronskian of `N` analytic functions vanishes to order `≥ m_N`, via the
+  rank-increase indices and B3a. The paper's proof: rank-increase indices of the jet rows, then Taylor
+  elimination, then the counting step B3a (split into E4a, E4b, E4c).
+- [ ] E4a. The order of a Wronskian. For `f_j` analytic at `ζ` with `analyticOrderAt (f j) ζ ≥ e_j`, the entry
+  `D^i f_j` has order `≥ e_j − i` (Mathlib's `AnalyticAt.analyticOrderAt_deriv_add_one`), so every term of the
+  determinant, and hence `wronskian f`, has order `≥ ∑ e_j − N(N−1)/2` at `ζ`. Also the column rule
+  `Wr(f · A) = det A · Wr(f)` for a constant matrix `A` (`g_j = ∑_k A_{kj} f_k`), which extends
+  `wronskian_const_mul`. File `FramesAudit/WronskianOrder.lean`.
+- [ ] E4b. Rank-increase indices. For `f_j` analytic at `ζ`, let `R_i = (D^i f_j(ζ))_j ∈ ℂ^N` be the jet rows and
+  `E` the set of `i` with `R_i ∉ span{R_0, …, R_{i−1}}`. Then `|E| ≤ N`; an index `d` with `R_d` in the span of
+  the earlier rows is not in `E`; and some invertible `A` (column echelon form of the jet matrix) makes
+  `g = f · A` satisfy `analyticOrderAt (g j) ζ ≥ e_j` for the elements `e_1 < … < e_{|E|}` of `E`, while the other
+  `g_j` have zero jet at `ζ` and so vanish near `ζ`. File `FramesAudit/JetRank.lean`.
+- [ ] E4c. Lemma 3.1. If `Q_s(D) f_j (ζ) = 0` for all `j` and `s`, where `Q_s` has degree `d_s` and a nonzero
+  leading coefficient and `d` is strictly increasing, then `analyticOrderAt (wronskian f) ζ ≥ jetMult d N`.
+  Each relation puts `R_{d_s}` in the span of the earlier rows, so `E` avoids every `d_s`. If `|E| = N`, E4a and
+  B3a (`jetMult_le_sum_sub`) give the bound; if `|E| < N`, the Wronskian vanishes near `ζ` (order `⊤`). No
+  linear independence is assumed; that `W_N ≢ 0` is E5. File `FramesAudit/JetMultiplicity.lean`.
 - [-] E5. Non-vanishing of `W_N`: eigenvectors of the twisted translation with distinct eigenvalues
   `e^{2πijα}` are linearly independent, and the Wronskian of linearly independent analytic functions is not
   identically zero. File `FramesAudit/WronskianNonzero.lean` (split into E5a, E5b).
@@ -172,22 +198,55 @@ at a nonzero parameter.
   `(Tf)(z) = e^{−(π²/β − 2πiz)} f(z + τ)` with eigenvalues `e^{2πijα}`, nonzero by E2d, hence linearly
   independent when these eigenvalues are distinct; they are distinct for irrational `α`, and for
   `α = p/q` in lowest terms when `N ≤ q`. File `FramesAudit/GaussTranslatesIndependent.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 202 of 202 theorems, standard axioms only): `twistedTau` (definition), `twistedTau_apply`, `twistedTau_gaussTranslates`, `gaussTranslates_ne_zero`, `linearIndependent_gaussTranslates`, `exists_int_of_exp_eq`, `injective_exp_of_irrational`, `injective_exp_of_rat`.
+  - Done 2026-12-14 (CI run 49383255320: 202 of 202 theorems, standard axioms only): `twistedTau` (definition), `twistedTau_apply`, `twistedTau_gaussTranslates`, `gaussTranslates_ne_zero`, `linearIndependent_gaussTranslates`, `exists_int_of_exp_eq`, `injective_exp_of_irrational`, `injective_exp_of_rat`.
 - [x] E5b. Holomorphic functions on a connected open set whose Wronskian vanishes there satisfy a nontrivial
   linear relation there (induction on `N`: divide by `f₀`, differentiate, identity theorem); hence linearly
   independent entire functions have a Wronskian `≢ 0`, and `W_N ≢ 0` when the `e^{2πijα}` are distinct.
   File `FramesAudit/WronskianNonzero.lean`.
-  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 202 of 202 theorems, standard axioms only): `wronskian_congr_of_eventuallyEq`, `wronskian_mul_left_of_analyticAt`, `wronskian_cons_one`, `exists_dependence_of_wronskian_eq_zero`, `exists_wronskian_ne_zero`, `exists_gaussWronskian_ne_zero`, `exists_gaussWronskian_ne_zero_of_irrational`.
-- [ ] E6. Lemma 3.2 (oblique zero count): a nonzero entire `H` with `|H(t+is)| ≤ C(1+|s|)^M e^{Lγs²}` and zeros
-  of order `≥ m` on `x + αℤ + τℤ` (`ℑτ = π/γ`) has `m ≤ Lα`. Needs Jensen's formula; check what Mathlib
-  v4.35.0 provides, otherwise prove the counting bound directly. File `FramesAudit/ObliqueZeroCount.lean`.
+  - Done 2026-12-14 (CI run 49383255320: 202 of 202 theorems, standard axioms only): `wronskian_congr_of_eventuallyEq`, `wronskian_mul_left_of_analyticAt`, `wronskian_cons_one`, `exists_dependence_of_wronskian_eq_zero`, `exists_wronskian_ne_zero`, `exists_gaussWronskian_ne_zero`, `exists_gaussWronskian_ne_zero_of_irrational`.
+- [-] E6. Lemma 3.2 (oblique zero count): a nonzero entire `H` with `|H(t+is)| ≤ C(1+|s|)^M e^{Lγs²}` and zeros
+  of order `≥ m` on `x + αℤ + τℤ` (`ℑτ = π/γ`) has `m ≤ Lα`. Mathlib v4.35.0 has Jensen's formula,
+  `AnalyticOnNhd.circleAverage_log_norm` in `Mathlib/Analysis/Complex/JensenFormula.lean`, with the divisor given
+  by `analyticOrderAt`. The proof must bound the circle average of `log ‖H‖`: Jensen's inequality
+  `AnalyticOnNhd.sum_divisor_le`, which uses the maximum on the circle, loses a constant factor
+  (split into E6a, E6b, E6c).
+- [ ] E6a. Lattice log-sum. For `α > 0`, `ℑτ > 0`, the lattice `Γ = x + αℤ + τℤ` with cell area `A = α ℑτ`, and
+  `c ∉ Γ`: `∑_{u ∈ Γ, ‖u − c‖ ≤ R} log(R/‖u − c‖) ≥ πR²/(2A) − K(1 + R)` with `K` depending only on `α` and `τ`.
+  Compare with `∫ log⁺(R/(‖w − c‖ + diam P)) dw` over the plane tiled by the translates of the half-open cell
+  `P` (Mathlib's `ZSpan.fundamentalDomain`, `ZSpan.isAddFundamentalDomain`), and use the radial integral
+  `2π∫₀^R ρ log(R/ρ) dρ = πR²/2`. File `FramesAudit/LatticeLogSum.lean`.
+- [ ] E6b. Circle average of the growth bound. If `‖H(t+is)‖ ≤ C(1+|s|)^M e^{Lγs²}` everywhere with `C ≥ 1`, then
+  `circleAverage (log ‖H ·‖) c R ≤ LγR²/2 + K'(1 + log(1 + R))` with `K'` depending on `C, M, L, γ, c`: the
+  average of `(ℑc + R sin θ)²` over the circle is `(ℑc)² + R²/2`. File `FramesAudit/CircleAverageBound.lean`.
+- [ ] E6c. Lemma 3.2. Choose `c` with `H c ≠ 0` (so `c ∉ Γ`), apply `AnalyticOnNhd.circleAverage_log_norm` on
+  `closedBall c R`, drop the nonnegative divisor terms off `Γ`, use order `≥ m` on `Γ` with E6a and E6b, divide by
+  `R²` and let `R → ∞`: `mγ/(2α) ≤ Lγ/2`, since `A = απ/γ`. File `FramesAudit/ObliqueZeroCount.lean`.
 
 ## F. Assembly (conditional on Section A3)
 
-- [ ] F1. Theorem D on rectangular lattices from `BoundedKernelCriterion` and E2–E6: frame at irrational
-  `δ < r`, and at `δ = p/q` when `m_q > p`. File `FramesAudit/TheoremD.lean`.
-- [ ] F2. Theorem A, sufficiency (`r = 1` of F1 with `jetMult_scalar`), on all lattices given
-  `MetaplecticCovariance`. File `FramesAudit/TheoremA.lean`.
+- [ ] F1a. From a bounded kernel to the Gaussian series (§3, first paragraph). Let `IsBoundedKernel c Ps α β x a`
+  hold with `a ≠ 0`, and put `b = c/β²` (`ℜb > 0`), `F = gaussianSeries b a` and `δ = αβ`. Then there are
+  polynomials `Q_i` with `Q_i(D) e^{−bz²} = Ps_i(z/β) e^{−bz²}` and `deg Q_i = deg Ps_i` (by E1b, `Q ↦ Q(D)φ_b/φ_b`
+  is a degree-preserving linear bijection of `ℂ[X]`) such that `Q_i(D)F(βx + jδ) = 0` for all `i` and `j ∈ ℤ`
+  (termwise differentiation of the series). The span of the `Q_i` has the same degree set as the span of the
+  `Ps_i`, so it has a basis with strictly increasing degrees `d_1 < … < d_r`, whose members satisfy the same
+  relations. File `FramesAudit/KernelToSeries.lean`.
+- [ ] F1b. The key inequality (§3, proof of Theorem D), with no named hypothesis. Let `F = gaussianSeries b a` with
+  `ℜb > 0` and `a ≠ 0` bounded, and let `Q_s(D)F(x + jδ) = 0` for all `j ∈ ℤ` and `s`, with `deg Q_s = d_s`
+  strictly increasing. Then `jetMult d N ≤ Nδ` for every `N` such that the numbers `e^{2πijδ}`, `0 ≤ j < N`,
+  are distinct. At each point `x + kδ` all translates `F(· − jδ)` satisfy the relations, so E4c gives
+  `W_N` order `≥ m_N` there. The quasi-periodicity of E3b (its multiplier has no zeros) moves these zeros to all of
+  `x + δℤ + τℤ`. Then E3b's growth bound (`L = N`), E5b and E6c give `m_N ≤ Nδ`.
+  File `FramesAudit/KeyInequality.lean`.
+- [ ] F1. Theorem D from `BoundedKernelCriterion`, F1a, F1b and B4. On `αℤ × βℤ` with `δ = αβ`: a frame at
+  irrational `δ < r` (every `N` is admissible, and by B4 `m_N = rN − μ` for large `N`, so `m_N ≤ Nδ` forces
+  `δ ≥ r`), and at `δ = p/q` in lowest terms when `m_q > p` (take `N = q`, admissible by `injective_exp_of_rat`).
+  On every lattice given `MetaplecticCovariance`, whose `T` preserves the degree of every polynomial and hence
+  the degree set of the span. File `FramesAudit/TheoremD.lean`.
+- [ ] F2. Theorem A, sufficiency: the case `r = 1` of F1 with `jetMult_scalar` (`m_q > p ⟺ q − p > n`), on every
+  lattice. Also prove `RationalSufficiency` from `BoundedKernelCriterion` and `MetaplecticCovariance`, so that
+  `theoremC_exact'` (degree exactly `q − p`) follows from those two inputs alone.
+  File `FramesAudit/TheoremA.lean`.
 - [x] F3a. Gaussian sums with bounded coefficients: for `ℜc > 0`, `x ↦ P(y − x/β) e^{−c(y−x/β)²}` is
   `O(|x|^{−2})`, so `∑ₖ aₖ g(y − k/β)` converges absolutely for bounded `(aₖ)`; linearity and parity of `polyGauss`.
   File `FramesAudit/GaussSum.lean`.
@@ -195,12 +254,21 @@ at a nonzero parameter.
 - [x] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
   being exactly `n` from F2. File `FramesAudit/TheoremC.lean`.
   - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only), conditional: `theoremC` gives, on every lattice of reduced area `p/q < 1`, a nonzero `P` of degree `≤ q − p` and parity `(−1)^(q−p)` whose window is not a frame, from `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 as the named hypothesis `Lemma51` (matrix form `RectangularPencilObstruction m k`). `theoremC_exact` adds the degree exactly `q − p` from the named hypothesis `RationalSufficiency` (the rational half of Theorem A's sufficiency, F2), as the paper does. Also `theoremC_rect_even`, `theoremC_rect_odd` (the §5 Bloch argument on `αℤ × βℤ`), `pencil_abstract`, `exists_pencil_kernel` (the case `k = 0` needs no hypothesis), `degParity_symm_parity`. Removing `RationalSufficiency` needs F2. Since D3, `theoremC'` and `theoremC_exact'` (`PencilObstructionGeneral.lean`) no longer assume `Lemma51`.
-- [ ] F4. Theorem E: sufficiency from F1 and B2, failure from C4, area `≥ r` from `DensityNecessity`; its
-  `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
+- [ ] F4a. Failure at the excluded areas of Theorem E on rectangular lattices (§6), from `BoundedKernelCriterion`.
+  For a parity basis of `𝒰_r` and `δ = r − 1/q` or `δ = r`, the §5 Bloch argument with `r` windows: by C4 the
+  input dimension exceeds the total permissible output dimension by one, so some nonzero bounded sequence
+  annihilates every window and the system is not a frame. No Lemma 5.1 is needed (a direct kernel, as in
+  `exists_pencil_kernel`). This extends the Bloch step of `theoremC_rect_even` and `theoremC_rect_odd`
+  (`TheoremC.lean`) from one window to `r`. File `FramesAudit/TheoremEFailure.lean`.
+- [ ] F4. Theorem E: sufficiency from F1 with `degreeSet_missingHermiteSpan` and B2 (`lt_jetMult_missing_iff`),
+  failure from F4a, area `> r` from `DensityNecessity`, on every lattice by `MetaplecticCovariance` (it preserves
+  degrees and parities), and for any basis of `𝒰_r` (the kernel equations of Lemma 2.1 depend only on the span).
+  Its `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
   File `FramesAudit/TheoremE.lean`.
-- [ ] F5. Theorem A, necessity, via Theorem C (some window of degree `q − p ≤ n` fails) instead of Theorem B.
-  Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without topology.
-  Lemma 5.1 is proved (D3). File `FramesAudit/TheoremANecessity.lean`.
+- [ ] F5. Theorem A, necessity, via Theorem C (`theoremC'`: some window of degree `q − p ≤ n` fails) instead of
+  Theorem B. Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without
+  topology. Lemma 5.1 is proved (D3), so this item needs only F3 and B2 and does not wait for F1.
+  File `FramesAudit/TheoremANecessity.lean`.
 
 ## G. Not planned
 
