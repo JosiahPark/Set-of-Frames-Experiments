@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-14 23:27 UTC",
-  "commit": "8b7632959a4aa95484bd3628738d858e59b732ea",
+  "checked_at": "2026-12-14 23:31 UTC",
+  "commit": "c521c9a9c99c8deb58535010de356f884ff0c859",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 228,
-  "verified": 228,
+  "theorems": 231,
+  "verified": 231,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -900,6 +900,36 @@
     {
       "file": "FramesAudit/JetMultiplicity.lean",
       "theorem": "Frames.lemma31_jets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetMultiplicity.lean",
+      "theorem": "Frames.eventually_zero_of_iteratedDeriv_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetMultiplicity.lean",
+      "theorem": "Frames.wronskian_eventually_zero_of_jet_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetMultiplicity.lean",
+      "theorem": "Frames.lemma31_order",
       "axioms": [
         "propext",
         "Classical.choice",

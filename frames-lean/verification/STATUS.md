@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 23:27 UTC at commit `8b7632959a4a`.
+Checked 2026-12-14 23:31 UTC at commit `c521c9a9c99c`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 228 of 228
+- Theorems verified with standard axioms only: 231 of 231
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -101,6 +101,9 @@ Checked 2026-12-14 23:27 UTC at commit `8b7632959a4a`.
 | FramesAudit/JetMultiplicity.lean | `Frames.exists_jetSub_eq_bot` | verified (standard axioms only) |
 | FramesAudit/JetMultiplicity.lean | `Frames.not_jump_of_relation` | verified (standard axioms only) |
 | FramesAudit/JetMultiplicity.lean | `Frames.lemma31_jets` | verified (standard axioms only) |
+| FramesAudit/JetMultiplicity.lean | `Frames.eventually_zero_of_iteratedDeriv_eq_zero` | verified (standard axioms only) |
+| FramesAudit/JetMultiplicity.lean | `Frames.wronskian_eventually_zero_of_jet_zero` | verified (standard axioms only) |
+| FramesAudit/JetMultiplicity.lean | `Frames.lemma31_order` | verified (standard axioms only) |
 | FramesAudit/JetMultiplicity.lean | `Frames.lemma31` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_even` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_odd` | verified (standard axioms only) |
