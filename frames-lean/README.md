@@ -28,16 +28,17 @@ named hypotheses.
 | `m_N`, `μ` closed forms (§3 scalar case, §6 first sentence); `m_N = rN − μ` for large `N` | **Proved** | `jetMult_scalar`, `le_jetMult`, `jetMult_missingProfile`, `profileMu_missingProfile` (`DegreeProfile.lean`); `jetMult_eq_of_le`, `jetMult_eventually_eq`, `jetMult_missingProfile_eq` (`DegreeProfileLarge.lean`) |
 | Region of Theorem E from the criterion `m_q > p` of Theorem D | **Proved** (arithmetic only) | `lt_jetMult_missing_iff` (`AreaArithmetic.lean`) |
 | `q − p > 1` ⟺ `p/q ≠ 1 − 1/N` (Theorem A at `n = 1` vs. the Lyubarskii–Nes / Faulhuber–Petersen form) | **Proved** (arithmetic only) | `one_lt_sub_iff_forall_ne` (`AreaArithmetic.lean`) |
-| Lemma 3.1, counting step: `∑ e − N(N−1)/2 ≥ m_N` for index sets avoiding the profile | **Proved** (the combinatorial step; the Wronskian part is E3–E4) | `jetMult_le_sum_sub` (`JetCount.lean`) |
+| Lemma 3.1, counting step: `∑ e − N(N−1)/2 ≥ m_N` for index sets avoiding the profile | **Proved**, with sharpness (the combinatorial step; the Wronskian part is E3–E4) | `jetMult_le_sum_sub` (`JetCount.lean`); `jetMult_sharp` (`JetCountSharp.lean`) |
 | Degree profile of `𝒰_r = span{h₀,…,h_{r−2},h_r}` is `0,…,r−2,r` (§6) | **Proved** (probabilists' Hermite polynomials) | `degreeSet_missingHermiteSpan` (`Windows.lean`) |
-| Dimension counts in the proofs of Theorems C and E (§5–6), including `E_r = −1, 2` and the excess of one | **Proved** (arithmetic, given the trace formulas of C1–C2 as definitions) | `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`, `missingParitySum_eq`, `theoremE_excess_*` (`ParityCounts.lean`) |
+| Dimension counts in the proofs of Theorems C and E (§5–6), including `E_r = −1, 2` and the excess of one | **Proved** | `theoremC_counts_even`, `theoremC_counts_odd`, `theoremC_counts_k_zero`, `missingParitySum_eq`, `theoremE_excess_*` (`ParityCounts.lean`) |
+| Reflection traces of §5: on `σ`-twisted `m`-periodic sequences (dimension `m`), `c ↦ c(−·)` has trace `t_m(σ)` and `y_j ↦ y_{−j−1}` has trace `t̃_m(σ)`; their `η`-eigenspaces have dimension `(m + η t)/2` | **Proved** | `finrank_twisted`, `trace_twistedRefl`, `trace_twistedHalfRefl`, `finrank_eigenspace_twistedRefl`, `finrank_eigenspace_twistedHalfRefl` (`ReflectionTrace.lean`) |
 | Lemma 5.1 for `m = 1` and for square pencils (`k = 1`, the degree-2 and 3 construction) | **Proved** | `column_family_degenerate`, `square_pencil_singular` (`PencilObstruction.lean`) |
 | Lemma 5.1, general case | Not yet (roadmap D3) | none |
 | Gaussian identities of §3: square completion; `D^j e^{−βz²} = P_j e^{−βz²}` with `deg P_j = j`, leading coefficient `(−2β)^j` | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`); `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`GaussianDerivative.lean`) |
 | §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
-| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6, the reflection traces C1–C2, Lemma 5.1 in general (D3) | none |
+| Theorems A, C, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6, Lemma 5.1 in general (D3) | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
 No frame statement is proved yet. The items above are the combinatorial, arithmetic and linear-algebra steps of

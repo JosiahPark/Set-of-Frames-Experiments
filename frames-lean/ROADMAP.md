@@ -76,8 +76,9 @@ complex-analytic step of the paper's own argument would be checked in between. T
   `∑_{e ∈ E} e − N(N−1)/2 ≥ jetMult d N` with `N = |E|`. This is the inequality Lemma 3.1 uses.
   File `FramesAudit/JetCount.lean`.
   - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `sum_card_filter_lt`, `card_filter_lt_add_card_gap`, `jetMult_le_sum_sub`.
-- [ ] B3b. Sharpness (optional, not used later): the bound is attained by the first `N` elements of `ℕ \ D`.
+- [x] B3b. Sharpness (optional, not used later): the bound is attained by the first `N` elements of `ℕ \ D`.
   File `FramesAudit/JetCountSharp.lean`.
+  - Done 2026-12-14 (CI run 49183638022: 46 of 46 theorems, standard axioms only): `card_filter_lt_mem_profile`, `sum_eq_jetMult_of_initial`, `exists_initialAvoiding`, `jetMult_sharp`.
 - [x] B4. Large-`N` form: `m_N = rN − μ` once `N ≥ d_s − s` for every `s` (used for irrational areas in the
   proof of Theorem D), and `m_N = rN − μ` for all `N ≥ 1` when the profile is `0, …, r−2, r`.
   File `FramesAudit/DegreeProfileLarge.lean`.
@@ -85,12 +86,14 @@ complex-analytic step of the paper's own argument would be checked in between. T
 
 ## C. Parity and dimension counts (§5–§6)
 
-- [ ] C1. Twisted periodic sequences. For `σ ∈ {1, −1}` and `m ≥ 1`, the space of `c : ℤ → ℂ` with
+- [x] C1. Twisted periodic sequences. For `σ ∈ {1, −1}` and `m ≥ 1`, the space of `c : ℤ → ℂ` with
   `c (k + m) = σ c k` has dimension `m`; reflection `c ↦ c(−·)` is an involution on it with trace
   `t_m(σ) = 1` (`m` odd), `1 + σ` (`m` even); its `η`-eigenspace has dimension `(m + η t_m(σ))/2`.
   File `FramesAudit/ReflectionTrace.lean`.
-- [ ] C2. Half-period reflection `y_j ↦ y_{−j−1}`: trace `t̃_m(σ) = σ` (`m` odd), `0` (`m` even), and the
+  - Done 2026-12-14 (CI run 49184245820: 71 of 71 theorems, standard axioms only): `twisted` (definition), `finrank_twisted`, `trace_twistedRefl`, `finrank_eigenspace_twistedRefl`, with the general involution count `two_mul_finrank_eigenspace`.
+- [x] C2. Half-period reflection `y_j ↦ y_{−j−1}`: trace `t̃_m(σ) = σ` (`m` odd), `0` (`m` even), and the
   eigenspace dimensions. File `FramesAudit/ReflectionTrace.lean`.
+  - Done 2026-12-14 (CI run 49184245820: 71 of 71 theorems, standard axioms only): `twistedHalfRefl` (definition), `trace_twistedHalfRefl`, `finrank_eigenspace_twistedHalfRefl`. The definitions `reflTrace`, `halfReflTrace`, `eigDim` used in C3–C4 are now proved to be these traces and eigenspace dimensions.
 - [x] C3. Dimension counts in the proof of Theorem C: with `n = q − p`, for `n = 2k` (`x = α/2`, `σ = −1`,
   `η = 1`) the input and output dimensions are `m = (p+1)/2` and `ℓ = (q−1)/2 = m + k − 1`; for `n = 2k + 1`
   (`x = 0`, `σ = η = 1`) `m = (p + t_p(1))/2`, `ℓ = (q − t_q(1))/2 = m + k − 1`. Pure arithmetic on top of C1–C2.
