@@ -151,9 +151,17 @@ at a nonzero parameter.
 - [x] E2d. `F ≢ 0` when `c ≠ 0`, by the paper's Fourier argument on the line `z = iθ/(2β)`.
   File `FramesAudit/GaussianSeriesNonzero.lean`.
   - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `integral_exp_int_mul_I`, `gaussianSeries_on_line`, `integral_gaussianSeries_on_line` (coefficient recovery `2π c_j e^{−βj²}`), `eq_zero_of_gaussianSeries_line_eq_zero` (vanishing on that line already forces `c = 0`), `exists_gaussianSeries_ne_zero`.
-- [ ] E3. Wronskians of analytic functions: definition (determinant of derivatives), the common-factor rule,
+- [-] E3. Wronskians of analytic functions: definition (determinant of derivatives), the common-factor rule,
   and the quasi-periodicity and growth of `W_N = Wr(F(· − jα))`. Mathlib only has `Polynomial.wronskian`.
+  File `FramesAudit/Wronskian.lean` (split into E3a, E3b).
+- [x] E3a. The Wronskian `det [D^i f_j]` of `N` functions `ℂ → ℂ`; translation, constant column factors, and
+  the common-factor rule `Wr(g f₀, …, g f_{N−1}) = g^N Wr(f₀, …, f_{N−1})` for entire `g`, `f_j`.
   File `FramesAudit/Wronskian.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 188 of 188 theorems, standard axioms only): `wronskian` (definition), `wronskian_def`, `wronskian_comp_add_const`, `wronskian_const_mul`, `sum_range_eq_sum_fin_ite`, `wronskian_mul_left` (Leibniz rule: the matrix of `g f_j` is a lower triangular matrix with diagonal `g` times the matrix of the `f_j`).
+- [x] E3b. For `F_j = F(· − jα)` (`α` real) and `W_N = Wr(F₀, …, F_{N−1})`: the quasi-periodicity
+  `W_N(z + τ) = e^{Nπ²/β − 2πiNz + πiαN(N−1)} W_N(z)` and the growth bound
+  `|W_N(t + is)| ≤ C_N (1 + |s|)^{N(N−1)/2} e^{Nγs²}`. File `FramesAudit/WronskianGaussian.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 188 of 188 theorems, standard axioms only): `gaussTranslates`, `gaussWronskian` (definitions), `differentiable_gaussTranslates`, `sum_fin_cast_mul_two`, `sum_fin_val`, `gaussWronskian_add_tau`, `norm_gaussWronskian_le`.
 - [ ] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
   highest orders at `ζ`, the Wronskian of `N` linearly independent analytic functions vanishes to order
   `≥ m_N`, via the rank-increase indices and B3. File `FramesAudit/JetMultiplicity.lean`.

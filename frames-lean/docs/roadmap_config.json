@@ -47,7 +47,9 @@
   "E2a": "F entire, |F| ≤ Ce^{γs²}",
   "E2b": "F quasi-periodic",
   "E2c": "growth of F^{(j)}",
-  "E2d": "F ≢ 0"
+  "E2d": "F ≢ 0",
+  "E3a": "Wronskian, common factor",
+  "E3b": "W_N quasi-periodic, growth"
  },
  "deps": {
   "A2": [
@@ -86,13 +88,13 @@
    "E2c"
   ],
   "E4": [
-   "E3",
+   "E3a",
    "B3a"
   ],
   "E5": [
    "E2b",
    "E2d",
-   "E3"
+   "E3a"
   ],
   "E6": [
    "E2c"
@@ -147,6 +149,11 @@
   ],
   "E2d": [
    "E2a"
+  ],
+  "E3b": [
+   "E3a",
+   "E2b",
+   "E2c"
   ]
  },
  "decision": [],
@@ -198,7 +205,8 @@
     "E2b",
     "E2c",
     "E2d",
-    "E3",
+    "E3a",
+    "E3b",
     "E4",
     "E5",
     "E6",
@@ -250,7 +258,8 @@
    "sub": "common-jet multiplicity",
    "items": [
     "B3a",
-    "E3",
+    "E3a",
+    "E3b",
     "E4"
    ],
    "need": [
