@@ -165,9 +165,19 @@ at a nonzero parameter.
 - [ ] E4. Lemma 3.1 (common-jet multiplicity), analytic part: under `r` differential relations with distinct
   highest orders at `ζ`, the Wronskian of `N` linearly independent analytic functions vanishes to order
   `≥ m_N`, via the rank-increase indices and B3. File `FramesAudit/JetMultiplicity.lean`.
-- [ ] E5. Non-vanishing of `W_N`: eigenvectors of the twisted translation with distinct eigenvalues
+- [-] E5. Non-vanishing of `W_N`: eigenvectors of the twisted translation with distinct eigenvalues
   `e^{2πijα}` are linearly independent, and the Wronskian of linearly independent analytic functions is not
-  identically zero. File `FramesAudit/WronskianNonzero.lean`.
+  identically zero. File `FramesAudit/WronskianNonzero.lean` (split into E5a, E5b).
+- [x] E5a. The translates `F_j = F(· − jα)` are eigenvectors of the twisted translation
+  `(Tf)(z) = e^{−(π²/β − 2πiz)} f(z + τ)` with eigenvalues `e^{2πijα}`, nonzero by E2d, hence linearly
+  independent when these eigenvalues are distinct; they are distinct for irrational `α`, and for
+  `α = p/q` in lowest terms when `N ≤ q`. File `FramesAudit/GaussTranslatesIndependent.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 202 of 202 theorems, standard axioms only): `twistedTau` (definition), `twistedTau_apply`, `twistedTau_gaussTranslates`, `gaussTranslates_ne_zero`, `linearIndependent_gaussTranslates`, `exists_int_of_exp_eq`, `injective_exp_of_irrational`, `injective_exp_of_rat`.
+- [x] E5b. Holomorphic functions on a connected open set whose Wronskian vanishes there satisfy a nontrivial
+  linear relation there (induction on `N`: divide by `f₀`, differentiate, identity theorem); hence linearly
+  independent entire functions have a Wronskian `≢ 0`, and `W_N ≢ 0` when the `e^{2πijα}` are distinct.
+  File `FramesAudit/WronskianNonzero.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 202 of 202 theorems, standard axioms only): `wronskian_congr_of_eventuallyEq`, `wronskian_mul_left_of_analyticAt`, `wronskian_cons_one`, `exists_dependence_of_wronskian_eq_zero`, `exists_wronskian_ne_zero`, `exists_gaussWronskian_ne_zero`, `exists_gaussWronskian_ne_zero_of_irrational`.
 - [ ] E6. Lemma 3.2 (oblique zero count): a nonzero entire `H` with `|H(t+is)| ≤ C(1+|s|)^M e^{Lγs²}` and zeros
   of order `≥ m` on `x + αℤ + τℤ` (`ℑτ = π/γ`) has `m ≤ Lα`. Needs Jensen's formula; check what Mathlib
   v4.35.0 provides, otherwise prove the counting bound directly. File `FramesAudit/ObliqueZeroCount.lean`.

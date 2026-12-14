@@ -49,7 +49,9 @@
   "E2c": "growth of F^{(j)}",
   "E2d": "F ≢ 0",
   "E3a": "Wronskian, common factor",
-  "E3b": "W_N quasi-periodic, growth"
+  "E3b": "W_N quasi-periodic, growth",
+  "E5a": "F(· − jα) independent",
+  "E5b": "independent ⇒ Wronskian ≢ 0"
  },
  "deps": {
   "A2": [
@@ -154,6 +156,14 @@
    "E3a",
    "E2b",
    "E2c"
+  ],
+  "E5a": [
+   "E2b",
+   "E2d"
+  ],
+  "E5b": [
+   "E5a",
+   "E3b"
   ]
  },
  "decision": [],
@@ -208,7 +218,8 @@
     "E3a",
     "E3b",
     "E4",
-    "E5",
+    "E5a",
+    "E5b",
     "E6",
     "F1"
    ],

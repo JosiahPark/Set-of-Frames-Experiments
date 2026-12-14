@@ -106,7 +106,7 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 14 December 2026 it lists 188 of 188 theorems verified with only Lean's standard axioms; 30 of 38 roadmap items
+  On 14 December 2026 it lists 202 of 202 theorems verified with only Lean's standard axioms; 33 of 40 roadmap items
   are done.
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
@@ -114,7 +114,9 @@ and statements of the paper that are not proved allowed only as named hypotheses
   the Gaussian square completion and the derivative formula $D^j e^{-\beta z^2}=P_j e^{-\beta z^2}$, the Gaussian series
   $F(z)=\sum_k c_k e^{-\beta(z-k)^2}$ of §3 (entire, $|F^{(j)}(t+is)|\le C_j(1+|s|)^j e^{\gamma s^2}$, quasi-periodic under
   $\tau=i\pi/\beta$, and $F\not\equiv0$ when $c\ne0$), Wronskians of entire functions with the common-factor rule, the
-  quasi-periodicity and growth of the Wronskian $W_N$ of the translates $F(\cdot-j\alpha)$, positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to
+  quasi-periodicity and growth of the Wronskian $W_N$ of the translates $F(\cdot-j\alpha)$, and $W_N\not\equiv0$ when the
+  numbers $e^{2\pi ij\alpha}$ are distinct (the translates are independent, and independent analytic functions have a
+  Wronskian $\not\equiv0$), positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to
   Theorem E's region, and the equivalence $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the
   Faulhuber–Petersen form of the $h_1$ answer. Gabor frames and the windows are defined, and the analytic inputs
   (Lemma 2.1, metaplectic covariance, density) are stated as named hypotheses.
