@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-14 03:02 UTC",
-  "commit": "617b57f6574a13a08de1e20ac21ff3ec92868aa1",
+  "checked_at": "2026-12-14 20:07 UTC",
+  "commit": "7e5891c6536ce9f2ddf7bbece0269a519f0a335e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 155,
-  "verified": 155,
+  "theorems": 178,
+  "verified": 178,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -280,6 +280,236 @@
     {
       "file": "FramesAudit/GaussianDerivative.lean",
       "theorem": "Frames.iteratedDeriv_gauss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.gaussianSeries_def",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.summable_theta_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.norm_gauss_term_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.summable_norm_gaussianSeries_term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.summable_gaussianSeries_term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.differentiable_gaussianSeries",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.exp_neg_sq_shift_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.summable_exp_neg_sq_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.tsum_exp_neg_sq_shift_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeries.lean",
+      "theorem": "Frames.norm_gaussianSeries_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesDeriv.lean",
+      "theorem": "Frames.gaussGamma_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesDeriv.lean",
+      "theorem": "Frames.norm_iteratedDeriv_gaussianSeries_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesNonzero.lean",
+      "theorem": "Frames.integral_exp_int_mul_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesNonzero.lean",
+      "theorem": "Frames.gaussianSeries_on_line",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesNonzero.lean",
+      "theorem": "Frames.integral_gaussianSeries_on_line",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesNonzero.lean",
+      "theorem": "Frames.eq_zero_of_gaussianSeries_line_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesNonzero.lean",
+      "theorem": "Frames.exists_gaussianSeries_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gauss_term_add_tau",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gaussianSeries_add_tau",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gaussianSeries_sub_add_tau",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gaussianSeries_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gaussianSeries_smul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/GaussianSeriesQuasi.lean",
+      "theorem": "Frames.gaussianSeries_add",
       "axioms": [
         "propext",
         "Classical.choice",

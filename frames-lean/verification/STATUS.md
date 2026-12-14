@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 03:02 UTC at commit `617b57f6574a`.
+Checked 2026-12-14 20:07 UTC at commit `7e5891c6536c`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 155 of 155
+- Theorems verified with standard axioms only: 178 of 178
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -39,6 +39,29 @@ Checked 2026-12-14 03:02 UTC at commit `617b57f6574a`.
 | FramesAudit/Gaussian.lean | `Frames.norm_exp_gauss_shift` | verified (standard axioms only) |
 | FramesAudit/GaussianDerivative.lean | `Frames.gaussDerivPoly_natDegree_leadingCoeff` | verified (standard axioms only) |
 | FramesAudit/GaussianDerivative.lean | `Frames.iteratedDeriv_gauss` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.gaussianSeries_def` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.summable_theta_bound` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.norm_gauss_term_le` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.summable_norm_gaussianSeries_term` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.summable_gaussianSeries_term` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.differentiable_gaussianSeries` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.exp_neg_sq_shift_le` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.summable_exp_neg_sq_shift` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.tsum_exp_neg_sq_shift_le` | verified (standard axioms only) |
+| FramesAudit/GaussianSeries.lean | `Frames.norm_gaussianSeries_le` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesDeriv.lean | `Frames.gaussGamma_nonneg` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesDeriv.lean | `Frames.norm_iteratedDeriv_gaussianSeries_le` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesNonzero.lean | `Frames.integral_exp_int_mul_I` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesNonzero.lean | `Frames.gaussianSeries_on_line` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesNonzero.lean | `Frames.integral_gaussianSeries_on_line` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesNonzero.lean | `Frames.eq_zero_of_gaussianSeries_line_eq_zero` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesNonzero.lean | `Frames.exists_gaussianSeries_ne_zero` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gauss_term_add_tau` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gaussianSeries_add_tau` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gaussianSeries_sub_add_tau` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gaussianSeries_add_int` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gaussianSeries_smul` | verified (standard axioms only) |
+| FramesAudit/GaussianSeriesQuasi.lean | `Frames.gaussianSeries_add` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.sum_card_filter_lt` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.card_filter_lt_add_card_gap` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.jetMult_le_sum_sub` | verified (standard axioms only) |
