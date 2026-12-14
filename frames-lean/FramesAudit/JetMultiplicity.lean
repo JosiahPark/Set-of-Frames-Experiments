@@ -27,10 +27,16 @@ Proved here, for entire functions `f₀, …, f_{N−1}`:
   vectors `c^{(l)}` at `N` jump indices `e_l` (they avoid every `d_s`), so `g_l = ∑_j c^{(l)}_j f_j`
   vanishes to order `e_l`, `det B ≠ 0` (leading-term argument), and B3
   (`jetMult_le_sum_sub`) gives `∑ e_l − N(N−1)/2 ≥ m_N`.
-* `lemma31`: the same for linearly independent entire functions (identity theorem).
+* `wronskian_eventually_zero_of_jet_zero`: if the jets are dependent (some nonzero `∑ c_j f_j` has all
+  derivatives zero at `ζ`), the Wronskian vanishes near `ζ`.
+* `lemma31_order` (E4c): `analyticOrderAt (wronskian f) ζ ≥ m_N` under the relations alone, with no
+  independence hypothesis; `lemma31`: the same as `Wr(f)^{(k)}(ζ) = 0` for `k < m_N`.
 
-Deviation from the paper: the functions are entire rather than analytic near `ζ`. This is the
-case used for Theorem D, where the functions are Gaussian translates.
+Deviations from the paper: the functions are entire rather than analytic near `ζ` (the case used for
+Theorem D, where they are Gaussian translates), and linear independence is not needed. The roadmap
+planned E4a in `WronskianOrder.lean` and E4b in `JetRank.lean`; both are here instead. For E4b the
+file uses the jump indices of the filtration `W_k` rather than a column echelon form, and shows at
+least `N` of them when the jets are independent.
 
 What this file does NOT prove: the zero count of Lemma 3.2 (E6), or any frame statement.
 -/
@@ -411,39 +417,69 @@ theorem lemma31_jets {N r : ℕ} (f : Fin N → ℂ → ℂ) (hf : ∀ j, Differ
     (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hWg.analytic).mp hWg.order k hk',
     zero_mul]
 
-/-- **Lemma 3.1** (analytic part) for `N` linearly independent entire functions satisfying `r`
-relations at `ζ` with distinct highest orders and nonzero highest coefficients: the Wronskian
-vanishes at `ζ` to order at least `m_N`. -/
-theorem lemma31 {N r : ℕ} (f : Fin N → ℂ → ℂ) (hf : ∀ j, Differentiable ℂ (f j))
-    (hli : LinearIndependent ℂ f) (ζ : ℂ) (d : Fin r → ℕ) (hd : StrictMono d)
-    (hrel : ∀ s, ∃ a : ℕ → ℂ, a (d s) ≠ 0 ∧
-      ∀ j, ∑ k ∈ range (d s + 1), a k * iteratedDeriv k (f j) ζ = 0) :
-    ∀ k < jetMult d N, iteratedDeriv k (wronskian f) ζ = 0 := by
-  refine lemma31_jets f hf ζ ?_ d hd hrel
-  intro c hc
+/-- An entire function with all derivatives zero at `ζ` vanishes near `ζ`. -/
+theorem eventually_zero_of_iteratedDeriv_eq_zero {F : ℂ → ℂ} (hF : Differentiable ℂ F) {ζ : ℂ}
+    (h : ∀ k, iteratedDeriv k F ζ = 0) : ∀ᶠ z in 𝓝 ζ, F z = 0 := by
+  refine analyticOrderAt_eq_top.mp ?_
+  by_contra hne
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne
+  have := (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero (hF.analyticAt ζ)
+    (n := n + 1)).mpr fun i _ => h i
+  rw [← hn] at this
+  have h' : n + 1 ≤ n := by exact_mod_cast this
+  omega
+
+/-- Degenerate case: if a nonzero combination `∑ c_j f_j` has all derivatives zero at `ζ`, then the
+Wronskian vanishes near `ζ` (its columns are dependent there). -/
+theorem wronskian_eventually_zero_of_jet_zero {N : ℕ} (f : Fin N → ℂ → ℂ)
+    (hf : ∀ j, Differentiable ℂ (f j)) (ζ : ℂ) (c : Fin N → ℂ) (hc0 : c ≠ 0)
+    (hc : ∀ k, ∑ j, c j * iteratedDeriv k (f j) ζ = 0) : wronskian f =ᶠ[𝓝 ζ] 0 := by
   obtain ⟨F, hFdef⟩ : ∃ F : ℂ → ℂ, F = fun w => ∑ j, c j * f j w := ⟨_, rfl⟩
   have hF : Differentiable ℂ F := by
     rw [hFdef]
     exact differentiable_comb hf c
-  have hFd : ∀ k, iteratedDeriv k F ζ = 0 := fun k => by
+  have hev : ∀ᶠ z in 𝓝 ζ, F z = 0 := eventually_zero_of_iteratedDeriv_eq_zero hF fun k => by
     rw [hFdef, iteratedDeriv_comb hf c k ζ]
     exact hc k
-  have htop : analyticOrderAt F ζ = ⊤ := by
-    by_contra hne
-    obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne
-    have := (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero (hF.analyticAt ζ)
-      (n := n + 1)).mpr fun i _ => hFd i
-    rw [← hn] at this
-    have h' : n + 1 ≤ n := by exact_mod_cast this
-    omega
-  have hev : F =ᶠ[𝓝 ζ] 0 := analyticOrderAt_eq_top.mp htop
-  have hzero : Set.EqOn F 0 Set.univ :=
-    AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
-      (fun z _ => hF.analyticAt z) isPreconnected_univ (Set.mem_univ ζ) hev
-  funext j
-  refine Fintype.linearIndependent_iff.mp hli c ?_ j
-  funext z
-  have := hzero (Set.mem_univ z)
-  simpa [hFdef, Finset.sum_apply] using this
+  filter_upwards [hev.eventually_nhds] with z hz
+  have hz' : F =ᶠ[𝓝 z] 0 := hz
+  rw [Pi.zero_apply, wronskian_def]
+  refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨c, hc0, ?_⟩
+  funext i
+  have h1 := hz'.iteratedDeriv_eq (i : ℕ)
+  rw [hFdef, iteratedDeriv_comb hf c (i : ℕ) z, iteratedDeriv_const_zero] at h1
+  simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
+  exact (Finset.sum_congr rfl fun j _ => mul_comm _ _).trans h1
+
+/-- **Lemma 3.1** (analytic part), roadmap E4c. Entire `f₀, …, f_{N−1}` satisfying `r` relations at
+`ζ` with highest orders `d₀ < ⋯ < d_{r−1}` and nonzero highest coefficients: the Wronskian vanishes
+at `ζ` to order at least `m_N`. No linear independence is assumed: when the jets at `ζ` are
+dependent the Wronskian vanishes near `ζ`. -/
+theorem lemma31_order {N r : ℕ} (f : Fin N → ℂ → ℂ) (hf : ∀ j, Differentiable ℂ (f j)) (ζ : ℂ)
+    (d : Fin r → ℕ) (hd : StrictMono d)
+    (hrel : ∀ s, ∃ a : ℕ → ℂ, a (d s) ≠ 0 ∧
+      ∀ j, ∑ k ∈ range (d s + 1), a k * iteratedDeriv k (f j) ζ = 0) :
+    (jetMult d N : ℕ∞) ≤ analyticOrderAt (wronskian f) ζ := by
+  have hWa : AnalyticAt ℂ (wronskian f) ζ :=
+    (wronskian_vanishesTo f hf ζ (fun _ => 0) fun _ _ hk => absurd hk (Nat.not_lt_zero _)).analytic
+  rw [natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hWa]
+  by_cases hind : ∀ c : Fin N → ℂ, (∀ k, ∑ j, c j * iteratedDeriv k (f j) ζ = 0) → c = 0
+  · exact lemma31_jets f hf ζ hind d hd hrel
+  · obtain ⟨c, hc⟩ := not_forall.mp hind
+    obtain ⟨hcj, hc0⟩ := not_imp.mp hc
+    have hW := wronskian_eventually_zero_of_jet_zero f hf ζ c hc0 hcj
+    intro k _
+    rw [hW.iteratedDeriv_eq k, iteratedDeriv_const_zero]
+
+/-- **Lemma 3.1** (analytic part) for `N` linearly independent entire functions, in the paper's
+form: `Wr(f)^{(k)}(ζ) = 0` for every `k < m_N`. -/
+theorem lemma31 {N r : ℕ} (f : Fin N → ℂ → ℂ) (hf : ∀ j, Differentiable ℂ (f j))
+    (ζ : ℂ) (d : Fin r → ℕ) (hd : StrictMono d)
+    (hrel : ∀ s, ∃ a : ℕ → ℂ, a (d s) ≠ 0 ∧
+      ∀ j, ∑ k ∈ range (d s + 1), a k * iteratedDeriv k (f j) ζ = 0) :
+    ∀ k < jetMult d N, iteratedDeriv k (wronskian f) ζ = 0 := by
+  have hWa : AnalyticAt ℂ (wronskian f) ζ :=
+    (wronskian_vanishesTo f hf ζ (fun _ => 0) fun _ _ hk => absurd hk (Nat.not_lt_zero _)).analytic
+  exact (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hWa).mp (lemma31_order f hf ζ d hd hrel)
 
 end Frames
