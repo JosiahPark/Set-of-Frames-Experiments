@@ -1,121 +1,12 @@
 {
-  "checked_at": "2026-12-14 01:52 UTC",
-  "commit": "88dd4d8dba1ad3950f0ca570be23d992d0223721",
-  "all_verified": false,
-  "build_ok": false,
-  "lean_exit_code": 1,
+  "checked_at": "2026-12-14 01:54 UTC",
+  "commit": "6b9d086dceab724b274b907095ef7d12d69e2db3",
+  "all_verified": true,
+  "build_ok": true,
+  "lean_exit_code": 0,
   "theorems": 108,
-  "verified": 0,
-  "problems": [
-    "Frames.lt_jetMult_missing_iff",
-    "Frames.one_lt_sub_iff_forall_ne",
-    "Frames.jetMult_def",
-    "Frames.profileMu_def",
-    "Frames.missingProfile_apply",
-    "Frames.jetMult_scalar",
-    "Frames.le_jetMult",
-    "Frames.jetMult_missingProfile",
-    "Frames.profileMu_missingProfile",
-    "Frames.jetMult_eq_of_le",
-    "Frames.jetMult_eventually_eq",
-    "Frames.jetMult_missingProfile_eq",
-    "Frames.Lattice.area_pos",
-    "Frames.Lattice.rect_area",
-    "Frames.isFrame_iff",
-    "Frames.tfShift_apply",
-    "Frames.monomial_gauss_isBigO",
-    "Frames.poly_gauss_isBigO",
-    "Frames.polyGauss_shift_eq",
-    "Frames.polyGauss_shift_isBigO",
-    "Frames.summable_norm_polyGauss_shift",
-    "Frames.summable_polyGauss_shift",
-    "Frames.polyGauss_add",
-    "Frames.polyGauss_smul",
-    "Frames.polyGauss_neg_of_parity",
-    "Frames.norm_exp_gauss_shift",
-    "Frames.gaussDerivPoly_natDegree_leadingCoeff",
-    "Frames.iteratedDeriv_gauss",
-    "Frames.sum_card_filter_lt",
-    "Frames.card_filter_lt_add_card_gap",
-    "Frames.jetMult_le_sum_sub",
-    "Frames.card_filter_lt_mem_profile",
-    "Frames.sum_eq_jetMult_of_initial",
-    "Frames.exists_initialAvoiding",
-    "Frames.jetMult_sharp",
-    "Frames.theoremC_counts_even",
-    "Frames.theoremC_counts_odd",
-    "Frames.theoremC_counts_k_zero",
-    "Frames.sum_range_neg_one_pow",
-    "Frames.missingParitySum_eq",
-    "Frames.theoremE_excess_odd",
-    "Frames.theoremE_excess_even_even",
-    "Frames.theoremE_excess_even_odd",
-    "Frames.theoremE_excess_critical_odd",
-    "Frames.theoremE_excess_critical_even",
-    "Frames.column_family_degenerate",
-    "Frames.square_pencil_singular",
-    "Frames.quadGauss_pos",
-    "Frames.quadGauss_pos_of_bracket",
-    "Frames.two_mul_finrank_eigenspace",
-    "Frames.trace_pi_eq_sum",
-    "Frames.mem_twisted",
-    "Frames.twisted_shift",
-    "Frames.resIdx_coe",
-    "Frames.twisted_decomp",
-    "Frames.twistedRes_apply",
-    "Frames.twistedRes_injective",
-    "Frames.twistedExt_mem",
-    "Frames.twistedRes_surjective",
-    "Frames.twistedEquiv_apply",
-    "Frames.finrank_twisted",
-    "Frames.twisted_finiteDimensional",
-    "Frames.twistedRefl_apply",
-    "Frames.twistedHalfRefl_apply",
-    "Frames.twistedRefl_invol",
-    "Frames.twistedHalfRefl_invol",
-    "Frames.sigma_ne_zero",
-    "Frames.sigma_inv",
-    "Frames.twisted_neg",
-    "Frames.sum_fin_indicator",
-    "Frames.trace_twistedRefl",
-    "Frames.trace_twistedHalfRefl",
-    "Frames.finrank_eigenspace_twistedRefl",
-    "Frames.finrank_eigenspace_twistedHalfRefl",
-    "Frames.pencil_abstract",
-    "Frames.exists_pencil_kernel",
-    "Frames.gaussSeries_add_period",
-    "Frames.gaussSeries_neg",
-    "Frames.twisted_bounded",
-    "Frames.sampleMap_apply",
-    "Frames.sampleMap_add_poly",
-    "Frames.sampleMap_smul_poly",
-    "Frames.sampleMap_mem_twisted",
-    "Frames.twMap_val",
-    "Frames.mem_reflEig",
-    "Frames.mem_halfReflEig",
-    "Frames.parityPoly_add",
-    "Frames.parityPoly_smul",
-    "Frames.parityPoly_natDegree",
-    "Frames.parityPoly_coeff",
-    "Frames.parityPoly_ne_zero",
-    "Frames.parityPoly_comp",
-    "Frames.area_period",
-    "Frames.sampleFamily_val",
-    "Frames.not_frame_of_family_kernel",
-    "Frames.one_le_eigDim_refl",
-    "Frames.theoremC_rect_even",
-    "Frames.theoremC_rect_odd",
-    "Frames.degParity_comp_neg",
-    "Frames.degParity_symm_parity",
-    "Frames.theoremC",
-    "Frames.theoremC_exact",
-    "Frames.polyGauss_mem_V",
-    "Frames.natDegree_hermiteC",
-    "Frames.hermiteC_ne_zero",
-    "Frames.missingProfile_mem_degreeSet",
-    "Frames.missingProfile_injective",
-    "Frames.degreeSet_missingHermiteSpan"
-  ],
+  "verified": 108,
+  "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
   "tautologies": [],
@@ -123,650 +14,1073 @@
     {
       "file": "FramesAudit/AreaArithmetic.lean",
       "theorem": "Frames.lt_jetMult_missing_iff",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/AreaArithmetic.lean",
       "theorem": "Frames.one_lt_sub_iff_forall_ne",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Basic.lean",
       "theorem": "Frames.jetMult_def",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Basic.lean",
       "theorem": "Frames.profileMu_def",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Basic.lean",
       "theorem": "Frames.missingProfile_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfile.lean",
       "theorem": "Frames.jetMult_scalar",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfile.lean",
       "theorem": "Frames.le_jetMult",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfile.lean",
       "theorem": "Frames.jetMult_missingProfile",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfile.lean",
       "theorem": "Frames.profileMu_missingProfile",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfileLarge.lean",
       "theorem": "Frames.jetMult_eq_of_le",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfileLarge.lean",
       "theorem": "Frames.jetMult_eventually_eq",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/DegreeProfileLarge.lean",
       "theorem": "Frames.jetMult_missingProfile_eq",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Gabor.lean",
       "theorem": "Frames.Lattice.area_pos",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Gabor.lean",
       "theorem": "Frames.Lattice.rect_area",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Gabor.lean",
       "theorem": "Frames.isFrame_iff",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Gabor.lean",
       "theorem": "Frames.tfShift_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.monomial_gauss_isBigO",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.poly_gauss_isBigO",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_shift_eq",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_shift_isBigO",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.summable_norm_polyGauss_shift",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.summable_polyGauss_shift",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_add",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_smul",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussSum.lean",
       "theorem": "Frames.polyGauss_neg_of_parity",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Gaussian.lean",
       "theorem": "Frames.norm_exp_gauss_shift",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussianDerivative.lean",
       "theorem": "Frames.gaussDerivPoly_natDegree_leadingCoeff",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/GaussianDerivative.lean",
       "theorem": "Frames.iteratedDeriv_gauss",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCount.lean",
       "theorem": "Frames.sum_card_filter_lt",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCount.lean",
       "theorem": "Frames.card_filter_lt_add_card_gap",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCount.lean",
       "theorem": "Frames.jetMult_le_sum_sub",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCountSharp.lean",
       "theorem": "Frames.card_filter_lt_mem_profile",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCountSharp.lean",
       "theorem": "Frames.sum_eq_jetMult_of_initial",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCountSharp.lean",
       "theorem": "Frames.exists_initialAvoiding",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/JetCountSharp.lean",
       "theorem": "Frames.jetMult_sharp",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremC_counts_even",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremC_counts_odd",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremC_counts_k_zero",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.sum_range_neg_one_pow",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.missingParitySum_eq",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremE_excess_odd",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremE_excess_even_even",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremE_excess_even_odd",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremE_excess_critical_odd",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ParityCounts.lean",
       "theorem": "Frames.theoremE_excess_critical_even",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/PencilObstruction.lean",
       "theorem": "Frames.column_family_degenerate",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/PencilObstruction.lean",
       "theorem": "Frames.square_pencil_singular",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/PositiveExample.lean",
       "theorem": "Frames.quadGauss_pos",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/PositiveExample.lean",
       "theorem": "Frames.quadGauss_pos_of_bracket",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.two_mul_finrank_eigenspace",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.trace_pi_eq_sum",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.mem_twisted",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twisted_shift",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.resIdx_coe",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twisted_decomp",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedRes_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedRes_injective",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedExt_mem",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedRes_surjective",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedEquiv_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.finrank_twisted",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twisted_finiteDimensional",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedRefl_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedHalfRefl_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedRefl_invol",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twistedHalfRefl_invol",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.sigma_ne_zero",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.sigma_inv",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.twisted_neg",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.sum_fin_indicator",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.trace_twistedRefl",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.trace_twistedHalfRefl",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.finrank_eigenspace_twistedRefl",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.finrank_eigenspace_twistedHalfRefl",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.pencil_abstract",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.exists_pencil_kernel",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.gaussSeries_add_period",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.gaussSeries_neg",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.twisted_bounded",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.sampleMap_apply",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.sampleMap_add_poly",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.sampleMap_smul_poly",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.sampleMap_mem_twisted",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.twMap_val",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.mem_reflEig",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.mem_halfReflEig",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_add",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_smul",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_natDegree",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_coeff",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_ne_zero",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.parityPoly_comp",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.area_period",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.sampleFamily_val",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.not_frame_of_family_kernel",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.one_le_eigDim_refl",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.theoremC_rect_even",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.theoremC_rect_odd",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.degParity_comp_neg",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.degParity_symm_parity",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.theoremC",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.theoremC_exact",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.polyGauss_mem_V",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.natDegree_hermiteC",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.hermiteC_ne_zero",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.missingProfile_mem_degreeSet",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.missingProfile_injective",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     },
     {
       "file": "FramesAudit/Windows.lean",
       "theorem": "Frames.degreeSet_missingHermiteSpan",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
     }
   ]
 }
