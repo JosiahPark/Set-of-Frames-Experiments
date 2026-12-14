@@ -174,7 +174,7 @@ section Jets
 variable {N : ℕ} (f : Fin N → ℂ → ℂ) (ζ : ℂ)
 
 /-- `c ↦ (∑_j c_j f_j)^{(k)}(ζ)`. -/
-def jetL (k : ℕ) : (Fin N → ℂ) →ₗ[ℂ] ℂ where
+noncomputable def jetL (k : ℕ) : (Fin N → ℂ) →ₗ[ℂ] ℂ where
   toFun c := ∑ j, c j * iteratedDeriv k (f j) ζ
   map_add' c c' := by simp [add_mul, Finset.sum_add_distrib]
   map_smul' a c := by simp [Finset.mul_sum, mul_assoc]
@@ -183,7 +183,7 @@ theorem jetL_apply (k : ℕ) (c : Fin N → ℂ) :
     jetL f ζ k c = ∑ j, c j * iteratedDeriv k (f j) ζ := rfl
 
 /-- `W_k = {c : (∑ c_j f_j)^{(i)}(ζ) = 0 for all i < k}`. -/
-def jetSub : ℕ → Submodule ℂ (Fin N → ℂ)
+noncomputable def jetSub : ℕ → Submodule ℂ (Fin N → ℂ)
   | 0 => ⊤
   | k + 1 => jetSub k ⊓ LinearMap.ker (jetL f ζ k)
 
@@ -245,7 +245,7 @@ theorem finrank_le_card_jumps (K : ℕ) :
   induction K with
   | zero => simp
   | succ K ih =>
-    rw [range_succ, filter_insert]
+    rw [range_add_one, filter_insert]
     by_cases hj : IsJump f ζ K
     · rw [if_pos hj, card_insert_of_notMem (by simp)]
       have := finrank_le_finrank_inf_ker_add_one (jetSub f ζ K) (jetL f ζ K)
