@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-09 16:29 UTC at commit `8569ad0d73b6`.
+Checked 2026-12-14 00:16 UTC at commit `649a06b66d3a`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 42 of 42
+- Theorems verified with standard axioms only: 46 of 46
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -33,6 +33,10 @@ Checked 2026-12-09 16:29 UTC at commit `8569ad0d73b6`.
 | FramesAudit/JetCount.lean | `Frames.sum_card_filter_lt` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.card_filter_lt_add_card_gap` | verified (standard axioms only) |
 | FramesAudit/JetCount.lean | `Frames.jetMult_le_sum_sub` | verified (standard axioms only) |
+| FramesAudit/JetCountSharp.lean | `Frames.card_filter_lt_mem_profile` | verified (standard axioms only) |
+| FramesAudit/JetCountSharp.lean | `Frames.sum_eq_jetMult_of_initial` | verified (standard axioms only) |
+| FramesAudit/JetCountSharp.lean | `Frames.exists_initialAvoiding` | verified (standard axioms only) |
+| FramesAudit/JetCountSharp.lean | `Frames.jetMult_sharp` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_even` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_odd` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_k_zero` | verified (standard axioms only) |

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-09 16:29 UTC",
-  "commit": "8569ad0d73b6745fd628ba9d8380bdb893893bf4",
+  "checked_at": "2026-12-14 00:16 UTC",
+  "commit": "649a06b66d3aa6906c3528ad0c55e6184824a1d6",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 42,
-  "verified": 42,
+  "theorems": 46,
+  "verified": 46,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -220,6 +220,46 @@
     {
       "file": "FramesAudit/JetCount.lean",
       "theorem": "Frames.jetMult_le_sum_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCountSharp.lean",
+      "theorem": "Frames.card_filter_lt_mem_profile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCountSharp.lean",
+      "theorem": "Frames.sum_eq_jetMult_of_initial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCountSharp.lean",
+      "theorem": "Frames.exists_initialAvoiding",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/JetCountSharp.lean",
+      "theorem": "Frames.jetMult_sharp",
       "axioms": [
         "propext",
         "Classical.choice",
