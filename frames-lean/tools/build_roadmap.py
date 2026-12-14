@@ -168,7 +168,7 @@ STYLE = (
 
 ITEM_STATUS = {"done": ("g", "DONE"), "written": ("a", "WRITTEN"), "open": ("s", "OPEN"),
                "skipped": ("s", "SKIPPED"), "decision": ("s", "DECISION")}
-RESULT_STATUS = {"proved": ("rg", "g", "proved"), "conditional": ("rv", "v", "from named hypotheses"),
+RESULT_STATUS = {"proved": ("rg", "g", "proved"), "conditional": ("ro", "v", "from named hypotheses"),
                  "stated": ("ra", "a", "in progress"), "missing": ("ro", "s", "open")}
 
 

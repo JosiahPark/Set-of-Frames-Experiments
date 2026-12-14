@@ -20,7 +20,7 @@
 <text x="30.0" y="167" class="rs">V_n(c)</text>
 <circle class="ic as" cx="36.0" cy="187" r="5.2"/><path class="a" d="M36.0 181.8 a5.2 5.2 0 0 0 0 10.4 z"/>
 <text x="47.0" y="191" class="st">in progress</text>
-<rect class="rv" x="205.6" y="118" width="177.6" height="82" rx="6"/>
+<rect class="ro" x="205.6" y="118" width="177.6" height="82" rx="6"/>
 <text x="215.6" y="138" class="rn">Theorem C</text>
 <text x="215.6" y="154" class="rs">parity-refined endpoint</text>
 <text x="215.6" y="167" class="rs">failure</text>
