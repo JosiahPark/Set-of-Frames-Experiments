@@ -35,6 +35,13 @@ SRC_NOTE_STATIC = ("`Snapshot${src.sha ? \" of commit \" + src.sha : \"\"} (${sr
                    "the roadmap. The statements of the items are in ROADMAP.md on GitHub.`")
 
 
+# The search description the artifact host asks every page to carry, right after its <title>.
+SEARCH = ('<meta name="claude:search" content="An interactive map of a Lean 4 formalization roadmap for a paper on '
+          'Gabor frame sets of polynomial-Gaussian windows. Work items are boxes grouped by section and coloured by '
+          'status (done, open, skipped), with the results of the paper above them; selecting an item shows its '
+          'statement, Lean file, verified theorems and dependencies. A project tracker or dependency map.">')
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("usage: python3 tools/artifact_page.py <output.html>")
@@ -47,6 +54,8 @@ def main():
     out = "\n".join(lines).strip() + "\n"
     if not out.startswith("<style>") or "<title>" not in out[:8000]:
         raise SystemExit("unexpected page layout: the copy must start with the reset <style> line and its <title>")
+    if "claude:search" not in out:
+        out = out.replace("</title>", "</title>\n" + SEARCH, 1)
     Path(sys.argv[1]).write_text(out)
     print(f"wrote {sys.argv[1]} ({len(out)} bytes)")
 
