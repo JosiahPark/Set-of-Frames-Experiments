@@ -130,7 +130,10 @@ theorem resIdx_coe {m : ℕ} (hm : 0 < m) (k : ℤ) : ((resIdx hm k : ℕ) : ℤ
 
 theorem twisted_decomp {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) {c : ℤ → ℂ}
     (hc : c ∈ twisted m σ) (k : ℤ) : c k = σ ^ (k / m) * c ((resIdx hm k : ℕ) : ℤ) := by
-  rw [resIdx_coe, ← twisted_shift hσ hc, Int.emod_add_ediv]
+  rw [resIdx_coe, ← twisted_shift hσ hc]
+  first
+    | rw [Int.emod_add_mul_ediv]
+    | exact congrArg c (Int.emod_add_mul_ediv k m).symm
 
 /-- Restriction to `0, …, m − 1`. -/
 def twistedRes (m : ℕ) (σ : ℂ) : twisted m σ →ₗ[ℂ] (Fin m → ℂ) where
@@ -153,7 +156,7 @@ theorem twistedRes_injective {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) 
   rfl
 
 /-- The extension of `v : Fin m → ℂ` to a twisted sequence. -/
-def twistedExt {m : ℕ} (hm : 0 < m) (σ : ℂ) (v : Fin m → ℂ) : ℤ → ℂ :=
+noncomputable def twistedExt {m : ℕ} (hm : 0 < m) (σ : ℂ) (v : Fin m → ℂ) : ℤ → ℂ :=
   fun k => σ ^ (k / m) * v (resIdx hm k)
 
 theorem twistedExt_mem {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) (v : Fin m → ℂ) :
@@ -167,7 +170,11 @@ theorem twistedExt_mem {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) (v : F
     apply Fin.ext
     have h1 := resIdx_coe hm (k + m)
     have h2 := resIdx_coe hm k
-    rw [Int.add_emod_self] at h1
+    have hmod : (k + (m : ℤ)) % m = k % m := by
+      first
+        | simp
+        | rw [show k + (m : ℤ) = k + m * 1 by ring, Int.add_mul_emod_self_left]
+    rw [hmod] at h1
     omega
   simp only [twistedExt]
   rw [hdiv, hidx, zpow_add_one₀ hσ]
@@ -203,7 +210,7 @@ theorem finrank_twisted {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) :
     finrank ℂ (twisted m σ) = m := by
   rw [(twistedEquiv hm hσ).finrank_eq, finrank_fin_fun]
 
-instance twisted_finiteDimensional {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) :
+theorem twisted_finiteDimensional {m : ℕ} (hm : 0 < m) {σ : ℂ} (hσ : σ ≠ 0) :
     FiniteDimensional ℂ (twisted m σ) :=
   LinearEquiv.finiteDimensional (twistedEquiv hm hσ).symm
 
@@ -256,8 +263,7 @@ theorem sigma_ne_zero {σ : ℂ} (hσ : σ * σ = 1) : σ ≠ 0 := by
   simp at hσ
 
 theorem sigma_inv {σ : ℂ} (hσ : σ * σ = 1) : σ⁻¹ = σ := by
-  rw [inv_eq_of_eq_inv]
-  exact (eq_inv_of_mul_eq_one_left hσ).symm
+  exact inv_eq_of_mul_eq_one_left hσ
 
 /-- Values of a twisted sequence at `−j` and `−j − 1` for `0 ≤ j < m`, in terms of its values on
 `0, …, m − 1`. -/
@@ -285,7 +291,7 @@ theorem trace_twistedRefl {m : ℕ} (hm : 0 < m) (σ : ℤ) (hσ1 : σ = 1 ∨ �
     intro j
     rw [LinearEquiv.conj_apply_apply, twistedEquiv_apply, twistedRefl_apply]
     set c := (twistedEquiv hm hσ0).symm (Pi.single j 1) with hcdef
-    have hcv : ∀ i : Fin m, (c : ℤ → ℂ) ((i : ℕ) : ℤ) = Pi.single j (1 : ℂ) i := by
+    have hcv : ∀ i : Fin m, (c : ℤ → ℂ) ((i : ℕ) : ℤ) = (Pi.single j (1 : ℂ) : Fin m → ℂ) i := by
       intro i
       rw [← twistedEquiv_apply hm hσ0 c i, hcdef, LinearEquiv.apply_symm_apply]
     by_cases hj : (j : ℕ) = 0
@@ -337,7 +343,7 @@ theorem trace_twistedHalfRefl {m : ℕ} (hm : 0 < m) (σ : ℤ) (hσ1 : σ = 1 �
     intro j
     rw [LinearEquiv.conj_apply_apply, twistedEquiv_apply, twistedHalfRefl_apply]
     set c := (twistedEquiv hm hσ0).symm (Pi.single j 1) with hcdef
-    have hcv : ∀ i : Fin m, (c : ℤ → ℂ) ((i : ℕ) : ℤ) = Pi.single j (1 : ℂ) i := by
+    have hcv : ∀ i : Fin m, (c : ℤ → ℂ) ((i : ℕ) : ℤ) = (Pi.single j (1 : ℂ) : Fin m → ℂ) i := by
       intro i
       rw [← twistedEquiv_apply hm hσ0 c i, hcdef, LinearEquiv.apply_symm_apply]
     have hlt : m - 1 - (j : ℕ) < m := by omega
@@ -375,7 +381,7 @@ theorem finrank_eigenspace_twistedRefl {m : ℕ} (hm : 0 < m) (σ η : ℤ) (hσ
     (finrank ℂ (LinearMap.ker (twistedRefl m σ (by rcases hσ1 with rfl | rfl <;> norm_num)
         - (η : ℂ) • LinearMap.id)) : ℤ) = eigDim m η (reflTrace m σ) := by
   have hσ : (σ : ℂ) * σ = 1 := by rcases hσ1 with rfl | rfl <;> norm_num
-  haveI := twisted_finiteDimensional hm (sigma_ne_zero hσ)
+  have := twisted_finiteDimensional hm (sigma_ne_zero hσ)
   have h := two_mul_finrank_eigenspace (twistedRefl m σ hσ) (twistedRefl_invol m σ hσ) (η : ℂ)
     (by rcases hη with rfl | rfl <;> norm_num)
   rw [trace_twistedRefl hm σ hσ1, finrank_twisted hm (sigma_ne_zero hσ)] at h
@@ -391,7 +397,7 @@ theorem finrank_eigenspace_twistedHalfRefl {m : ℕ} (hm : 0 < m) (σ η : ℤ)
     (finrank ℂ (LinearMap.ker (twistedHalfRefl m σ (by rcases hσ1 with rfl | rfl <;> norm_num)
         - (η : ℂ) • LinearMap.id)) : ℤ) = eigDim m η (halfReflTrace m σ) := by
   have hσ : (σ : ℂ) * σ = 1 := by rcases hσ1 with rfl | rfl <;> norm_num
-  haveI := twisted_finiteDimensional hm (sigma_ne_zero hσ)
+  have := twisted_finiteDimensional hm (sigma_ne_zero hσ)
   have h := two_mul_finrank_eigenspace (twistedHalfRefl m σ hσ) (twistedHalfRefl_invol m σ hσ)
     (η : ℂ) (by rcases hη with rfl | rfl <;> norm_num)
   rw [trace_twistedHalfRefl hm σ hσ1, finrank_twisted hm (sigma_ne_zero hσ)] at h
