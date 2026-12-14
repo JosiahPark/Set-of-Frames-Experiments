@@ -103,9 +103,9 @@ theorem comp_mul_succ {g : MvPolynomial (Fin a ⊕ Fin b) ℂ}
   split_ifs with hd
   · refine Finset.sum_congr rfl fun x hx => ?_
     rw [coeff_weightedHomogeneousComponent]
-    by_cases h0 : coeff x.1 g = 0
+    by_cases h0 : g.coeff x.1 = 0
     · simp [h0]
-    rw [Finset.mem_antidiagonal] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     have hw := congrArg (Finsupp.weight (bw a b)) hx
     rw [map_add, hg h0, hd] at hw
     have hx2 : Finsupp.weight (bw a b) x.2 = (p, p) := by
@@ -119,12 +119,12 @@ theorem comp_mul_succ {g : MvPolynomial (Fin a ⊕ Fin b) ℂ}
   · symm
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [coeff_weightedHomogeneousComponent]
-    by_cases h0 : coeff x.1 g = 0
+    by_cases h0 : g.coeff x.1 = 0
     · simp [h0]
     rw [if_neg, mul_zero]
     intro h2
     apply hd
-    rw [Finset.mem_antidiagonal] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [← hx, map_add, hg h0, h2]
     ext <;> simp [add_comm]
 
@@ -133,13 +133,14 @@ theorem comp_mul_zero {g : MvPolynomial (Fin a ⊕ Fin b) ℂ}
     weightedHomogeneousComponent (bw a b) (0, 0) (g * q) = 0 := by
   classical
   ext d
-  rw [coeff_weightedHomogeneousComponent, coeff_zero, coeff_mul]
+  rw [coeff_weightedHomogeneousComponent, coeff_mul,
+    show (0 : MvPolynomial (Fin a ⊕ Fin b) ℂ).coeff d = 0 by simp]
   split_ifs with hd
   · refine Finset.sum_eq_zero fun x hx => ?_
-    by_cases h0 : coeff x.1 g = 0
+    by_cases h0 : g.coeff x.1 = 0
     · simp [h0]
     exfalso
-    rw [Finset.mem_antidiagonal] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     have hw := congrArg (Finsupp.weight (bw a b)) hx
     rw [map_add, hg h0, hd] at hw
     revert hw
@@ -271,11 +272,11 @@ theorem finrank_step (g : MvPolynomial (Fin a ⊕ Fin b) ℂ) (L : List _)
     omega
   have hA : K L (p + 1) ≤ D a b (p + 1) := K_le_D L (p + 1)
   have hU : (D a b p).map (LinearMap.mulLeft ℂ g) ≤ D a b (p + 1) := map_D_le g hg p
-  haveI : Module.Finite ℂ (K L (p + 1)) := finite_of_le_D hA
-  haveI : Module.Finite ℂ ((D a b p).map (LinearMap.mulLeft ℂ g)) := finite_of_le_D hU
-  haveI : Module.Finite ℂ ↥(K L (p + 1) ⊔ (D a b p).map (LinearMap.mulLeft ℂ g)) :=
+  have : Module.Finite ℂ (K L (p + 1)) := finite_of_le_D hA
+  have : Module.Finite ℂ ((D a b p).map (LinearMap.mulLeft ℂ g)) := finite_of_le_D hU
+  have : Module.Finite ℂ ↥(K L (p + 1) ⊔ (D a b p).map (LinearMap.mulLeft ℂ g)) :=
     finite_of_le_D (sup_le hA hU)
-  haveI : Module.Finite ℂ ↥(K L (p + 1) ⊓ (D a b p).map (LinearMap.mulLeft ℂ g)) :=
+  have : Module.Finite ℂ ↥(K L (p + 1) ⊓ (D a b p).map (LinearMap.mulLeft ℂ g)) :=
     finite_of_le_D (inf_le_left.trans hA)
   have h1 := Submodule.finrank_mono (K_cons_succ_le g L hg hL p)
   have h2 := Submodule.finrank_sup_add_finrank_inf_eq (K L (p + 1))
@@ -316,6 +317,7 @@ theorem codim_zero (g : MvPolynomial (Fin a ⊕ Fin b) ℂ) (L : List _)
     (hg : IsWeightedHomogeneous (bw a b) g (1, 1))
     (hL : ∀ h ∈ L, IsWeightedHomogeneous (bw a b) h (1, 1)) :
     cd L 0 ≤ cd (g :: L) 0 := by
+  have := finite_of_le_D (K_le_D L 0)
   have h := Submodule.finrank_mono (K_cons_zero_le g L hg hL)
   have h2 := Submodule.finrank_mono (K_le_D L 0)
   unfold cd
@@ -384,7 +386,9 @@ theorem chain (L : List (MvPolynomial (Fin a ⊕ Fin b) ℂ))
   induction L with
   | nil =>
     intro P
-    simp [cd, K_nil]
+    have h0 : finrank ℂ (K ([] : List (MvPolynomial (Fin a ⊕ Fin b) ℂ)) P) = 0 := by
+      rw [K_nil, finrank_bot]
+    simp [cd, h0]
   | cons g L ih =>
     intro P
     have hg := hL g (by simp)
