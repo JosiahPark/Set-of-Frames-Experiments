@@ -134,10 +134,23 @@ at a nonzero parameter.
 - [x] E1b. The leading coefficient `(−2β)^j` of `D^j φ_β / φ_β` (a polynomial of degree `j`).
   File `FramesAudit/GaussianDerivative.lean`.
   - Done 2026-12-09 (CI run 48348637453: 42 of 42 theorems, standard axioms only): `gaussDerivPoly`, `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`D^j e^{−βz²} = P_j(z) e^{−βz²}` on `ℂ`, `deg P_j = j`, leading coefficient `(−2β)^j`).
-- [ ] E2. The Gaussian series `F(z) = ∑ c_k e^{−β(z−k)²}` for bounded `c`: entire (locally uniform
+- [-] E2. The Gaussian series `F(z) = ∑ c_k e^{−β(z−k)²}` for bounded `c`: entire (locally uniform
   convergence of all derivatives), the growth bound `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, the
-  quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0`.
-  File `FramesAudit/GaussianSeries.lean`.
+  quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0`
+  (split into E2a, E2b, E2c, E2d).
+- [x] E2a. The series `gaussianSeries β c` for `ℜβ > 0` and bounded `c`: absolute convergence, `F` entire
+  (locally uniform convergence), and `|F(t+is)| ≤ C e^{γs²}`. File `FramesAudit/GaussianSeries.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gaussianSeries` (definition), `gaussianSeries_def`, `summable_theta_bound`, `norm_gauss_term_le`, `summable_norm_gaussianSeries_term`, `summable_gaussianSeries_term`, `differentiable_gaussianSeries`, `exp_neg_sq_shift_le`, `summable_exp_neg_sq_shift`, `tsum_exp_neg_sq_shift_le`, `norm_gaussianSeries_le`. The name `gaussSeries` was taken by the real series of `TheoremC.lean`.
+- [x] E2b. Quasi-periodicity `F(z + τ) = e^{π²/β − 2πiz} F(z)`, `τ = iπ/β`; translates `F(· − a)` are
+  eigenvectors of translation by `τ` over the common multiplier, with eigenvalue `e^{2πia}`; integer
+  translation `F_c(z + n) = F_{c(·+n)}(z)`; linearity in `c`. File `FramesAudit/GaussianSeriesQuasi.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gauss_term_add_tau`, `gaussianSeries_add_tau`, `gaussianSeries_sub_add_tau`, `gaussianSeries_add_int`, `gaussianSeries_smul`, `gaussianSeries_add`. The identities need only `β ≠ 0`, not summability.
+- [x] E2c. Derivative growth `|F^{(j)}(t+is)| ≤ C_j(1+|s|)^j e^{γs²}`, by the Cauchy estimate on the circle of
+  radius `1/(1+|s|)`. File `FramesAudit/GaussianSeriesDeriv.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `gaussGamma_nonneg`, `norm_iteratedDeriv_gaussianSeries_le`.
+- [x] E2d. `F ≢ 0` when `c ≠ 0`, by the paper's Fourier argument on the line `z = iθ/(2β)`.
+  File `FramesAudit/GaussianSeriesNonzero.lean`.
+  - Done 2026-12-14 (local `lake build` and `axiom_audit.py` with the pinned toolchain: 178 of 178 theorems, standard axioms only): `integral_exp_int_mul_I`, `gaussianSeries_on_line`, `integral_gaussianSeries_on_line` (coefficient recovery `2π c_j e^{−βj²}`), `eq_zero_of_gaussianSeries_line_eq_zero` (vanishing on that line already forces `c = 0`), `exists_gaussianSeries_ne_zero`.
 - [ ] E3. Wronskians of analytic functions: definition (determinant of derivatives), the common-factor rule,
   and the quasi-periodicity and growth of `W_N = Wr(F(· − jα))`. Mathlib only has `Polynomial.wronskian`.
   File `FramesAudit/Wronskian.lean`.

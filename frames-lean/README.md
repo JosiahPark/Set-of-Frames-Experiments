@@ -40,7 +40,8 @@ named hypotheses.
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
 | Theorem C (parity-refined endpoint sharpness), all lattices | **Proved, conditional** on `BoundedKernelCriterion` and `MetaplecticCovariance`; "degree exactly `n`" also on `RationalSufficiency` (Theorem A's rational sufficiency, F2). Lemma 5.1, which it uses when `q − p ≥ 2`, is proved | `theoremC'`, `theoremC_exact'` (`PencilObstructionGeneral.lean`); `theoremC`, `theoremC_exact`, `theoremC_rect_even`, `theoremC_rect_odd` (`TheoremC.lean`, with Lemma 5.1 as hypothesis) |
 | Absolute convergence of `∑ₖ aₖ P(y − k/β) e^{−c(y−k/β)²}` for bounded `(aₖ)` | **Proved** | `polyGauss_shift_isBigO`, `summable_polyGauss_shift` (`GaussSum.lean`) |
-| Theorems A, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E2–E6 | none |
+| The Gaussian series `F(z) = ∑ₖ cₖ e^{−β(z−k)²}` of §3 (bounded `c`, `ℜβ > 0`): entire, `\|F^{(j)}(t+is)\| ≤ C_j(1+\|s\|)^j e^{γs²}`, `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0` | **Proved** | `differentiable_gaussianSeries`, `norm_gaussianSeries_le` (`GaussianSeries.lean`); `gaussianSeries_add_tau`, `gaussianSeries_sub_add_tau` (`GaussianSeriesQuasi.lean`); `norm_iteratedDeriv_gaussianSeries_le` (`GaussianSeriesDeriv.lean`); `integral_gaussianSeries_on_line`, `exists_gaussianSeries_ne_zero` (`GaussianSeriesNonzero.lean`) |
+| Theorems A, D, E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the analytic core E3–E6 (Wronskians, Lemma 3.1, the zero count of Lemma 3.2) | none |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
 The only frame statement proved is Theorem C, and only conditionally: its proof assumes Lemma 2.1 and metaplectic

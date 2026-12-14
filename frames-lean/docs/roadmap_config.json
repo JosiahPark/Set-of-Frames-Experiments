@@ -43,7 +43,11 @@
   "B3b": "counting bound sharp",
   "E1a": "Gaussian square completion",
   "E1b": "Gaussian derivative leading term",
-  "F3a": "Gaussian sums, bounded coeffs"
+  "F3a": "Gaussian sums, bounded coeffs",
+  "E2a": "F entire, |F| ≤ Ce^{γs²}",
+  "E2b": "F quasi-periodic",
+  "E2c": "growth of F^{(j)}",
+  "E2d": "F ≢ 0"
  },
  "deps": {
   "A2": [
@@ -78,18 +82,20 @@
    "E1"
   ],
   "E3": [
-   "E2"
+   "E2b",
+   "E2c"
   ],
   "E4": [
    "E3",
    "B3a"
   ],
   "E5": [
-   "E2",
+   "E2b",
+   "E2d",
    "E3"
   ],
   "E6": [
-   "E2"
+   "E2c"
   ],
   "F1": [
    "A3",
@@ -129,6 +135,18 @@
   ],
   "F3a": [
    "A2"
+  ],
+  "E2a": [
+   "E1a"
+  ],
+  "E2b": [
+   "E2a"
+  ],
+  "E2c": [
+   "E2a"
+  ],
+  "E2d": [
+   "E2a"
   ]
  },
  "decision": [],
@@ -176,7 +194,10 @@
     "B4",
     "E1a",
     "E1b",
-    "E2",
+    "E2a",
+    "E2b",
+    "E2c",
+    "E2d",
     "E3",
     "E4",
     "E5",
