@@ -48,7 +48,7 @@ open Polynomial Module
 matrices has a member with a nonzero kernel vector at a nonzero parameter. -/
 def RectangularPencilObstruction (m k : ℕ) : Prop :=
   ∀ M : Fin (k + 1) → Matrix (Fin (m + k - 1)) (Fin m) ℂ,
-    ∃ t : Fin (k + 1) → ℂ, t ≠ 0 ∧ ∃ v : Fin m → ℂ, v ≠ 0 ∧ (∑ i, t i • M i) *ᵥ v = 0
+    ∃ t : Fin (k + 1) → ℂ, t ≠ 0 ∧ ∃ v : Fin m → ℂ, v ≠ 0 ∧ Matrix.mulVec (∑ i, t i • M i) v = 0
 
 /-- Lemma 5.1 of the paper (`m ≥ 1`, `k ≥ 1`), as a named hypothesis (roadmap D3). -/
 def Lemma51 : Prop := ∀ m k : ℕ, 1 ≤ m → 1 ≤ k → RectangularPencilObstruction m k
@@ -77,8 +77,8 @@ theorem pencil_abstract {m k : ℕ} (h : RectangularPencilObstruction m k)
   · intro h0
     apply hv
     have h1 := congrArg bA.equivFun h0
-    simpa using h1
-  · have key : LinearMap.toMatrix bA bB (F t) *ᵥ v = 0 := by
+    rwa [LinearEquiv.apply_symm_apply, map_zero] at h1
+  · have key : Matrix.mulVec (LinearMap.toMatrix bA bB (F t)) v = 0 := by
       rw [← hsum]
       exact hMv
     have hv' : (bA.repr (bA.equivFun.symm v) : Fin m → ℂ) = v := by
@@ -275,7 +275,7 @@ theorem parityPoly_natDegree (n k : ℕ) (t : Fin (k + 1) → ℂ) :
 theorem parityPoly_coeff (n k : ℕ) (hk : 2 * k ≤ n) (t : Fin (k + 1) → ℂ) (i : Fin (k + 1)) :
     (parityPoly n k t).coeff (n - 2 * (i : ℕ)) = t i := by
   unfold parityPoly
-  rw [finset_sum_coeff, Finset.sum_eq_single i]
+  rw [finsetSum_coeff, Finset.sum_eq_single i]
   · simp [coeff_X_pow]
   · intro j _ hji
     have hne : n - 2 * (i : ℕ) ≠ n - 2 * (j : ℕ) := by
@@ -302,7 +302,7 @@ theorem parityPoly_comp (n k : ℕ) (hk : 2 * k ≤ n) (t : Fin (k + 1) → ℂ)
     (parityPoly n k t).comp (-X) = (-1 : ℂ) ^ n • parityPoly n k t := by
   apply Polynomial.funext
   intro z
-  simp only [parityPoly, eval_comp, eval_neg, eval_X, eval_smul, eval_finset_sum, smul_eq_mul,
+  simp only [parityPoly, eval_comp, eval_neg, eval_X, eval_smul, eval_finsetSum, smul_eq_mul,
     eval_pow, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hi : 2 * (i : ℕ) ≤ n := by
@@ -421,7 +421,7 @@ theorem theoremC_rect_even (hBK : BoundedKernelCriterion) (hL : Lemma51) {c : �
     rw [pow_mul]
     norm_num
   let F := sampleFamily c hc (α / 2) hβ.ne' hp hσ hαq (2 * k) k Ein Eout hmem
-  obtain ⟨t, ht, a, ha, hz⟩ := exists_pencil_kernel hL hm rfl hB F
+  obtain ⟨t, ht, a, ha, hz⟩ := exists_pencil_kernel (A := Ein) (B := Eout) hL hm rfl hB F
   exact ⟨parityPoly (2 * k) k t, parityPoly_ne_zero _ k le_rfl ht,
     parityPoly_natDegree _ k t, parityPoly_comp _ k le_rfl t,
     not_frame_of_family_kernel hBK hc hα hβ (α / 2) hp hσ hαq (2 * k) k le_rfl Ein Eout hmem
@@ -462,7 +462,7 @@ theorem theoremC_rect_odd (hBK : BoundedKernelCriterion) (hL : Lemma51) {c : ℂ
     rw [pow_succ, pow_mul]
     norm_num
   let F := sampleFamily c hc 0 hβ.ne' hp hσ hαq (2 * k + 1) k Ein Eout hmem
-  obtain ⟨t, ht, a, ha, hz⟩ := exists_pencil_kernel hL hm rfl hB F
+  obtain ⟨t, ht, a, ha, hz⟩ := exists_pencil_kernel (A := Ein) (B := Eout) hL hm rfl hB F
   exact ⟨parityPoly (2 * k + 1) k t, parityPoly_ne_zero _ k (by omega) ht,
     parityPoly_natDegree _ k t, parityPoly_comp _ k (by omega) t,
     not_frame_of_family_kernel hBK hc hα hβ 0 hp hσ hαq (2 * k + 1) k (by omega) Ein Eout hmem
@@ -490,7 +490,7 @@ theorem degParity_comp_neg {T : ℂ[X] ≃ₗ[ℂ] ℂ[X]} (hT : IsDegreeParityP
           (T ((1 / 2 : ℂ) • (P - P.comp (-X)))).comp (-X) := by
         rw [h1, h2, sub_eq_add_neg]
     _ = (T ((1 / 2 : ℂ) • (P + P.comp (-X))) + T ((1 / 2 : ℂ) • (P - P.comp (-X)))).comp (-X) :=
-        (add_comp _ _ _).symm
+        add_comp.symm
     _ = (T P).comp (-X) := by
         rw [← map_add]
         congr 2
