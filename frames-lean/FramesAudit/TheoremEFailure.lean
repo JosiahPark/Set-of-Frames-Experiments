@@ -61,9 +61,7 @@ theorem exists_common_kernel {A : Type*} [AddCommGroup A] [Module ℂ A] [Finite
     (Submodule.ne_bot_iff _).mp (LinearMap.ker_ne_bot_of_finrank_lt (f := LinearMap.pi F) hlt)
   refine ⟨a, ha0, fun s => ?_⟩
   have h1 := congrFun (LinearMap.mem_ker.mp ha) s
-  first
-    | exact h1
-    | simpa using h1
+  exact h1
 
 theorem isBoundedKernel_of_span {ι κ : Type} {c : ℂ} (hc : 0 < c.re) {Ps : ι → ℂ[X]}
     {α β x : ℝ} (hβ : β ≠ 0) {a : ℤ → ℂ} (ha : IsBoundedKernel c Ps α β x a) {Qs : κ → ℂ[X]}
@@ -108,6 +106,22 @@ theorem not_frame_of_kernel (hBK : BoundedKernelCriterion) {ι : Type} [Fintype 
 
 /-! ### The multiwindow Bloch step -/
 
+/-- The samples of the window `Ps s`, restricted to `Ein → Eout s`. -/
+noncomputable def winMap {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X]) {α β : ℝ}
+    (hβ : β ≠ 0) (x : ℝ) {p q : ℕ} (hp : 0 < p) {σ : ℂ} (hσ : σ * σ = 1) (hαq : α * q = p / β)
+    (Ein : Submodule ℂ (twisted p σ)) (Eout : Fin r → Submodule ℂ (twisted q σ))
+    (hmem : ∀ s, ∀ a ∈ Ein, twMap c hc (Ps s) x hβ hp hσ hαq a ∈ Eout s) (s : Fin r) :
+    Ein →ₗ[ℂ] Eout s :=
+  LinearMap.codRestrict (Eout s) ((twMap c hc (Ps s) x hβ hp hσ hαq).comp Ein.subtype)
+    fun b => hmem s b b.2
+
+theorem winMap_val {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X]) {α β : ℝ}
+    (hβ : β ≠ 0) (x : ℝ) {p q : ℕ} (hp : 0 < p) {σ : ℂ} (hσ : σ * σ = 1) (hαq : α * q = p / β)
+    (Ein : Submodule ℂ (twisted p σ)) (Eout : Fin r → Submodule ℂ (twisted q σ)) (hmem)
+    (s : Fin r) (b : Ein) :
+    (((winMap hc Ps hβ x hp hσ hαq Ein Eout hmem s b : Eout s) : twisted q σ) : ℤ → ℂ) =
+      sampleMap c hc (Ps s) α β x hβ hp hσ (b : twisted p σ) := rfl
+
 theorem exists_kernel_of_excess {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X])
     {α β : ℝ} (hβ : 0 < β) (x : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q) {σ : ℂ}
     (hσ : σ * σ = 1) (hαq : α * q = p / β)
@@ -117,8 +131,8 @@ theorem exists_kernel_of_excess {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r 
     ∃ a : ℤ → ℂ, a ≠ 0 ∧ IsBoundedKernel c Ps α β x a := by
   have hfp := twisted_finiteDimensional hp (sigma_ne_zero hσ)
   have hfq := twisted_finiteDimensional hq (sigma_ne_zero hσ)
-  obtain ⟨a, ha, hF⟩ := exists_common_kernel (fun s => LinearMap.codRestrict (Eout s)
-    ((twMap c hc (Ps s) x hβ.ne' hp hσ hαq).comp Ein.subtype) fun b => hmem s b b.2) hdim
+  obtain ⟨a, ha, hF⟩ := exists_common_kernel (A := Ein) (B := fun s => Eout s)
+    (winMap hc Ps hβ.ne' x hp hσ hαq Ein Eout hmem) hdim
   refine ⟨((a : twisted p σ) : ℤ → ℂ), ?_,
     ⟨_, twisted_bounded hp hσ (a : twisted p σ).2⟩, fun s j => ?_⟩
   · intro h0
@@ -128,9 +142,7 @@ theorem exists_kernel_of_excess {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r 
     exact h0
   · have h1 := congrArg (fun b : Eout s => ((b : twisted q σ) : ℤ → ℂ) j) (hF s)
     have h2 : sampleMap c hc (Ps s) α β x hβ.ne' hp hσ (a : twisted p σ) j = 0 := by
-      first
-        | exact h1
-        | simpa using h1
+      simpa [winMap_val] using h1
     exact h2
 
 theorem eig_cases {η ε : ℤ} (hη : η = 1 ∨ η = -1) (hε : ε = 1 ∨ ε = -1) :
@@ -168,8 +180,13 @@ theorem exists_kernel_refl {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → �
       gaussSeries_neg (hpar s) hin]
     push_cast
     ring
-  · exact sum_finrank_lt (finrank_eigenspace_twistedRefl hp σ η hσ1 hη)
-      (fun s => finrank_eigenspace_twistedRefl hq σ (η * ε s) hσ1 (eig_cases hη (hε s))) hex
+  · have hin : (finrank ℂ (reflEig p σ hσ η) : ℤ) = eigDim p η (reflTrace p σ) :=
+      finrank_eigenspace_twistedRefl hp σ η hσ1 hη
+    have hout : ∀ s, (finrank ℂ (reflEig q σ hσ ((η * ε s : ℤ) : ℂ)) : ℤ) =
+        eigDim q (η * ε s) (reflTrace q σ) := fun s =>
+      finrank_eigenspace_twistedRefl hq σ (η * ε s) hσ1 (eig_cases hη (hε s))
+    exact sum_finrank_lt (Ein := reflEig p σ hσ η)
+      (E := fun s => reflEig q σ hσ ((η * ε s : ℤ) : ℂ)) hin hout hex
 
 /-- Windows of parities `ε_s`, samples at `x = α/2`: an excess of input dimension gives a
 kernel. -/
@@ -192,8 +209,13 @@ theorem exists_kernel_halfRefl {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r �
       gaussSeries_neg (hpar s) hin]
     push_cast
     ring
-  · exact sum_finrank_lt (finrank_eigenspace_twistedRefl hp σ η hσ1 hη)
-      (fun s => finrank_eigenspace_twistedHalfRefl hq σ (η * ε s) hσ1 (eig_cases hη (hε s))) hex
+  · have hin : (finrank ℂ (reflEig p σ hσ η) : ℤ) = eigDim p η (reflTrace p σ) :=
+      finrank_eigenspace_twistedRefl hp σ η hσ1 hη
+    have hout : ∀ s, (finrank ℂ (halfReflEig q σ hσ ((η * ε s : ℤ) : ℂ)) : ℤ) =
+        eigDim q (η * ε s) (halfReflTrace q σ) := fun s =>
+      finrank_eigenspace_twistedHalfRefl hq σ (η * ε s) hσ1 (eig_cases hη (hε s))
+    exact sum_finrank_lt (Ein := reflEig p σ hσ η)
+      (E := fun s => halfReflEig q σ hσ ((η * ε s : ℤ) : ℂ)) hin hout hex
 
 /-! ### The counts of §6 -/
 

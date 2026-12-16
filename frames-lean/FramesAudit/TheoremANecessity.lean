@@ -66,14 +66,16 @@ theorem area_lt_one_of_frame (hDN : DensityNecessity) {c : ℂ} (hc : 0 < c.re) 
 theorem exists_coprime_of_not_irrational {x : ℝ} (hx : 0 < x) (h : ¬ Irrational x) :
     ∃ p q : ℕ, Nat.Coprime p q ∧ x = (p : ℝ) / q := by
   unfold Irrational at h
-  push_neg at h
+  push Not at h
   obtain ⟨r, rfl⟩ := h
   have hr : (0 : ℚ) < r := by exact_mod_cast hx
   have hnum : ((r.num.natAbs : ℕ) : ℤ) = r.num := Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hr.le)
   refine ⟨r.num.natAbs, r.den, r.reduced, ?_⟩
   rw [Rat.cast_def]
   congr 1
-  have h3 : ((r.num.natAbs : ℕ) : ℝ) = ((r.num : ℤ) : ℝ) := by exact_mod_cast hnum
+  have h4 : (((r.num.natAbs : ℕ) : ℤ) : ℝ) = ((r.num : ℤ) : ℝ) := by rw [hnum]
+  have h3 : ((r.num.natAbs : ℕ) : ℝ) = ((r.num : ℤ) : ℝ) := by
+    rw [← h4, Int.cast_natCast]
   exact h3.symm
 
 /-- **Theorem A, necessity** (conditional on Lemma 2.1, metaplectic covariance and the density
@@ -106,7 +108,7 @@ theorem theoremA_necessity (hBK : BoundedKernelCriterion) (hMC : MetaplecticCova
     rw [div_lt_one hq'] at h2
     exact_mod_cast h2
   by_contra hn
-  push_neg at hn
+  push Not at hn
   obtain ⟨P, hP0, hdeg, -, hnf⟩ := theoremC' hBK hMC hc hp hpq hcop Λ harea
   exact hnf (hall P hP0 (hdeg.trans hn))
 
@@ -116,7 +118,7 @@ theorem theoremA_necessity_V (hBK : BoundedKernelCriterion) (hMC : MetaplecticCo
     (hDN : DensityNecessity) {c : ℂ} (hc : 0 < c.re) (n : ℕ) (Λ : Lattice)
     (hall : ∀ g ∈ V n c, g ≠ 0 → IsFrame (fun _ : Unit => g) Λ) :
     Λ.area < 1 ∧ ∀ p q : ℕ, Nat.Coprime p q → Λ.area = (p : ℝ) / q → n < q - p :=
-  theoremA_necessity hBK hMC hDN hc n Λ fun P hP hdeg =>
+  theoremA_necessity hBK hMC hDN hc n Λ fun _ hP hdeg =>
     hall _ (polyGauss_mem_V hdeg) (polyGauss_ne_zero hP)
 
 /-- Theorem A, necessity, with the conclusion in the paper's form:
@@ -140,7 +142,7 @@ theorem theoremA_exists_nonframe (hBK : BoundedKernelCriterion) (hMC : Metaplect
     (h : 1 ≤ Λ.area ∨ ∃ p q : ℕ, Nat.Coprime p q ∧ Λ.area = (p : ℝ) / q ∧ q - p ≤ n) :
     ∃ P : ℂ[X], P ≠ 0 ∧ P.natDegree ≤ n ∧ ¬ IsFrame (fun _ : Unit => polyGauss c P) Λ := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨h1, h2⟩ := theoremA_necessity hBK hMC hDN hc n Λ hne
   rcases h with h | ⟨p, q, hcop, harea, hle⟩
   · linarith
