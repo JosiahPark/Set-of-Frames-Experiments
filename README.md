@@ -106,8 +106,8 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 28 December 2026 it lists 305 of 305 theorems verified with only Lean's standard axioms; 48 of 49 roadmap items
-  are done; the one left is the optional interval certificate H2 (Theorem B is not planned).
+  On 28 December 2026 it lists 409 of 409 theorems verified with only Lean's standard axioms; all 49 planned
+  roadmap items are done (Theorem B is not planned).
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
   missing-Hermite span, the parity dimension counts of Theorems C and E together with the reflection traces they rest on, Lemma 5.1 in general (by the Nullstellensatz and a dimension count, in place of the paper's Chern classes),
@@ -116,13 +116,14 @@ and statements of the paper that are not proved allowed only as named hypotheses
   $\tau=i\pi/\beta$, and $F\not\equiv0$ when $c\ne0$), Wronskians of entire functions with the common-factor rule, Lemma 3.1 (the Wronskian vanishes to order at least $m_N$ at a common jet; entire functions), the
   quasi-periodicity and growth of the Wronskian $W_N$ of the translates $F(\cdot-j\alpha)$, and $W_N\not\equiv0$ when the
   numbers $e^{2\pi ij\alpha}$ are distinct (the translates are independent, and independent analytic functions have a
-  Wronskian $\not\equiv0$), positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to
+  Wronskian $\not\equiv0$), the §7 root brackets and the positivity of its window, the passage from Theorem D's criterion $m_q>p$ to
   Theorem E's region, and the equivalence $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the
   Faulhuber–Petersen form of the $h_1$ answer. Also proved: the passage from a bounded kernel to the Gaussian series, the key inequality $m_N\le N\delta$, and
   Lemma 3.2 (the oblique zero count). Gabor frames and the windows are defined, and the analytic inputs
   (Lemma 2.1, metaplectic covariance, density) are stated as named hypotheses.
   **Theorems A, C, D and E are proved conditionally**, on every lattice: they assume Lemma 2.1 and metaplectic
-  covariance, and A and E also the density theorem, as named hypotheses that are not proved. Theorem B is not proved.
+  covariance, and A and E also the density theorem, as named hypotheses that are not proved. The §7 example (no frame at area 3/5) is
+  proved from Lemma 2.1 alone. Theorem B is not proved.
   See the table in [`frames-lean/README.md`](frames-lean/README.md).
 - **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
   every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the

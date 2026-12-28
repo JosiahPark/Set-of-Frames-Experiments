@@ -35,7 +35,8 @@ named hypotheses.
 | Lemma 5.1 for `m = 1` and for square pencils (`k = 1`, the degree-2 and 3 construction) | **Proved** | `column_family_degenerate`, `square_pencil_singular` (`PencilObstruction.lean`) |
 | Lemma 5.1, general case | **Proved** (Nullstellensatz and a bigraded dimension count instead of Chern classes) | `rectangularPencilObstruction`, `lemma51` (`PencilObstructionGeneral.lean`) |
 | Gaussian identities of §3: square completion; `D^j e^{−βz²} = P_j e^{−βz²}` with `deg P_j = j`, leading coefficient `(−2β)^j` | **Proved** | `norm_exp_gauss_shift` (`Gaussian.lean`); `gaussDerivPoly_natDegree_leadingCoeff`, `iteratedDeriv_gauss` (`GaussianDerivative.lean`) |
-| §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
+| §7 brackets for `λ_±`, `det B₀ > 0`, discriminant `> 0` | **Proved**, no named hypothesis | `s7LambdaMinus_mem`, `s7LambdaPlus_mem`, `det_s7B0_pos`, `s7_disc_pos` (`IntervalCertificate.lean`) |
+| §7: `g_−` is strictly positive, and neither `g_±` generates a frame at area 3/5 | **Proved, conditional** on `BoundedKernelCriterion` (positivity needs no hypothesis) | `s7_positive_not_frame`, `s7_not_frame` (`Section7.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
 | Theorem C (parity-refined endpoint sharpness), all lattices, degree exactly `n` | **Proved, conditional** on `BoundedKernelCriterion` and `MetaplecticCovariance` | `theoremC_exact_of_inputs` (`TheoremA.lean`); `theoremC'`, `theoremC_exact'` (`PencilObstructionGeneral.lean`) |

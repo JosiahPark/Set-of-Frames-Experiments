@@ -217,6 +217,16 @@
    "cond": "F5"
   },
   {
+   "id": "TB",
+   "name": "Theorem B",
+   "sub": "Chern-class dimension bound (not planned)",
+   "main": true,
+   "items": [
+    "G1"
+   ],
+   "need": []
+  },
+  {
    "id": "TC",
    "name": "Theorem C",
    "sub": "parity-refined endpoint failure",
@@ -282,16 +292,6 @@
    "cond": "F4"
   },
   {
-   "id": "TB",
-   "name": "Theorem B",
-   "sub": "Chern-class dimension bound (not planned)",
-   "main": true,
-   "items": [
-    "G1"
-   ],
-   "need": []
-  },
-  {
    "id": "ARI",
    "name": "Profile and area arithmetic",
    "sub": "§3, §6: m_N, μ, the regions of A and E",
@@ -355,10 +355,8 @@
     "H1",
     "H2"
    ],
-   "need": [
-    "H1",
-    "H2"
-   ]
+   "need": [],
+   "cond": "H2"
   }
  ]
 }

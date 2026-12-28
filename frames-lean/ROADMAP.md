@@ -25,12 +25,12 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
-Status 2026-12-28: 305 of 305 theorems verified with standard axioms only (local build with the pinned toolchain).
+Status 2026-12-28: 409 of 409 theorems verified with standard axioms only (local build with the pinned toolchain).
 Sections A–F are done. **Theorems A, C, D and E are proved conditionally** on three named analytic inputs that are
 not proved: `BoundedKernelCriterion` (Lemma 2.1), `MetaplecticCovariance` (§2) and, for the necessity directions,
 `DensityNecessity` (density theorem and Balian–Low). Every other step of the paper's argument for these four
-theorems is checked in Lean, with Lemma 5.1 and Lemma 3.2 proved. Theorem B (Chern classes) is not planned (G1);
-the only open item is the optional interval certificate H2.
+theorems is checked in Lean, with Lemma 5.1 and Lemma 3.2 proved, and so is the §7 example (from Lemma 2.1). Theorem B (Chern classes) is not planned (G1);
+no item is open.
 
 ## Feasibility summary
 
@@ -291,6 +291,7 @@ at a nonzero parameter.
 - [x] H1. Positivity: if `λ₋ < 0` then `(t² − λ₋)e^{−πt²} > 0` for all real `t`; with the stated bracket for
   `λ₋` as a hypothesis. File `FramesAudit/PositiveExample.lean`.
   - Done 2026-12-09 (CI run 48346794200: 40 of 40 theorems, standard axioms only): `quadGauss_pos`, `quadGauss_pos_of_bracket`.
-- [ ] H2. The interval certificate in the kernel: bracket the truncated Gaussian sums `S_d` for `|ℓ| ≤ 3`
+- [x] H2. The interval certificate in the kernel: bracket the truncated Gaussian sums `S_d` for `|ℓ| ≤ 3`
   with rational bounds on `exp`, the tail bound `< 10^{−220}`, `det B₀ > 0` and the discriminant `> 0`.
   Feasible but costly without `native_decide`. Optional. File `FramesAudit/IntervalCertificate.lean`.
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 409 of 409 theorems, standard axioms only): `det_s7B0_pos`, `s7_disc_pos`, `s7LambdaMinus_mem`, `s7LambdaPlus_mem` (the paper's brackets of width 10⁻¹⁵), `s7_det_eq_zero`, with no named hypothesis. `FramesAudit/Section7.lean` then proves that neither window generates a frame at area 3/5 (`s7_not_frame`, `s7_positive_not_frame`), conditional on `BoundedKernelCriterion`.

@@ -69,23 +69,24 @@ with 75-digit directed interval arithmetic and a proved tail bound. Full details
 ## Index of results
 
 Every numbered result of the manuscript, where it is proved, and its status in the Lean project
-[`frames-lean/`](frames-lean/) as of 9 December 2026 ([current status](frames-lean/verification/STATUS.md)).
+[`frames-lean/`](frames-lean/) as of 28 December 2026 ([current status](frames-lean/verification/STATUS.md)).
 
 | Result | Section | What it says | Lean |
 |---|---|---|---|
-| Theorem A | §1; proof §3–4 | Sharp universal criterion for $V_n(c)$ | Arithmetic steps proved; theorem not yet |
+| Theorem A | §1; proof §3–4 | Sharp universal criterion for $V_n(c)$ | Proved from Lemma 2.1, metaplectic covariance and the density theorem |
 | Theorem B | §4 | At most $q-p$ dimensions of frame generators | Not planned (Chern classes) |
-| Theorem C | §5 | Endpoint failure in exact degree $n$, parity $(-1)^n$ | Dimension counts proved |
-| Theorem D | §3 | Multiwindow sufficiency via $m_q>p$ | $m_N$, $\mu$ and the counting step proved |
-| Theorem E | §6 | Exact frame set of $\{h_0,\dots,h_{r-2},h_r\}$ | Degree profile, parity counts, region arithmetic proved |
-| Lemma 2.1 | §2 | Common-kernel criterion | Named hypothesis |
-| Lemma 3.1 | §3 | Wronskian vanishes to order $\ge m_N$ | Combinatorial step proved; analytic part not yet |
-| Lemma 3.2 | §3 | Oblique zero count, $m\le L\alpha$ | Not yet |
-| Lemma 5.1 | §5 | Rank-deficient member of a matrix family | Cases $m=1$ and square pencils proved |
+| Theorem C | §5 | Endpoint failure in exact degree $n$, parity $(-1)^n$ | Proved from Lemma 2.1 and metaplectic covariance |
+| Theorem D | §3 | Multiwindow sufficiency via $m_q>p$ | Proved from Lemma 2.1 and metaplectic covariance |
+| Theorem E | §6 | Exact frame set of $\{h_0,\dots,h_{r-2},h_r\}$ | Proved from Lemma 2.1, metaplectic covariance and the density theorem, for windows $He_n(\kappa t)e^{-ct^2}$ |
+| Lemma 2.1 | §2 | Common-kernel criterion | Named hypothesis, not proved |
+| Lemma 3.1 | §3 | Wronskian vanishes to order $\ge m_N$ | Proved |
+| Lemma 3.2 | §3 | Oblique zero count, $m\le L\alpha$ | Proved |
+| Lemma 5.1 | §5 | Rank-deficient member of a matrix family | Proved |
 | Degree 2–3 construction | §5 | Non-frame windows from generalized eigenvalues | Square-pencil case proved |
-| §7 example | §7 | Positive non-frame window at area $3/5$ | Positivity proved, with the bracket for $\lambda_-$ as hypothesis |
+| §7 example | §7 | Positive non-frame window at area $3/5$ | Proved from Lemma 2.1; the brackets and positivity need no hypothesis |
 
-"Proved" in the Lean column means a step of the proof, not the frame statement. No frame statement is proved in Lean yet.
+"Proved from" means the statement is checked in Lean assuming the listed results, which are stated in Lean as named
+hypotheses and not proved.
 
 ## Further consequences stated in the manuscript
 
