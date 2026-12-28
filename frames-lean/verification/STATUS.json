@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28 17:46 UTC",
-  "commit": "ea5fc3a29c22c211d82f8ee3683d81b1869a4d02",
+  "checked_at": "2026-12-28 17:51 UTC",
+  "commit": "141d6c56b5a3ed15b51dd74f5870f1647a7ba767",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 281,
-  "verified": 281,
+  "theorems": 305,
+  "verified": 305,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -960,6 +960,146 @@
     {
       "file": "FramesAudit/JetMultiplicity.lean",
       "theorem": "Frames.lemma31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.polyD_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.iteratedDeriv_gauss_term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.tendstoLocallyUniformlyOn_gaussianSeries",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.hasSum_iteratedDeriv_gaussianSeries",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.gaussOp_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.gaussOp_monomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.coeff_gaussOp_natDegree",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.natDegree_gaussOp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.gaussOp_surj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.polyD_gaussianSeries",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KernelToSeries.lean",
+      "theorem": "Frames.exists_relation_of_kernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KeyInequality.lean",
+      "theorem": "Frames.analyticOrderAt_gaussWronskian_add_tau",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KeyInequality.lean",
+      "theorem": "Frames.analyticOrderAt_add_int_mul_of_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/KeyInequality.lean",
+      "theorem": "Frames.key_inequality",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -1983,6 +2123,46 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "FramesAudit/TheoremA.lean",
+      "theorem": "Frames.theoremA_sufficiency",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremA.lean",
+      "theorem": "Frames.rationalSufficiency",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremA.lean",
+      "theorem": "Frames.theoremC_exact_of_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremA.lean",
+      "theorem": "Frames.theoremA",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "FramesAudit/TheoremANecessity.lean",
       "theorem": "Frames.polyGauss_ne_zero",
       "axioms": [
@@ -2324,6 +2504,66 @@
     {
       "file": "FramesAudit/TheoremC.lean",
       "theorem": "Frames.theoremC_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremD.lean",
+      "theorem": "Frames.kernel_eq_zero_of_profile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremD.lean",
+      "theorem": "Frames.theoremD_rect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremD.lean",
+      "theorem": "Frames.mem_degreeSet_span_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremD.lean",
+      "theorem": "Frames.theoremD",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremE.lean",
+      "theorem": "Frames.strictMono_missingProfile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/TheoremE.lean",
+      "theorem": "Frames.theoremE",
       "axioms": [
         "propext",
         "Classical.choice",

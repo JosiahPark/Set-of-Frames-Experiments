@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-28 17:46 UTC at commit `ea5fc3a29c22`.
+Checked 2026-12-28 17:51 UTC at commit `141d6c56b5a3`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 281 of 281
+- Theorems verified with standard axioms only: 305 of 305
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -107,6 +107,20 @@ Checked 2026-12-28 17:46 UTC at commit `ea5fc3a29c22`.
 | FramesAudit/JetMultiplicity.lean | `Frames.wronskian_eventually_zero_of_jet_zero` | verified (standard axioms only) |
 | FramesAudit/JetMultiplicity.lean | `Frames.lemma31_order` | verified (standard axioms only) |
 | FramesAudit/JetMultiplicity.lean | `Frames.lemma31` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.polyD_apply` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.iteratedDeriv_gauss_term` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.tendstoLocallyUniformlyOn_gaussianSeries` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.hasSum_iteratedDeriv_gaussianSeries` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.gaussOp_apply` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.gaussOp_monomial` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.coeff_gaussOp_natDegree` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.natDegree_gaussOp` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.gaussOp_surj` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.polyD_gaussianSeries` | verified (standard axioms only) |
+| FramesAudit/KernelToSeries.lean | `Frames.exists_relation_of_kernel` | verified (standard axioms only) |
+| FramesAudit/KeyInequality.lean | `Frames.analyticOrderAt_gaussWronskian_add_tau` | verified (standard axioms only) |
+| FramesAudit/KeyInequality.lean | `Frames.analyticOrderAt_add_int_mul_of_periodic` | verified (standard axioms only) |
+| FramesAudit/KeyInequality.lean | `Frames.key_inequality` | verified (standard axioms only) |
 | FramesAudit/LatticeLogSum.lean | `Frames.latticePt_re` | verified (standard axioms only) |
 | FramesAudit/LatticeLogSum.lean | `Frames.latticePt_im` | verified (standard axioms only) |
 | FramesAudit/LatticeLogSum.lean | `Frames.latticePt_injective` | verified (standard axioms only) |
@@ -209,6 +223,10 @@ Checked 2026-12-28 17:46 UTC at commit `ea5fc3a29c22`.
 | FramesAudit/ReflectionTrace.lean | `Frames.trace_twistedHalfRefl` | verified (standard axioms only) |
 | FramesAudit/ReflectionTrace.lean | `Frames.finrank_eigenspace_twistedRefl` | verified (standard axioms only) |
 | FramesAudit/ReflectionTrace.lean | `Frames.finrank_eigenspace_twistedHalfRefl` | verified (standard axioms only) |
+| FramesAudit/TheoremA.lean | `Frames.theoremA_sufficiency` | verified (standard axioms only) |
+| FramesAudit/TheoremA.lean | `Frames.rationalSufficiency` | verified (standard axioms only) |
+| FramesAudit/TheoremA.lean | `Frames.theoremC_exact_of_inputs` | verified (standard axioms only) |
+| FramesAudit/TheoremA.lean | `Frames.theoremA` | verified (standard axioms only) |
 | FramesAudit/TheoremANecessity.lean | `Frames.polyGauss_ne_zero` | verified (standard axioms only) |
 | FramesAudit/TheoremANecessity.lean | `Frames.area_lt_one_of_frame` | verified (standard axioms only) |
 | FramesAudit/TheoremANecessity.lean | `Frames.exists_coprime_of_not_irrational` | verified (standard axioms only) |
@@ -244,6 +262,12 @@ Checked 2026-12-28 17:46 UTC at commit `ea5fc3a29c22`.
 | FramesAudit/TheoremC.lean | `Frames.degParity_symm_parity` | verified (standard axioms only) |
 | FramesAudit/TheoremC.lean | `Frames.theoremC` | verified (standard axioms only) |
 | FramesAudit/TheoremC.lean | `Frames.theoremC_exact` | verified (standard axioms only) |
+| FramesAudit/TheoremD.lean | `Frames.kernel_eq_zero_of_profile` | verified (standard axioms only) |
+| FramesAudit/TheoremD.lean | `Frames.theoremD_rect` | verified (standard axioms only) |
+| FramesAudit/TheoremD.lean | `Frames.mem_degreeSet_span_map` | verified (standard axioms only) |
+| FramesAudit/TheoremD.lean | `Frames.theoremD` | verified (standard axioms only) |
+| FramesAudit/TheoremE.lean | `Frames.strictMono_missingProfile` | verified (standard axioms only) |
+| FramesAudit/TheoremE.lean | `Frames.theoremE` | verified (standard axioms only) |
 | FramesAudit/TheoremEFailure.lean | `Frames.exists_common_kernel` | verified (standard axioms only) |
 | FramesAudit/TheoremEFailure.lean | `Frames.exists_common_kernel_submodule` | verified (standard axioms only) |
 | FramesAudit/TheoremEFailure.lean | `Frames.isBoundedKernel_of_span` | verified (standard axioms only) |
