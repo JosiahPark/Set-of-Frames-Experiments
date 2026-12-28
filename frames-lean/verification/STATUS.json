@@ -1,13 +1,17 @@
 {
-  "checked_at": "2026-12-28 17:51 UTC",
-  "commit": "141d6c56b5a3ed15b51dd74f5870f1647a7ba767",
+  "checked_at": "2026-12-28 19:05 UTC",
+  "commit": "9caf7b798bc98c128c192de93a88a7f7ee8b622f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 305,
-  "verified": 305,
+  "theorems": 409,
+  "verified": 409,
   "problems": [],
-  "skipped_private": [],
+  "skipped_private": [
+    "Frames.s7_quad_pos",
+    "Frames.s7_quad_neg",
+    "Frames.s7_roots"
+  ],
   "escape_hatches": [],
   "tautologies": [],
   "results": [
@@ -600,6 +604,886 @@
     {
       "file": "FramesAudit/GaussianSeriesQuasi.lean",
       "theorem": "Frames.gaussianSeries_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_sub_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w16",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w32",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w64",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w128",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w256",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w512",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1024",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w2048",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w49",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w81",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w25",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w57",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w121",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w41",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w169",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w33",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w289",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w105",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w361",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w185",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w441",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w529",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w89",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w217",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w729",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w73",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w329",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w841",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w65",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w193",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w449",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w961",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1089",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w345",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1369",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w113",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w241",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w497",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1521",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w145",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w657",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w1681",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w161",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_w2209",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.summable_s7Term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.abs_s7Term_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Sum_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_m7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_m17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_m1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S0_m11",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_m7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_m17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_m1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_S2_m11",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B0_a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B0_b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B0_c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B0_e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B2_a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B2_b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B2_c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.near_B2_e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_minus_lo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_minus_hi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_plus_lo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_plus_hi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.det_s7B0_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7Pencil_eq_quadratic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.quadratic_roots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7_disc_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7LambdaMinus_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7LambdaPlus_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/IntervalCertificate.lean",
+      "theorem": "Frames.s7_det_eq_zero",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -2115,6 +2999,166 @@
     {
       "file": "FramesAudit/ReflectionTrace.lean",
       "theorem": "Frames.finrank_eigenspace_twistedHalfRefl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7g_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7c_of",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.abs_s7c_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7c_add_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7c_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.summable_s7g_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.summable_s7_conv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7Y_antiperiodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7Y_even",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7Term_two_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.summable_s7G",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7G_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7Y_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7_bounded_kernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7_not_frame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/Section7.lean",
+      "theorem": "Frames.s7_positive_not_frame",
       "axioms": [
         "propext",
         "Classical.choice",
