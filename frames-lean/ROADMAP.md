@@ -25,7 +25,8 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
-Status 2026-12-28: 263 of 263 theorems verified with standard axioms only (CI run 52213087104). The necessity half
+Status 2026-12-28: 277 of 277 theorems verified with standard axioms only (local build with the pinned toolchain).
+The lattice log-sum, the first step of Lemma 3.2 (E6a), is proved. The necessity half
 of Theorem A (F5) and the failure of Theorem E at its two excluded areas on rectangular lattices (F4a) are proved
 from the named inputs. Sections A–D are
 done; Theorem C is proved from the named inputs `BoundedKernelCriterion` and `MetaplecticCovariance` alone, since
@@ -215,11 +216,12 @@ at a nonzero parameter.
   by `analyticOrderAt`. The proof must bound the circle average of `log ‖H‖`: Jensen's inequality
   `AnalyticOnNhd.sum_divisor_le`, which uses the maximum on the circle, loses a constant factor
   (split into E6a, E6b, E6c).
-- [ ] E6a. Lattice log-sum. For `α > 0`, `ℑτ > 0`, the lattice `Γ = x + αℤ + τℤ` with cell area `A = α ℑτ`, and
+- [x] E6a. Lattice log-sum. For `α > 0`, `ℑτ > 0`, the lattice `Γ = x + αℤ + τℤ` with cell area `A = α ℑτ`, and
   `c ∉ Γ`: `∑_{u ∈ Γ, ‖u − c‖ ≤ R} log(R/‖u − c‖) ≥ πR²/(2A) − K(1 + R)` with `K` depending only on `α` and `τ`.
   Compare with `∫ log⁺(R/(‖w − c‖ + diam P)) dw` over the plane tiled by the translates of the half-open cell
   `P` (Mathlib's `ZSpan.fundamentalDomain`, `ZSpan.isAddFundamentalDomain`), and use the radial integral
   `2π∫₀^R ρ log(R/ρ) dρ = πR²/2`. File `FramesAudit/LatticeLogSum.lean`.
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`: 277 of 277 theorems, standard axioms only): `sum_log_latticeBall_ge` (with the explicit error `(2π(α + ‖τ‖)/A) R`), `exists_lattice_log_sum`, `card_latticeBall_ge`, `finite_latticeIdx`, `latticePt_injective`. The proof differs from the plan above: it writes `log(R/d) = ∫_d^R dt/t` and integrates a lower bound for the point count, so no polar integral is needed.
 - [ ] E6b. Circle average of the growth bound. If `‖H(t+is)‖ ≤ C(1+|s|)^M e^{Lγs²}` everywhere with `C ≥ 1`, then
   `circleAverage (log ‖H ·‖) c R ≤ LγR²/2 + K'(1 + log(1 + R))` with `K'` depending on `C, M, L, γ, c`: the
   average of `(ℑc + R sin θ)²` over the circle is `(ℑc)² + R²/2`. File `FramesAudit/CircleAverageBound.lean`.
