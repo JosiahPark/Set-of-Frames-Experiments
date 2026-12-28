@@ -222,12 +222,14 @@ at a nonzero parameter.
   `P` (Mathlib's `ZSpan.fundamentalDomain`, `ZSpan.isAddFundamentalDomain`), and use the radial integral
   `2π∫₀^R ρ log(R/ρ) dρ = πR²/2`. File `FramesAudit/LatticeLogSum.lean`.
   - Done 2026-12-28 (local `lake build` and `axiom_audit.py`: 277 of 277 theorems, standard axioms only): `sum_log_latticeBall_ge` (with the explicit error `(2π(α + ‖τ‖)/A) R`), `exists_lattice_log_sum`, `card_latticeBall_ge`, `finite_latticeIdx`, `latticePt_injective`. The proof differs from the plan above: it writes `log(R/d) = ∫_d^R dt/t` and integrates a lower bound for the point count, so no polar integral is needed.
-- [ ] E6b. Circle average of the growth bound. If `‖H(t+is)‖ ≤ C(1+|s|)^M e^{Lγs²}` everywhere with `C ≥ 1`, then
+- [x] E6b. Circle average of the growth bound. If `‖H(t+is)‖ ≤ C(1+|s|)^M e^{Lγs²}` everywhere with `C ≥ 1`, then
   `circleAverage (log ‖H ·‖) c R ≤ LγR²/2 + K'(1 + log(1 + R))` with `K'` depending on `C, M, L, γ, c`: the
   average of `(ℑc + R sin θ)²` over the circle is `(ℑc)² + R²/2`. File `FramesAudit/CircleAverageBound.lean`.
-- [ ] E6c. Lemma 3.2. Choose `c` with `H c ≠ 0` (so `c ∉ Γ`), apply `AnalyticOnNhd.circleAverage_log_norm` on
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain): `circleAverage_im_sq`, `circleAverage_log_norm_le` (error `K (1 + log(1 + R))` with `K = log C + M(1 + log(1 + |ℑc|)) + Lγ(ℑc)²`).
+- [x] E6c. Lemma 3.2. Choose `c` with `H c ≠ 0` (so `c ∉ Γ`), apply `AnalyticOnNhd.circleAverage_log_norm` on
   `closedBall c R`, drop the nonnegative divisor terms off `Γ`, use order `≥ m` on `Γ` with E6a and E6b, divide by
   `R²` and let `R → ∞`: `mγ/(2α) ≤ Lγ/2`, since `A = απ/γ`. File `FramesAudit/ObliqueZeroCount.lean`.
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain): `oblique_zero_count` (Lemma 3.2), `sum_le_finsum_divisor`. No named hypothesis. It assumes `γ > 0` and `L ≥ 0`.
 
 ## F. Assembly (conditional on Section A3)
 
