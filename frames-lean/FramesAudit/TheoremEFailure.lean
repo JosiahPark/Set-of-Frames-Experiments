@@ -17,10 +17,11 @@ excess of one for the paper's choices of `(x, σ, η)`).
 
 Proved here:
 
-* `exists_common_kernel`: `dim A > ∑ dim B_s` gives a common kernel vector of maps `A → B_s`.
+* `exists_common_kernel`: `dim A > ∑ dim B_s` gives a common kernel vector of maps `A → B_s`
+  (`exists_common_kernel_submodule` for subspaces).
 * `isBoundedKernel_of_span`: a bounded kernel of a family is one of every family in its span (the
   kernel equations of Lemma 2.1 depend only on the span), and `not_frame_of_kernel`.
-* `isBoundedKernel_of_winMap`, `exists_kernel_of_excess`, `exists_kernel_refl` (`x = 0`),
+* `exists_kernel_of_excess`, `exists_kernel_refl` (`x = 0`),
   `exists_kernel_halfRefl` (`x = α/2`): the multiwindow §5 Bloch step for any windows of parities `ε_s = ±1`.
 * `sum_eigDim_eq_totalOutDim`: the sum over windows of `(q + ηε_s t)/2` is the paper's closed form
   `(rq + ηE t)/2` (`totalOutDim` in `ParityCounts.lean`).
@@ -62,6 +63,18 @@ theorem exists_common_kernel {A : Type*} [AddCommGroup A] [Module ℂ A] [Finite
   refine ⟨a, ha0, fun s => ?_⟩
   have h1 := congrFun (LinearMap.mem_ker.mp ha) s
   exact h1
+
+/-- The same for maps `V → W` carrying a subspace `Ein` into subspaces `Eout s`. -/
+theorem exists_common_kernel_submodule {V W : Type*} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
+    {r : ℕ} (Ein : Submodule ℂ V) (Eout : Fin r → Submodule ℂ W) (f : Fin r → V →ₗ[ℂ] W)
+    (hmem : ∀ s, ∀ a ∈ Ein, f s a ∈ Eout s)
+    (hdim : ∑ s, finrank ℂ (Eout s) < finrank ℂ Ein) :
+    ∃ a ∈ Ein, a ≠ 0 ∧ ∀ s, f s a = 0 := by
+  obtain ⟨a, ha, hF⟩ := exists_common_kernel (A := Ein) (B := fun s => Eout s)
+    (fun s => LinearMap.codRestrict (Eout s) ((f s).comp Ein.subtype)
+      fun b => hmem s b b.2) hdim
+  exact ⟨a, a.2, fun h => ha (Subtype.ext h), fun s => congrArg Subtype.val (hF s)⟩
 
 theorem isBoundedKernel_of_span {ι κ : Type} {c : ℂ} (hc : 0 < c.re) {Ps : ι → ℂ[X]}
     {α β x : ℝ} (hβ : β ≠ 0) {a : ℤ → ℂ} (ha : IsBoundedKernel c Ps α β x a) {Qs : κ → ℂ[X]}
@@ -106,36 +119,6 @@ theorem not_frame_of_kernel (hBK : BoundedKernelCriterion) {ι : Type} [Fintype 
 
 /-! ### The multiwindow Bloch step -/
 
-/-- The samples of the window `Ps s`, restricted to `Ein → Eout s`. -/
-noncomputable def winMap {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X]) {α β : ℝ}
-    (hβ : β ≠ 0) (x : ℝ) {p q : ℕ} (hp : 0 < p) {σ : ℂ} (hσ : σ * σ = 1) (hαq : α * q = p / β)
-    (Ein : Submodule ℂ (twisted p σ)) (Eout : Fin r → Submodule ℂ (twisted q σ))
-    (hmem : ∀ s, ∀ a ∈ Ein, twMap c hc (Ps s) x hβ hp hσ hαq a ∈ Eout s) (s : Fin r) :
-    Ein →ₗ[ℂ] Eout s :=
-  LinearMap.codRestrict (Eout s) ((twMap c hc (Ps s) x hβ hp hσ hαq).comp Ein.subtype)
-    fun b => hmem s b b.2
-
-theorem winMap_val {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X]) {α β : ℝ}
-    (hβ : β ≠ 0) (x : ℝ) {p q : ℕ} (hp : 0 < p) {σ : ℂ} (hσ : σ * σ = 1) (hαq : α * q = p / β)
-    (Ein : Submodule ℂ (twisted p σ)) (Eout : Fin r → Submodule ℂ (twisted q σ)) (hmem)
-    (s : Fin r) (b : Ein) :
-    (((winMap hc Ps hβ x hp hσ hαq Ein Eout hmem s b : Eout s) : twisted q σ) : ℤ → ℂ) =
-      sampleMap c hc (Ps s) α β x hβ hp hσ (b : twisted p σ) := rfl
-
-/-- A common zero of the restricted sample maps is a bounded kernel of the windows. -/
-theorem isBoundedKernel_of_winMap {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X])
-    {α β : ℝ} (hβ : β ≠ 0) (x : ℝ) {p q : ℕ} (hp : 0 < p) {σ : ℂ}
-    (hσ : σ * σ = 1) (hαq : α * q = p / β)
-    (Ein : Submodule ℂ (twisted p σ)) (Eout : Fin r → Submodule ℂ (twisted q σ))
-    (hmem : ∀ s, ∀ a ∈ Ein, twMap c hc (Ps s) x hβ hp hσ hαq a ∈ Eout s) (a : Ein)
-    (hF : ∀ s, winMap hc Ps hβ x hp hσ hαq Ein Eout hmem s a = 0) :
-    IsBoundedKernel c Ps α β x ((a : twisted p σ) : ℤ → ℂ) := by
-  refine ⟨⟨_, twisted_bounded hp hσ (a : twisted p σ).2⟩, fun s j => ?_⟩
-  have h2 : sampleMap c hc (Ps s) α β x hβ hp hσ (a : twisted p σ) j = 0 := by
-    rw [← winMap_val hc Ps hβ x hp hσ hαq Ein Eout hmem s a, hF s]
-    rfl
-  exact h2
-
 theorem exists_kernel_of_excess {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r → ℂ[X])
     {α β : ℝ} (hβ : 0 < β) (x : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q) {σ : ℂ}
     (hσ : σ * σ = 1) (hαq : α * q = p / β)
@@ -143,12 +126,16 @@ theorem exists_kernel_of_excess {r : ℕ} {c : ℂ} (hc : 0 < c.re) (Ps : Fin r 
     (hmem : ∀ s, ∀ a ∈ Ein, twMap c hc (Ps s) x hβ.ne' hp hσ hαq a ∈ Eout s)
     (hdim : ∑ s, finrank ℂ (Eout s) < finrank ℂ Ein) :
     ∃ a : ℤ → ℂ, a ≠ 0 ∧ IsBoundedKernel c Ps α β x a := by
-  haveI : FiniteDimensional ℂ (twisted p σ) := twisted_finiteDimensional hp (sigma_ne_zero hσ)
-  haveI : FiniteDimensional ℂ (twisted q σ) := twisted_finiteDimensional hq (sigma_ne_zero hσ)
-  obtain ⟨a, ha, hF⟩ := exists_common_kernel (A := Ein) (B := fun s => Eout s)
-    (winMap hc Ps hβ.ne' x hp hσ hαq Ein Eout hmem) hdim
-  refine ⟨((a : twisted p σ) : ℤ → ℂ), fun h0 => ha (Subtype.ext (Subtype.ext h0)),
-    isBoundedKernel_of_winMap hc Ps hβ.ne' x hp hσ hαq Ein Eout hmem a hF⟩
+  have := twisted_finiteDimensional hp (sigma_ne_zero hσ)
+  have := twisted_finiteDimensional hq (sigma_ne_zero hσ)
+  obtain ⟨a, -, ha, hF⟩ := exists_common_kernel_submodule Ein Eout
+    (fun s => twMap c hc (Ps s) x hβ.ne' hp hσ hαq) hmem hdim
+  refine ⟨(a : ℤ → ℂ), fun h0 => ha (Subtype.ext h0),
+    ⟨_, twisted_bounded hp hσ a.2⟩, fun s j => ?_⟩
+  have h2 : sampleMap c hc (Ps s) α β x hβ.ne' hp hσ a j = 0 := by
+    rw [← twMap_val c hc (Ps s) x hβ.ne' hp hσ hαq a, hF s]
+    rfl
+  exact h2
 
 theorem eig_cases {η ε : ℤ} (hη : η = 1 ∨ η = -1) (hε : ε = 1 ∨ ε = -1) :
     η * ε = 1 ∨ η * ε = -1 := by
