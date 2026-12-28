@@ -25,7 +25,9 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
-Status 2026-12-14: 231 of 231 theorems verified with standard axioms only (CI run 49419762527). Sections A–D are
+Status 2026-12-28: 263 of 263 theorems verified with standard axioms only (CI run 52213087104). The necessity half
+of Theorem A (F5) and the failure of Theorem E at its two excluded areas on rectangular lattices (F4a) are proved
+from the named inputs. Sections A–D are
 done; Theorem C is proved from the named inputs `BoundedKernelCriterion` and `MetaplecticCovariance` alone, since
 Lemma 5.1 is proved (D3). Of the analytic core of §3, the Gaussian series, the Wronskian `W_N` and `W_N ≢ 0` are
 done (E1–E3, E5), and so is Lemma 3.1 for entire functions (E4, `lemma31_order`). What is left for Theorems A, D
@@ -33,7 +35,7 @@ and E is the oblique zero count (Lemma 3.2, E6), and the assembly (F). On this d
 each fit one file: E4 into the order of a Wronskian, the rank-increase indices and Lemma 3.1 itself; E6 into a
 lattice sum, a circle average and Jensen's formula, which Mathlib v4.35.0 has; F1 into the passage from a bounded
 kernel to the Gaussian series, the key inequality `m_N ≤ Nδ`, and Theorem D; F4 into the multiwindow Bloch step
-of §6 and Theorem E. F5 (Theorem A, necessity) needs only F3 and B2 and could be done at any time.
+of §6 and Theorem E. F5 (Theorem A, necessity) needed only F3 and B2.
 
 ## Feasibility summary
 
@@ -257,21 +259,23 @@ at a nonzero parameter.
 - [x] F3. Theorem C from `BoundedKernelCriterion`, C1–C3 and D (D3 or the named hypothesis), with the degree
   being exactly `n` from F2. File `FramesAudit/TheoremC.lean`.
   - Done 2026-12-14 (CI run 49194594005: 108 of 108 theorems, standard axioms only), conditional: `theoremC` gives, on every lattice of reduced area `p/q < 1`, a nonzero `P` of degree `≤ q − p` and parity `(−1)^(q−p)` whose window is not a frame, from `BoundedKernelCriterion`, `MetaplecticCovariance` and Lemma 5.1 as the named hypothesis `Lemma51` (matrix form `RectangularPencilObstruction m k`). `theoremC_exact` adds the degree exactly `q − p` from the named hypothesis `RationalSufficiency` (the rational half of Theorem A's sufficiency, F2), as the paper does. Also `theoremC_rect_even`, `theoremC_rect_odd` (the §5 Bloch argument on `αℤ × βℤ`), `pencil_abstract`, `exists_pencil_kernel` (the case `k = 0` needs no hypothesis), `degParity_symm_parity`. Removing `RationalSufficiency` needs F2. Since D3, `theoremC'` and `theoremC_exact'` (`PencilObstructionGeneral.lean`) no longer assume `Lemma51`.
-- [ ] F4a. Failure at the excluded areas of Theorem E on rectangular lattices (§6), from `BoundedKernelCriterion`.
+- [x] F4a. Failure at the excluded areas of Theorem E on rectangular lattices (§6), from `BoundedKernelCriterion`.
   For a parity basis of `𝒰_r` and `δ = r − 1/q` or `δ = r`, the §5 Bloch argument with `r` windows: by C4 the
   input dimension exceeds the total permissible output dimension by one, so some nonzero bounded sequence
   annihilates every window and the system is not a frame. No Lemma 5.1 is needed (a direct kernel, as in
   `exists_pencil_kernel`). This extends the Bloch step of `theoremC_rect_even` and `theoremC_rect_odd`
   (`TheoremC.lean`) from one window to `r`. File `FramesAudit/TheoremEFailure.lean`.
+  - Done 2026-12-28 (CI run 52213087104: 263 of 263 theorems, standard axioms only): `theoremE_kernel_penultimate` and `theoremE_kernel_critical` (a nonzero common bounded kernel, no named hypothesis); `theoremE_fails_penultimate`, `theoremE_fails_critical` and the `theoremE_fails_hermite_*` forms from `BoundedKernelCriterion`. Rectangular lattices only; the transfer to other lattices is F4.
 - [ ] F4. Theorem E: sufficiency from F1 with `degreeSet_missingHermiteSpan` and B2 (`lt_jetMult_missing_iff`),
   failure from F4a, area `> r` from `DensityNecessity`, on every lattice by `MetaplecticCovariance` (it preserves
   degrees and parities), and for any basis of `𝒰_r` (the kernel equations of Lemma 2.1 depend only on the span).
   Its `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
   File `FramesAudit/TheoremE.lean`.
-- [ ] F5. Theorem A, necessity, via Theorem C (`theoremC'`: some window of degree `q − p ≤ n` fails) instead of
+- [x] F5. Theorem A, necessity, via Theorem C (`theoremC'`: some window of degree `q − p ≤ n` fails) instead of
   Theorem B. Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without
   topology. Lemma 5.1 is proved (D3), so this item needs only F3 and B2 and does not wait for F1.
   File `FramesAudit/TheoremANecessity.lean`.
+  - Done 2026-12-28 (CI run 52213087104: 263 of 263 theorems, standard axioms only), conditional on `BoundedKernelCriterion`, `MetaplecticCovariance` and `DensityNecessity`: `theoremA_necessity`, `theoremA_necessity_V`, `theoremA_necessity_paper`, `theoremA_exists_nonframe`.
 
 ## G. Not planned
 
