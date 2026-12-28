@@ -25,18 +25,12 @@ options. Each file starts with a `/-! ... -/` docstring saying what it proves an
 `structure` field or a `Prop`-valued definition passed as an argument. Nothing here may be described as a proof of
 a theorem of the paper unless it has no such hypothesis and this file says which clauses it covers.
 
-Status 2026-12-28: 277 of 277 theorems verified with standard axioms only (local build with the pinned toolchain).
-The lattice log-sum, the first step of Lemma 3.2 (E6a), is proved. The necessity half
-of Theorem A (F5) and the failure of Theorem E at its two excluded areas on rectangular lattices (F4a) are proved
-from the named inputs. Sections A–D are
-done; Theorem C is proved from the named inputs `BoundedKernelCriterion` and `MetaplecticCovariance` alone, since
-Lemma 5.1 is proved (D3). Of the analytic core of §3, the Gaussian series, the Wronskian `W_N` and `W_N ≢ 0` are
-done (E1–E3, E5), and so is Lemma 3.1 for entire functions (E4, `lemma31_order`). What is left for Theorems A, D
-and E is the oblique zero count (Lemma 3.2, E6), and the assembly (F). On this date E4, E6, F1 and F4 were split into steps that
-each fit one file: E4 into the order of a Wronskian, the rank-increase indices and Lemma 3.1 itself; E6 into a
-lattice sum, a circle average and Jensen's formula, which Mathlib v4.35.0 has; F1 into the passage from a bounded
-kernel to the Gaussian series, the key inequality `m_N ≤ Nδ`, and Theorem D; F4 into the multiwindow Bloch step
-of §6 and Theorem E. F5 (Theorem A, necessity) needed only F3 and B2.
+Status 2026-12-28: 305 of 305 theorems verified with standard axioms only (local build with the pinned toolchain).
+Sections A–F are done. **Theorems A, C, D and E are proved conditionally** on three named analytic inputs that are
+not proved: `BoundedKernelCriterion` (Lemma 2.1), `MetaplecticCovariance` (§2) and, for the necessity directions,
+`DensityNecessity` (density theorem and Balian–Low). Every other step of the paper's argument for these four
+theorems is checked in Lean, with Lemma 5.1 and Lemma 3.2 proved. Theorem B (Chern classes) is not planned (G1);
+the only open item is the optional interval certificate H2.
 
 ## Feasibility summary
 
@@ -45,7 +39,7 @@ The paper uses tools at three very different distances from current Mathlib.
 | Tier | What | Plan |
 |---|---|---|
 | 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 (all done) |
-| 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F`, its growth and quasi-periodicity (E2); Wronskians of entire functions and `W_N ≢ 0` (E3, E5); Lemma 3.1, the vanishing order of the Wronskian (E4). Left: the oblique zero count (Lemma 3.2, E6), from Mathlib's Jensen formula and a lattice-sum estimate; the passage from Lemma 2.1's bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
+| 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F` (E2); Wronskians and `W_N ≢ 0` (E3, E5); Lemma 3.1 (E4); Lemma 3.2 (E6); the passage from the bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
 | 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
 
 So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
@@ -233,29 +227,33 @@ at a nonzero parameter.
 
 ## F. Assembly (conditional on Section A3)
 
-- [ ] F1a. From a bounded kernel to the Gaussian series (§3, first paragraph). Let `IsBoundedKernel c Ps α β x a`
+- [x] F1a. From a bounded kernel to the Gaussian series (§3, first paragraph). Let `IsBoundedKernel c Ps α β x a`
   hold with `a ≠ 0`, and put `b = c/β²` (`ℜb > 0`), `F = gaussianSeries b a` and `δ = αβ`. Then there are
   polynomials `Q_i` with `Q_i(D) e^{−bz²} = Ps_i(z/β) e^{−bz²}` and `deg Q_i = deg Ps_i` (by E1b, `Q ↦ Q(D)φ_b/φ_b`
   is a degree-preserving linear bijection of `ℂ[X]`) such that `Q_i(D)F(βx + jδ) = 0` for all `i` and `j ∈ ℤ`
   (termwise differentiation of the series). The span of the `Q_i` has the same degree set as the span of the
   `Ps_i`, so it has a basis with strictly increasing degrees `d_1 < … < d_r`, whose members satisfy the same
   relations. File `FramesAudit/KernelToSeries.lean`.
-- [ ] F1b. The key inequality (§3, proof of Theorem D), with no named hypothesis. Let `F = gaussianSeries b a` with
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 305 of 305 theorems, standard axioms only): `exists_relation_of_kernel`, `hasSum_iteratedDeriv_gaussianSeries`, `gaussOp_surj`. No named hypothesis. It gives one `Q` for each degree in the span, which replaces the basis argument above.
+- [x] F1b. The key inequality (§3, proof of Theorem D), with no named hypothesis. Let `F = gaussianSeries b a` with
   `ℜb > 0` and `a ≠ 0` bounded, and let `Q_s(D)F(x + jδ) = 0` for all `j ∈ ℤ` and `s`, with `deg Q_s = d_s`
   strictly increasing. Then `jetMult d N ≤ Nδ` for every `N` such that the numbers `e^{2πijδ}`, `0 ≤ j < N`,
   are distinct. At each point `x + kδ` all translates `F(· − jδ)` satisfy the relations, so E4c gives
   `W_N` order `≥ m_N` there. The quasi-periodicity of E3b (its multiplier has no zeros) moves these zeros to all of
   `x + δℤ + τℤ`. Then E3b's growth bound (`L = N`), E5b and E6c give `m_N ≤ Nδ`.
   File `FramesAudit/KeyInequality.lean`.
-- [ ] F1. Theorem D from `BoundedKernelCriterion`, F1a, F1b and B4. On `αℤ × βℤ` with `δ = αβ`: a frame at
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 305 of 305 theorems, standard axioms only): `key_inequality`. No named hypothesis.
+- [x] F1. Theorem D from `BoundedKernelCriterion`, F1a, F1b and B4. On `αℤ × βℤ` with `δ = αβ`: a frame at
   irrational `δ < r` (every `N` is admissible, and by B4 `m_N = rN − μ` for large `N`, so `m_N ≤ Nδ` forces
   `δ ≥ r`), and at `δ = p/q` in lowest terms when `m_q > p` (take `N = q`, admissible by `injective_exp_of_rat`).
   On every lattice given `MetaplecticCovariance`, whose `T` preserves the degree of every polynomial and hence
   the degree set of the span. File `FramesAudit/TheoremD.lean`.
-- [ ] F2. Theorem A, sufficiency: the case `r = 1` of F1 with `jetMult_scalar` (`m_q > p ⟺ q − p > n`), on every
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 305 of 305 theorems, standard axioms only), conditional on `BoundedKernelCriterion` and `MetaplecticCovariance`: `theoremD`, `theoremD_rect`.
+- [x] F2. Theorem A, sufficiency: the case `r = 1` of F1 with `jetMult_scalar` (`m_q > p ⟺ q − p > n`), on every
   lattice. Also prove `RationalSufficiency` from `BoundedKernelCriterion` and `MetaplecticCovariance`, so that
   `theoremC_exact'` (degree exactly `q − p`) follows from those two inputs alone.
   File `FramesAudit/TheoremA.lean`.
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 305 of 305 theorems, standard axioms only), conditional on `BoundedKernelCriterion` and `MetaplecticCovariance`: `theoremA_sufficiency`, `rationalSufficiency`, `theoremC_exact_of_inputs`; `theoremA` (the equivalence) also uses `DensityNecessity`.
 - [x] F3a. Gaussian sums with bounded coefficients: for `ℜc > 0`, `x ↦ P(y − x/β) e^{−c(y−x/β)²}` is
   `O(|x|^{−2})`, so `∑ₖ aₖ g(y − k/β)` converges absolutely for bounded `(aₖ)`; linearity and parity of `polyGauss`.
   File `FramesAudit/GaussSum.lean`.
@@ -270,11 +268,12 @@ at a nonzero parameter.
   `exists_pencil_kernel`). This extends the Bloch step of `theoremC_rect_even` and `theoremC_rect_odd`
   (`TheoremC.lean`) from one window to `r`. File `FramesAudit/TheoremEFailure.lean`.
   - Done 2026-12-28 (CI run 52213087104: 263 of 263 theorems, standard axioms only): `theoremE_kernel_penultimate` and `theoremE_kernel_critical` (a nonzero common bounded kernel, no named hypothesis); `theoremE_fails_penultimate`, `theoremE_fails_critical` and the `theoremE_fails_hermite_*` forms from `BoundedKernelCriterion`. Rectangular lattices only; the transfer to other lattices is F4.
-- [ ] F4. Theorem E: sufficiency from F1 with `degreeSet_missingHermiteSpan` and B2 (`lt_jetMult_missing_iff`),
+- [x] F4. Theorem E: sufficiency from F1 with `degreeSet_missingHermiteSpan` and B2 (`lt_jetMult_missing_iff`),
   failure from F4a, area `> r` from `DensityNecessity`, on every lattice by `MetaplecticCovariance` (it preserves
   degrees and parities), and for any basis of `𝒰_r` (the kernel equations of Lemma 2.1 depend only on the span).
   Its `r = 1` case is the frame set of `h₁` (Faulhuber–Petersen on rectangular lattices).
   File `FramesAudit/TheoremE.lean`.
+  - Done 2026-12-28 (local `lake build` and `axiom_audit.py`, pinned toolchain: 305 of 305 theorems, standard axioms only), conditional on `BoundedKernelCriterion`, `MetaplecticCovariance` and `DensityNecessity`: `theoremE`, on every lattice, for the windows `He_n(κt)e^{−ct²}` with `κ ≠ 0`. That the paper's normalized `h_n` are multiples of these at `κ = 2√π`, `c = π` is not proved in Lean.
 - [x] F5. Theorem A, necessity, via Theorem C (`theoremC'`: some window of degree `q − p ≤ n` fails) instead of
   Theorem B. Together with `DensityNecessity` for `δ ≥ 1`, this gives the full equivalence of Theorem A without
   topology. Lemma 5.1 is proved (D3), so this item needs only F3 and B2 and does not wait for F1.

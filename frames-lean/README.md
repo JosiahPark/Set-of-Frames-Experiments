@@ -38,22 +38,21 @@ named hypotheses.
 | §7 window is strictly positive when `λ₋ < 0` | **Proved** (given the bracket for `λ₋` as hypothesis) | `quadGauss_pos`, `quadGauss_pos_of_bracket` (`PositiveExample.lean`) |
 | Gabor frames, polynomial–Gaussian windows, `V_n(c)` | Defined | `IsFrame`, `Lattice`, `polyGauss`, `V` (`Gabor.lean`, `Windows.lean`) |
 | Lemma 2.1 (bounded-kernel criterion), metaplectic covariance, density necessity | Named hypotheses, not proved | `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` (`Inputs.lean`) |
-| Theorem C (parity-refined endpoint sharpness), all lattices | **Proved, conditional** on `BoundedKernelCriterion` and `MetaplecticCovariance`; "degree exactly `n`" also on `RationalSufficiency` (Theorem A's rational sufficiency, F2). Lemma 5.1, which it uses when `q − p ≥ 2`, is proved | `theoremC'`, `theoremC_exact'` (`PencilObstructionGeneral.lean`); `theoremC`, `theoremC_exact`, `theoremC_rect_even`, `theoremC_rect_odd` (`TheoremC.lean`, with Lemma 5.1 as hypothesis) |
+| Theorem C (parity-refined endpoint sharpness), all lattices, degree exactly `n` | **Proved, conditional** on `BoundedKernelCriterion` and `MetaplecticCovariance` | `theoremC_exact_of_inputs` (`TheoremA.lean`); `theoremC'`, `theoremC_exact'` (`PencilObstructionGeneral.lean`) |
 | Absolute convergence of `∑ₖ aₖ P(y − k/β) e^{−c(y−k/β)²}` for bounded `(aₖ)` | **Proved** | `polyGauss_shift_isBigO`, `summable_polyGauss_shift` (`GaussSum.lean`) |
 | The Gaussian series `F(z) = ∑ₖ cₖ e^{−β(z−k)²}` of §3 (bounded `c`, `ℜβ > 0`): entire, `\|F^{(j)}(t+is)\| ≤ C_j(1+\|s\|)^j e^{γs²}`, `F(z + τ) = e^{π²/β − 2πiz} F(z)` with `τ = iπ/β`, and `F ≢ 0` when `c ≠ 0` | **Proved** | `differentiable_gaussianSeries`, `norm_gaussianSeries_le` (`GaussianSeries.lean`); `gaussianSeries_add_tau`, `gaussianSeries_sub_add_tau` (`GaussianSeriesQuasi.lean`); `norm_iteratedDeriv_gaussianSeries_le` (`GaussianSeriesDeriv.lean`); `integral_gaussianSeries_on_line`, `exists_gaussianSeries_ne_zero` (`GaussianSeriesNonzero.lean`) |
 | Wronskians `Wr(f₀, …, f_{N−1}) = det [D^i f_j]` of entire functions: translation, constant factors, the common-factor rule `Wr(g f₀, …) = g^N Wr(f₀, …)`; for `W_N = Wr(F(· − jα))`, the quasi-periodicity `W_N(z + τ) = e^{Nπ²/β − 2πiNz + πiαN(N−1)} W_N(z)` and `\|W_N(t+is)\| ≤ C_N(1+\|s\|)^{N(N−1)/2} e^{Nγs²}` (§3) | **Proved** | `wronskian_mul_left`, `wronskian_comp_add_const`, `wronskian_const_mul` (`Wronskian.lean`); `gaussWronskian_add_tau`, `norm_gaussWronskian_le` (`WronskianGaussian.lean`) |
 | `W_N ≢ 0`: the translates `F(· − jα)` are eigenvectors of the twisted translation by `τ` with eigenvalues `e^{2πijα}`, hence linearly independent when these are distinct (irrational `α`, or `α = p/q` with `N ≤ q`); holomorphic functions on a connected open set with vanishing Wronskian are linearly dependent there (§3) | **Proved** | `linearIndependent_gaussTranslates`, `injective_exp_of_irrational`, `injective_exp_of_rat` (`GaussTranslatesIndependent.lean`); `exists_dependence_of_wronskian_eq_zero`, `exists_wronskian_ne_zero`, `exists_gaussWronskian_ne_zero` (`WronskianNonzero.lean`) |
 | Lemma 3.2, first step: `∑ log(R/‖u − c‖) ≥ πR²/(2A) − K R` over the lattice points `u` within `R` of `c ∉ Γ` | **Proved** (the circle-average bound E6b and the zero count E6c are not) | `sum_log_latticeBall_ge`, `exists_lattice_log_sum` (`LatticeLogSum.lean`) |
-| Theorem A, necessity (a frame for every nonzero `g ∈ V_n(c)` forces `0 < δ < 1`, and `q − p > n` when `δ = p/q`) | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance` and `DensityNecessity` | `theoremA_necessity`, `theoremA_necessity_paper`, `theoremA_exists_nonframe` (`TheoremANecessity.lean`) |
-| Theorem E, failure at `δ = r − 1/q` and `δ = r` on rectangular lattices | **Proved, conditional** on `BoundedKernelCriterion`; the common bounded kernel itself needs no hypothesis | `theoremE_kernel_penultimate`, `theoremE_kernel_critical`, `theoremE_fails_hermite_self` (`TheoremEFailure.lean`) |
-| Theorem A sufficiency, Theorem D, the rest of Theorem E | Not yet. Planned as conditional theorems on the named inputs (roadmap F); still missing: the rest of E6 (E6b–E6c, the zero count of Lemma 3.2), and the passage from Lemma 2.1's kernel to the Gaussian series with the key inequality `m_N ≤ Nδ` (F1a–F1b) | none |
+| Lemma 2.1 kernel → Gaussian series, and the key inequality `m_N ≤ Nδ` (§3) | **Proved**, no named hypothesis | `exists_relation_of_kernel` (`KernelToSeries.lean`); `key_inequality` (`KeyInequality.lean`) |
+| Lemma 3.2 (oblique zero count) | **Proved** | `oblique_zero_count` (`ObliqueZeroCount.lean`) |
+| Theorem A (sharp universal criterion for `V_n(c)`), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` | `theoremA` (`TheoremA.lean`) |
+| Theorem D (multiwindow degree-profile criterion), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance` | `theoremD` (`TheoremD.lean`) |
+| Theorem E (missing-Hermite frame set), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity`; windows `He_n(κt)e^{−ct²}` | `theoremE` (`TheoremE.lean`) |
 | Theorem B (Chern classes) | Not planned (roadmap G1) | none |
 
-The frame statements proved (Theorem C, the necessity half of Theorem A, and Theorem E's failure at two excluded
-areas) are all conditional: they assume Lemma 2.1 and, where listed, metaplectic covariance and the density theorem,
-which are stated as named hypotheses and not proved. Lemma 5.1, which Theorem C uses, is proved. The other items are the
-combinatorial, arithmetic and linear-algebra steps of the paper's proofs, the definitions, and the named analytic
-inputs.
+All frame statements are conditional: they assume Lemma 2.1 and, where listed, metaplectic covariance and the
+density theorem, which are stated as named hypotheses and not proved. Theorem B is not proved.
 
 ## Build
 

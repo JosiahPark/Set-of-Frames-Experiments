@@ -106,8 +106,8 @@ and statements of the paper that are not proved allowed only as named hypotheses
 
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
-  On 28 December 2026 it lists 277 of 277 theorems verified with only Lean's standard axioms; 40 of 48 roadmap items
-  are done (on 14 December E4, E6, F1 and F4 were split into smaller steps).
+  On 28 December 2026 it lists 305 of 305 theorems verified with only Lean's standard axioms; 48 of 49 roadmap items
+  are done; the one left is the optional interval certificate H2 (Theorem B is not planned).
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
   missing-Hermite span, the parity dimension counts of Theorems C and E together with the reflection traces they rest on, Lemma 5.1 in general (by the Nullstellensatz and a dimension count, in place of the paper's Chern classes),
@@ -118,18 +118,17 @@ and statements of the paper that are not proved allowed only as named hypotheses
   numbers $e^{2\pi ij\alpha}$ are distinct (the translates are independent, and independent analytic functions have a
   Wronskian $\not\equiv0$), positivity of the §7 window, the passage from Theorem D's criterion $m_q>p$ to
   Theorem E's region, and the equivalence $q-p>1 \iff p/q\ne 1-1/N$ between Theorem A at $n=1$ and the
-  Faulhuber–Petersen form of the $h_1$ answer. Gabor frames and the windows are defined, and the analytic inputs
+  Faulhuber–Petersen form of the $h_1$ answer. Also proved: the passage from a bounded kernel to the Gaussian series, the key inequality $m_N\le N\delta$, and
+  Lemma 3.2 (the oblique zero count). Gabor frames and the windows are defined, and the analytic inputs
   (Lemma 2.1, metaplectic covariance, density) are stated as named hypotheses.
-  **Theorem C is proved conditionally:** on every lattice of reduced area $p/q<1$ some nonzero window of degree
-  at most $n=q-p$ and parity $(-1)^n$ is not a frame, assuming Lemma 2.1 and metaplectic covariance as
-  named hypotheses (degree exactly $n$ also assumes the rational half of Theorem A's sufficiency, as the paper
-  does). Also proved conditionally: the necessity half of Theorem A (from those two inputs and the density theorem),
-  and Theorem E's failure at $\delta=r-1/q$ and $\delta=r$ on rectangular lattices (from Lemma 2.1). See the table in [`frames-lean/README.md`](frames-lean/README.md).
+  **Theorems A, C, D and E are proved conditionally**, on every lattice: they assume Lemma 2.1 and metaplectic
+  covariance, and A and E also the density theorem, as named hypotheses that are not proved. Theorem B is not proved.
+  See the table in [`frames-lean/README.md`](frames-lean/README.md).
 - **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
   every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the
   Gröchenig–Romero–Stöckler kernel criterion, metaplectic covariance and the density theorem). Theorem B (Chern
   classes) is not planned.
-- **Progress:** work goes through the roadmap one item at a time, and an item is ticked only after CI passes.
+- **Progress:** work goes through the roadmap one item at a time, and an item is ticked only after its build and axiom audit pass.
 
 ## License
 
