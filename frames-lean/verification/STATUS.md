@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-28 17:12 UTC at commit `c7f473175a66`.
+Checked 2026-12-28 17:46 UTC at commit `ea5fc3a29c22`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 277 of 277
+- Theorems verified with standard axioms only: 281 of 281
 - A theorem listed here is a result of the paper only where ROADMAP.md says so; ROADMAP.md also
   lists the results of the paper that are not proved.
 
@@ -16,6 +16,8 @@ Checked 2026-12-28 17:12 UTC at commit `c7f473175a66`.
 | FramesAudit/Basic.lean | `Frames.jetMult_def` | verified (standard axioms only) |
 | FramesAudit/Basic.lean | `Frames.profileMu_def` | verified (standard axioms only) |
 | FramesAudit/Basic.lean | `Frames.missingProfile_apply` | verified (standard axioms only) |
+| FramesAudit/CircleAverageBound.lean | `Frames.circleAverage_im_sq` | verified (standard axioms only) |
+| FramesAudit/CircleAverageBound.lean | `Frames.circleAverage_log_norm_le` | verified (standard axioms only) |
 | FramesAudit/DegreeProfile.lean | `Frames.jetMult_scalar` | verified (standard axioms only) |
 | FramesAudit/DegreeProfile.lean | `Frames.le_jetMult` | verified (standard axioms only) |
 | FramesAudit/DegreeProfile.lean | `Frames.jetMult_missingProfile` | verified (standard axioms only) |
@@ -119,6 +121,8 @@ Checked 2026-12-28 17:12 UTC at commit `c7f473175a66`.
 | FramesAudit/LatticeLogSum.lean | `Frames.setIntegral_indicator_inv_le` | verified (standard axioms only) |
 | FramesAudit/LatticeLogSum.lean | `Frames.sum_log_latticeBall_ge` | verified (standard axioms only) |
 | FramesAudit/LatticeLogSum.lean | `Frames.exists_lattice_log_sum` | verified (standard axioms only) |
+| FramesAudit/ObliqueZeroCount.lean | `Frames.sum_le_finsum_divisor` | verified (standard axioms only) |
+| FramesAudit/ObliqueZeroCount.lean | `Frames.oblique_zero_count` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_even` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_odd` | verified (standard axioms only) |
 | FramesAudit/ParityCounts.lean | `Frames.theoremC_counts_k_zero` | verified (standard axioms only) |

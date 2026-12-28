@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28 17:12 UTC",
-  "commit": "c7f473175a665e8c7388fdd940ae9c5c4ef56eee",
+  "checked_at": "2026-12-28 17:46 UTC",
+  "commit": "ea5fc3a29c22c211d82f8ee3683d81b1869a4d02",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 277,
-  "verified": 277,
+  "theorems": 281,
+  "verified": 281,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -55,6 +55,26 @@
       "file": "FramesAudit/Basic.lean",
       "theorem": "Frames.missingProfile_apply",
       "axioms": [],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/CircleAverageBound.lean",
+      "theorem": "Frames.circleAverage_im_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/CircleAverageBound.lean",
+      "theorem": "Frames.circleAverage_log_norm_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "status": "verified (standard axioms only)"
     },
     {
@@ -1080,6 +1100,26 @@
     {
       "file": "FramesAudit/LatticeLogSum.lean",
       "theorem": "Frames.exists_lattice_log_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ObliqueZeroCount.lean",
+      "theorem": "Frames.sum_le_finsum_divisor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/ObliqueZeroCount.lean",
+      "theorem": "Frames.oblique_zero_count",
       "axioms": [
         "propext",
         "Classical.choice",
