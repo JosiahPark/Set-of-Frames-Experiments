@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28 03:02 UTC",
-  "commit": "665c08f1acd677a68b04f217625474c02400ed57",
+  "checked_at": "2026-12-28 17:12 UTC",
+  "commit": "c7f473175a665e8c7388fdd940ae9c5c4ef56eee",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 263,
-  "verified": 263,
+  "theorems": 277,
+  "verified": 277,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -940,6 +940,146 @@
     {
       "file": "FramesAudit/JetMultiplicity.lean",
       "theorem": "Frames.lemma31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.latticePt_re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.latticePt_im",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.latticePt_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.finite_latticeIdx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.mem_latticeBall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.cellMap_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.det_cellMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.volume_unitSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.volume_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.ball_subset_cells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.card_latticeBall_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.setIntegral_indicator_inv_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.sum_log_latticeBall_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "FramesAudit/LatticeLogSum.lean",
+      "theorem": "Frames.exists_lattice_log_sum",
       "axioms": [
         "propext",
         "Classical.choice",
