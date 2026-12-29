@@ -78,7 +78,10 @@ jobs:
           [ -f docs/.roadmap_key ] && git add docs/.roadmap_key
           if git diff --cached --quiet; then echo "Status and roadmap unchanged"; exit 0; fi
           git add verification/STATUS.md verification/STATUS.json docs/roadmap.html docs/roadmap.svg
-          git -c user.name="lean-verify" -c user.email="lean-verify@users.noreply.github.com" commit -m "Update Lean verification status and roadmap"
+          # Set the identity in the repository: the rebase below needs it as well as the commit.
+          git config user.name "lean-verify"
+          git config user.email "lean-verify@users.noreply.github.com"
+          git commit -m "Update Lean verification status and roadmap"
           # main may have moved on during the build; rebase before pushing.
           for i in 1 2 3; do
             if git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
