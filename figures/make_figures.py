@@ -1,4 +1,5 @@
 """Draw the result figures as SVG. No dependencies: python3 figures/make_figures.py"""
+import json
 import math
 import os
 from html import escape
@@ -6,6 +7,14 @@ from html import escape
 OUT = os.path.dirname(os.path.abspath(__file__))
 INK, MUTED, GRID, AXIS = "#1c1c1a", "#5f5e58", "#e6e5e0", "#8a897f"
 BLUE, ORANGE, VIOLET = "#2a78d6", "#eb6834", "#4a3aa7"
+
+
+def _load_tex():
+    with open(os.path.join(OUT, "tex_cache.json")) as f:
+        return json.load(f)
+
+
+TEX = _load_tex()
 
 
 class Svg:
@@ -34,6 +43,15 @@ class Svg:
         d = "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in pts)
         self.o.append(f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{width}" '
                       'stroke-linejoin="round"/>')
+
+    def tex(self, key, x, y, size=16, fill=INK, anchor="start"):
+        """Place a LaTeX snippet (typeset by render_tex.js) with its baseline at y."""
+        t = TEX[key]
+        vx, vy, vw, vh = t["viewBox"]
+        w, h, k = vw * size / 1000, vh * size / 1000, size / 1000
+        x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
+        self.o.append(f'<svg x="{x:.1f}" y="{y + vy * k:.1f}" width="{w:.1f}" height="{h:.1f}" '
+                      f'viewBox="{vx} {vy} {vw} {vh}" color="{fill}" overflow="visible">{t["inner"]}</svg>')
 
     def save(self, name):
         with open(os.path.join(OUT, name), "w") as f:
@@ -108,38 +126,42 @@ def theorem_e():
 def section7():
     lm, lp = -0.0008591948380595, 0.1600141379299545
     g = lambda lam, t: (t * t - lam) * math.exp(-math.pi * t * t)
-    s = Svg(900, 430, "§7: two windows that are not frames at area 3/5",
+    s = Svg(900, 600, "§7: two windows that are not frames at area 3/5",
             "g(t) = (t^2 - lambda) exp(-pi t^2) for lambda- (strictly positive) and lambda+ (changes sign).")
-    s.text(24, 52, "g±(t) = (t² − λ±) e^{−πt²} on the lattice √(3/5)ℤ × √(3/5)ℤ. "
-                   "λ₋ ≈ −0.000859, λ₊ ≈ 0.160014.")
+    s.o.append('<rect x="190" y="50" width="520" height="62" rx="8" fill="#f5f4f0"/>')
+    s.tex("g_def", 450, 91, 28, anchor="middle")
+    s.tex("lam_minus", 300, 143, 18, anchor="middle")
+    s.tex("lam_plus", 600, 143, 18, anchor="middle")
+    s.line(204, 137, 220, 137, BLUE, 4)
+    s.line(512, 137, 528, 137, ORANGE, 4)
+    s.tex("lattice", 450, 176, 15, MUTED, "middle")
 
-    def panel(x0, x1, tmax, ymin, ymax, yticks, fmt, xticks, title, curves):
-        yb, yt = 372, 118
+    def panel(x0, x1, tmax, ymin, ymax, yticks, xticks, curves):
+        yb, yt = 540, 236
         X = lambda t: x0 + (t + tmax) / (2 * tmax) * (x1 - x0)
         Y = lambda v: yb - (v - ymin) / (ymax - ymin) * (yb - yt)
-        s.text(x0, 96, title, 13, INK, weight=600)
         for v in yticks:
             s.line(x0, Y(v), x1, Y(v), AXIS if v == 0 else GRID)
-            s.text(x0 - 8, Y(v) + 4, fmt(v), 11, anchor="end")
+            s.text(x0 - 8, Y(v) + 4, f"{v:g}", 13, anchor="end")
         for t in xticks:
-            s.text(X(t), yb + 20, f"{t:g}", 11, anchor="middle")
-        s.text((x0 + x1) / 2, yb + 40, "t", anchor="middle")
+            s.text(X(t), yb + 22, f"{t:g}", 13, anchor="middle")
+        s.tex("t", (x0 + x1) / 2, yb + 44, 17, MUTED, "middle")
         for lam, col in curves:
-            s.path([(X(t), Y(g(lam, t))) for t in [-tmax + 2 * tmax * i / 400 for i in range(401)]], col)
+            s.path([(X(t), Y(g(lam, t))) for t in [-tmax + 2 * tmax * i / 400 for i in range(401)]], col, 2.5)
         return X, Y
 
     X, Y = panel(70, 500, 2.0, -0.18, 0.16, [-0.15, -0.1, -0.05, 0, 0.05, 0.1, 0.15],
-                 lambda v: f"{v:g}", [-2, -1, 0, 1, 2], "Both windows",
-                 [(lm, BLUE), (lp, ORANGE)])
-    s.text(X(0.62), Y(0.125), "g₋ (strictly positive)", 12, INK)
-    s.line(X(0.62) - 14, Y(0.125) - 4, X(0.62) - 4, Y(0.125) - 4, BLUE, 3)
-    s.text(X(0.3), Y(-0.14), "g₊ (changes sign)", 12, INK)
-    s.line(X(0.3) - 14, Y(-0.14) - 4, X(0.3) - 4, Y(-0.14) - 4, ORANGE, 3)
-    X, Y = panel(580, 870, 0.105, 0.0, 0.012, [0, 0.003, 0.006, 0.009, 0.012],
-                 lambda v: f"{v:g}", [-0.1, 0, 0.1], "g₋ near 0: it never touches zero", [(lm, BLUE)])
-    s.dot(X(0), Y(g(lm, 0)), 4, BLUE, tip="g₋(0) = −λ₋ ≈ 0.000859")
-    s.text(X(0), Y(g(lm, 0)) - 34, "g₋(0) ≈ 0.00086", 11, INK, anchor="middle")
-    s.line(X(0), Y(g(lm, 0)) - 28, X(0), Y(g(lm, 0)) - 8, AXIS)
+                 [-2, -1, 0, 1, 2], [(lm, BLUE), (lp, ORANGE)])
+    s.tex("gm", X(-1.72), Y(0.142), 16)
+    s.line(X(-1.72) - 20, Y(0.142) - 5, X(-1.72) - 6, Y(0.142) - 5, BLUE, 4)
+    s.tex("gp", X(0.38), Y(-0.14), 16)
+    s.line(X(0.38) - 20, Y(-0.14) - 5, X(0.38) - 6, Y(-0.14) - 5, ORANGE, 4)
+    X, Y = panel(585, 870, 0.105, 0.0, 0.012, [0, 0.003, 0.006, 0.009, 0.012],
+                 [-0.1, 0, 0.1], [(lm, BLUE)])
+    s.tex("zoom", (585 + 870) / 2, 214, 15, anchor="middle")
+    s.dot(X(0), Y(g(lm, 0)), 5, BLUE, tip="g₋(0) = −λ₋ ≈ 0.000859")
+    s.tex("gm_zero", X(0), Y(0.0088), 15, anchor="middle")
+    s.line(X(0), Y(0.0088) + 10, X(0), Y(g(lm, 0)) - 9, AXIS)
     s.save("section7.svg")
 
 

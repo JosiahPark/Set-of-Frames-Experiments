@@ -1,0 +1,11 @@
+{
+  "g_def": "g_{\\pm}(t)=\\bigl(t^{2}-\\lambda_{\\pm}\\bigr)\\,e^{-\\pi t^{2}}",
+  "lam_minus": "\\lambda_{-}\\approx-0.000859",
+  "lam_plus": "\\lambda_{+}\\approx 0.160014",
+  "lattice": "\\text{lattice }\\sqrt{3/5}\\,\\mathbb{Z}\\times\\sqrt{3/5}\\,\\mathbb{Z},\\quad\\text{area }3/5",
+  "gm": "g_{-}>0 \\text{ everywhere}",
+  "gp": "g_{+} \\text{ changes sign}",
+  "gm_zero": "g_{-}(0)=-\\lambda_{-}\\approx 0.00086",
+  "zoom": "g_{-}\\text{ near }t=0\\text{: it never touches zero}",
+  "t": "t"
+}
