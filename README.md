@@ -107,7 +107,7 @@ and statements of the paper that are not proved allowed only as named hypotheses
 - **Status:** see [`frames-lean/verification/STATUS.md`](frames-lean/verification/STATUS.md). CI rewrites it after
   every build of `main` ([workflow runs](https://github.com/JosiahPark/Set-of-Frames-Experiments/actions/workflows/lean.yml)).
   On 28 December 2026 it lists 409 of 409 theorems verified with only Lean's standard axioms; all 49 planned
-  roadmap items are done (Theorem B is not planned).
+  roadmap items are done. Theorem B is not formalized.
 - **Proved so far:** the combinatorial, arithmetic and linear-algebra steps of the proofs. These are the closed
   forms of $m_N$ and $\mu$, the counting bound inside Lemma 3.1 and its sharpness, the degree profile $0,\dots,r-2,r$ of the
   missing-Hermite span, the parity dimension counts of Theorems C and E together with the reflection traces they rest on, Lemma 5.1 in general (by the Nullstellensatz and a dimension count, in place of the paper's Chern classes),
@@ -128,7 +128,7 @@ and statements of the paper that are not proved allowed only as named hypotheses
 - **Plan:** [`frames-lean/ROADMAP.md`](frames-lean/ROADMAP.md) has the ordered work list and a feasibility tier for
   every part of the paper. The target is Theorems A, C, D and E, conditional on named analytic inputs (the
   Gröchenig–Romero–Stöckler kernel criterion, metaplectic covariance and the density theorem). Theorem B (Chern
-  classes) is not planned.
+  classes) is not part of it.
 - **Progress:** work goes through the roadmap one item at a time, and an item is ticked only after its build and axiom audit pass.
 
 ## License

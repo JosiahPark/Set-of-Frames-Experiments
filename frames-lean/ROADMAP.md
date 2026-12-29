@@ -29,7 +29,7 @@ Status 2026-12-28: 409 of 409 theorems verified with standard axioms only (local
 Sections A–F are done. **Theorems A, C, D and E are proved conditionally** on three named analytic inputs that are
 not proved: `BoundedKernelCriterion` (Lemma 2.1), `MetaplecticCovariance` (§2) and, for the necessity directions,
 `DensityNecessity` (density theorem and Balian–Low). Every other step of the paper's argument for these four
-theorems is checked in Lean, with Lemma 5.1 and Lemma 3.2 proved, and so is the §7 example (from Lemma 2.1). Theorem B (Chern classes) is not planned (G1);
+theorems is checked in Lean, with Lemma 5.1 and Lemma 3.2 proved, and so is the §7 example (from Lemma 2.1). Theorem B (Chern classes) is not formalized;
 no item is open.
 
 ## Feasibility summary
@@ -40,12 +40,12 @@ The paper uses tools at three very different distances from current Mathlib.
 |---|---|---|
 | 1. Provable now | Degree-profile arithmetic (`m_N`, `μ`), area arithmetic, the combinatorial core of Lemma 3.1, parity/trace dimension counts (§5–6), square-pencil and `m = 1` cases of Lemma 5.1, Gaussian identities | Sections B, C, D1–D2, E1 (all done) |
 | 2. Provable with substantial work | Done: the general Lemma 5.1 (D3); the Gaussian series `F` (E2); Wronskians and `W_N ≢ 0` (E3, E5); Lemma 3.1 (E4); Lemma 3.2 (E6); the passage from the bounded kernel to `F` and the key inequality (F1a–F1b) | Sections D3, E2–E6, F1a–F1b |
-| 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3), or not planned (G) |
+| 3. Out of reach of current Mathlib | The Gröchenig–Romero–Stöckler sampling theorems behind Lemma 2.1, metaplectic covariance, density theorems for Gabor frames, Chern classes of vector bundles over `ℂPⁿ × 𝕋²` (Theorem B) | Named hypotheses (A3); Theorem B is not formalized |
 
 So the realistic end state is like Theorem 1.3 in the stealth project: Theorems A (sufficiency), C, D and E proved
 **modulo named analytic inputs**. Those inputs are the bounded-kernel criterion (Lemma 2.1), metaplectic
 covariance and the density theorem; the general Lemma 5.1 is proved (D3). Every combinatorial, algebraic and
-complex-analytic step of the paper's own argument would be checked in between. Theorem B is not planned.
+complex-analytic step of the paper's own argument would be checked in between. Theorem B is not part of this roadmap.
 
 ## A. Definitions and named analytic inputs
 
@@ -279,12 +279,6 @@ at a nonzero parameter.
   topology. Lemma 5.1 is proved (D3), so this item needs only F3 and B2 and does not wait for F1.
   File `FramesAudit/TheoremANecessity.lean`.
   - Done 2026-12-28 (CI run 52213087104: 263 of 263 theorems, standard axioms only), conditional on `BoundedKernelCriterion`, `MetaplecticCovariance` and `DensityNecessity`: `theoremA_necessity`, `theoremA_necessity_V`, `theoremA_necessity_paper`, `theoremA_exists_nonframe`.
-
-## G. Not planned
-
-- [-] G1. Theorem B (dimension bound via Chern classes over `ℂPⁿ × 𝕋²`). Mathlib has no characteristic
-  classes of complex vector bundles, no cohomology ring of `ℂPⁿ × 𝕋²`, and no Whitney sum formula. Skipped.
-  F5 recovers the part of Theorem B that Theorem A needs.
 
 ## H. The explicit example (§7)
 

@@ -50,7 +50,7 @@ named hypotheses.
 | Theorem A (sharp universal criterion for `V_n(c)`), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity` | `theoremA` (`TheoremA.lean`) |
 | Theorem D (multiwindow degree-profile criterion), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance` | `theoremD` (`TheoremD.lean`) |
 | Theorem E (missing-Hermite frame set), all lattices | **Proved, conditional** on `BoundedKernelCriterion`, `MetaplecticCovariance`, `DensityNecessity`; windows `He_n(κt)e^{−ct²}` | `theoremE` (`TheoremE.lean`) |
-| Theorem B (Chern classes) | Not planned (roadmap G1) | none |
+| Theorem B (Chern classes) | Not formalized | none |
 
 All frame statements are conditional: they assume Lemma 2.1 and, where listed, metaplectic covariance and the
 density theorem, which are stated as named hypotheses and not proved. Theorem B is not proved.

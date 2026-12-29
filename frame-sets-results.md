@@ -74,7 +74,7 @@ Every numbered result of the manuscript, where it is proved, and its status in t
 | Result | Section | What it says | Lean |
 |---|---|---|---|
 | Theorem A | §1; proof §3–4 | Sharp universal criterion for $V_n(c)$ | Proved from Lemma 2.1, metaplectic covariance and the density theorem |
-| Theorem B | §4 | At most $q-p$ dimensions of frame generators | Not planned (Chern classes) |
+| Theorem B | §4 | At most $q-p$ dimensions of frame generators | Not formalized (Chern classes) |
 | Theorem C | §5 | Endpoint failure in exact degree $n$, parity $(-1)^n$ | Proved from Lemma 2.1 and metaplectic covariance |
 | Theorem D | §3 | Multiwindow sufficiency via $m_q>p$ | Proved from Lemma 2.1 and metaplectic covariance |
 | Theorem E | §6 | Exact frame set of $\{h_0,\dots,h_{r-2},h_r\}$ | Proved from Lemma 2.1, metaplectic covariance and the density theorem, for windows $He_n(\kappa t)e^{-ct^2}$ |
@@ -84,6 +84,8 @@ Every numbered result of the manuscript, where it is proved, and its status in t
 | Lemma 5.1 | §5 | Rank-deficient member of a matrix family | Proved |
 | Degree 2–3 construction | §5 | Non-frame windows from generalized eigenvalues | Square-pencil case proved |
 | §7 example | §7 | Positive non-frame window at area $3/5$ | Proved from Lemma 2.1; the brackets and positivity need no hypothesis |
+
+![What each Lean result assumes](figures/assumptions.svg)
 
 "Proved from" means the statement is checked in Lean assuming the listed results, which are stated in Lean as named
 hypotheses and not proved.
@@ -207,6 +209,8 @@ $\dim(\text{input})-\dim(\text{permissible outputs})=1$. This forces a common no
 
 ## The explicit example (§7)
 
+![The two windows of section 7](figures/section7.svg)
+
 Set $\alpha=3/5$, $\beta=5\pi/3$, $x=3/10$, and for $d=0,2$
 
 $$S_d(u)=\sum_{\ell\in\mathbb{Z}}(-1)^\ell(u-3\ell)^d e^{-\beta(u-3\ell)^2},\qquad
@@ -289,6 +293,8 @@ was checked by a short script.
 
 ### Theorem A: where some window of degree $\le n$ fails
 
+![Lowest failing degree at each rational area](figures/theorem-a-c.svg)
+
 At a reduced area $p/q<1$, write $k=q-p$. Then $\gcd(k,q)=\gcd(p,q)=1$, so Theorem A can be restated: **the rational areas below
 one at which some window in $V_n(c)$ fails are exactly $1-k/q$ with $1\le k\le n$ and $\gcd(k,q)=1$.** All other areas below
 one, rational or irrational, admit every nonzero window of degree $\le n$.
@@ -304,6 +310,8 @@ The exceptional set for degree $n$ is the union of the rows $1$ to $n$. At an ar
 window of degree exactly $n$ and parity $(-1)^n$. The §7 example sits at $3/5$ in row 2.
 
 ### Theorem E: excluded areas for small $r$
+
+![Frame sets of the missing-Hermite families](figures/theorem-e.svg)
 
 | $r$ | Windows | Start with this range | Remove these areas |
 |---|---|---|---|
