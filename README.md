@@ -41,6 +41,8 @@ Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. Se
   extends it to all lattices. Theorems A–E also cover higher degrees, complex Gaussian exponents and multiwindow systems.
   The manuscript does **not** determine the frame set of a single $h_n$ for $n\ge2$.
 
+![Theorems A and C: the lowest window degree that fails at each rational lattice area](figures/theorem-a-c.svg)
+
 ### More results from Checkpoint 3
 
 - **Theorem A, restated.** The rational areas below one where some window in $V_n(c)$ fails are exactly $1-k/q$ with
@@ -53,6 +55,9 @@ Lattice area is written $\delta$. Windows are $P(t)e^{-ct^2}$ with $\Re c>0$. Se
   $-0.000859194838060<\lambda_-<-0.000859194838059$ is strictly positive and is **not** a frame on
   $\sqrt{3/5}\,\mathbb{Z}\times\sqrt{3/5}\,\mathbb{Z}$ (area $3/5$). The constant is certified with 75-digit interval
   arithmetic and a tail bound below $10^{-220}$.
+
+  ![The two windows of section 7, which are not frames at area 3/5](figures/section7.svg)
+
 - **Degrees two and three.** At areas with $q-p\in\{2,3\}$, every generalized eigenvalue $z$ of an explicit square
   Gaussian-sum pencil, $\det(B_n-zB_0)=0$, gives a non-frame window $(t^n-zt^{\varepsilon})e^{-\beta t^2}$.
 - **Key lemmas.** Lemma 3.1: the Wronskian of $N$ translates vanishes to order at least $m_N$ (common-jet multiplicity).
